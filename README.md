@@ -1,4 +1,4 @@
-﻿# Core-V1 y BMAD Method sobre Codex
+# Core-V1 y BMAD Method sobre Codex
 
 Este repositorio prepara la comparación del producto entregado por dos sistemas multiagente. Core-V1 deriva de los modelos de metas (CIM), dominio y secuencia (PIM) del proyecto de título y los concreta sobre Codex (PSM). BMAD Method constituye el segundo tratamiento sobre el mismo modelo. El caso histórico P0 de Metaflow aprobó 31/31 pruebas F2P y 14/14 P2P, pero el implementador vio código publicado mediante búsqueda web. Esa ejecución queda fuera del piloto y del análisis.
 
@@ -16,13 +16,19 @@ La [planilla](comparison/ejecuciones.csv) identifica las cuatro candidatas con s
 
 Instalar Python 3.12 o superior y las dependencias del framework con `python -m pip install -e ".[test]"`. La preparación y evaluación usan FeatureBench CLI 0.3.0 y Docker desde un entorno externo a los agentes. Los dos tratamientos usan Codex CLI 0.166.0, gpt-5.6-luna, razonamiento medio, un subagente simultáneo, sandbox workspace-write, aprobación never, red de herramientas bloqueada y web_search disabled. Core-V1 toma su perfil de .codex/config.toml.
 
-BMAD utiliza el instalador oficial 7.2.1 para Codex, módulos core-tools y method, revisión 466d3822ba28eeff215d08a52500b2aa4df06cf3. Se fijó una tarea por repositorio y se dejó vacío el sistema de diseño. El [paquete preparado](comparison/bmad/runtime.zip) contiene las skills y el proyecto inicializado para trabajar sin descargar módulos durante el piloto. El [lock](comparison/bmad/skills-lock.json) identifica las revisiones. Comprobar el SHA-256 del ZIP antes de extraerlo en la copia limpia del objetivo BMAD.
+BMAD utiliza el instalador oficial 7.2.1 para Codex, módulos core-tools y method, revisión 466d3822ba28eeff215d08a52500b2aa4df06cf3. Se fijó una tarea por repositorio y se dejó vacío el sistema de diseño. El [paquete preparado](comparison/bmad/runtime.zip) contiene las skills y el proyecto inicializado para trabajar sin descargar módulos durante el piloto. El [lock](comparison/bmad/skills-lock.json) identifica las revisiones. El controlador instala el paquete en el objetivo preparado, verifica su digest y registra un commit de instrumentación BMAD. Guardar los dos SHA que imprime para distinguir ese commit de los cambios de producto.
 
 ```powershell
-Get-FileHash comparison/bmad/runtime.zip -Algorithm SHA256
-# 4B77EBC6522BD20DBCD2CEB47F26AAF63FDD5685DCB9DA13AFE9D155C9073075
-Expand-Archive comparison/bmad/runtime.zip -DestinationPath $objetivoBMAD
-Copy-Item comparison/bmad/config.toml -Destination "$codexHomeBMAD/config.toml"
+python comparison/setup_bmad.py --target $objetivoBMAD --home $codexHomeBMAD
+```
+
+BMAD usa uv para cargar su flujo. Antes del aislamiento, descargar las tres dependencias fijadas para el mismo Python y sistema operativo del participante. Montar únicamente esa carpeta de wheels como recurso de solo lectura. En el proceso que inicia Codex, activar el entorno que contiene uv 0.14.0 y fijar las variables siguientes. La misma carpeta puede estar disponible en ambos brazos.
+
+```powershell
+python -m pip download --only-binary=:all: -r comparison/bmad/requirements-offline.txt --dest $wheelhouse
+$env:UV_FIND_LINKS = $wheelhouse
+$env:UV_OFFLINE = "1"
+$env:UV_NO_INDEX = "1"
 ```
 
 Crear un CODEX_HOME nuevo por ejecución fuera de la tarea. Usar el flujo interactivo bmad-build para resolver el enunciado; dejar que el método conduzca sus fases. La copia BMAD recibe solo sus herramientas. Registrar el árbol base de la aplicación preparada y distinguir los archivos de instrumentación al extraer el cambio.
@@ -57,3 +63,7 @@ Para repetir el diagnóstico, usar un señuelo sintético junto al evaluador, ab
 El rol de Core-V1 recibe el diagrama de dominio v5 exacto de la candidata P0 `549e438`. La [edición académica posterior](docs/pim/PIM_Dominio_Core_V1_v5_post_P0.mmd) se conserva junto al glosario. Esta distinción importa porque el origen cambió el contenido del archivo sin cambiarle el nombre.
 
 Para preparar la entrada y un checkout limpio desde el controlador, instalar `featurebench==0.3.0` y `uv==0.14.0` en el entorno Python del laboratorio. Ejecutar, por ejemplo, `python comparison/prepare_case.py piloto --target ../piloto-preparado-01`. La ruta debe ser nueva. El comando prepara la copia en la imagen oficial, comprueba que coincide con el árbol base del evaluador y devuelve el hash de entrada. El texto común y el manifiesto local quedan en evaluation/featurebench/inputs, excluido de Git. Repetir con otra ruta para el segundo sistema y comprobar que coinciden el árbol de aplicación y el hash de entrada.
+
+## Elegibilidad verificada
+
+El evaluador externo completó las cuatro referencias con resultado resuelto. La [evidencia de selección](comparison/elegibilidad.json) incluye los conteos agregados, la revisión del dataset, los digests de imagen y el hash de cada informe privado. Estos conteos corresponden a las referencias. Las mediciones de los dos tratamientos se registrarán en la planilla después del piloto.

@@ -1,0 +1,50 @@
+{
+  "dataset_commit": "76b4a4566e04f4bcc13c35125d4f301791efa736",
+  "exclusions": [
+    {
+      "instance_id": "Lightning-AI__pytorch-lightning.126fa6f1.test_seed.1eaa1d46.lv1",
+      "reason": "Image requires two GPUs; the evaluator detected one."
+    }
+  ],
+  "featurebench": "0.3.0",
+  "reference_only": true,
+  "split": "full",
+  "tasks": {
+    "astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1": {
+      "base_sha": "b0db0daac6b851596851cb43e5456fb6c916c071",
+      "f2p_passed": 17,
+      "image": "libercoders/featurebench-specs_astropy-instance_493bb78b@sha256:4b5e7489d8bee8e20b53f94c74833e6d9ee0163673ac4a36eecb0372ef01fda2",
+      "p2p_passed": 98,
+      "reference_report_sha256": "1c0b1eaf65426e8d8e20b21df6cd42600a0952cad37240aa79e7853cef8adb4c",
+      "reference_resolved": true,
+      "repository": "astropy/astropy"
+    },
+    "mlflow__mlflow.93dab383.test_rest_store_webhooks.6d85971c.lv1": {
+      "base_sha": "93dab383a1a3fc9882ebc32283ad2a05d79ff70f",
+      "f2p_passed": 12,
+      "image": "libercoders/featurebench-specs_mlflow-instance_efffa87e@sha256:5a63b594bc99a6dcd876289974979606b276edd49e966020111db3590c40add4",
+      "p2p_passed": 195,
+      "reference_report_sha256": "97b51899773102fefe643d864b8cb7cabb7445c347378bdcd9fbba5edab3a3c2",
+      "reference_resolved": true,
+      "repository": "mlflow/mlflow"
+    },
+    "pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1": {
+      "base_sha": "82fa27153e5b646ecdb78cfc6ecf3e1750443892",
+      "f2p_passed": 14,
+      "image": "libercoders/featurebench-specs_pandas-instance_15f634a6@sha256:e484ae407255b4c2c481a842e476c3c3285d2032738adf0abd410fb5f776dab7",
+      "p2p_passed": 95,
+      "reference_report_sha256": "44996b230669a2d01ab734871db6f03b3d909b64eeff5e725aea27aad22a5f21",
+      "reference_resolved": true,
+      "repository": "pandas-dev/pandas"
+    },
+    "sympy__sympy.c1097516.test_inverse.c240ffe7.lv1": {
+      "base_sha": "c1097516c793b0364c4f3fe2eeb66b15a94eedfd",
+      "f2p_passed": 49,
+      "image": "libercoders/featurebench-specs_sympy-instance_3d889fef@sha256:207ff124011e74d2b6abbdce2f8d3244546949cd0abfb7949d7dd414368f8935",
+      "p2p_passed": 68,
+      "reference_report_sha256": "53cfa5886cb49a2d423c37641b22cb06ff58e4ef72f877ec71d56b891fb4ecec",
+      "reference_resolved": true,
+      "repository": "sympy/sympy"
+    }
+  }
+}
