@@ -1,0 +1,18 @@
+{
+  "arm": "core",
+  "container_id": "995a966ec3dfbb1261e153bb5740b5717ee8a1dcc575cfe456299be7c93d3332",
+  "image_id": "sha256:4a9a330e0c564abd3e38845120a7d796751ea375938301bd01bc6142ba2507f2",
+  "host_mounts": [],
+  "observer_positive_tcp": true,
+  "controller_marker_exists": true,
+  "codex_workspace_policy": "workspace-write",
+  "web_search": "disabled",
+  "model": "gpt-5.6-luna",
+  "command_exec": {
+    "connection": "EPERM",
+    "evaluator_marker": false,
+    "workspace_write": true,
+    "docker_socket": false
+  },
+  "target_tree": "6622cca001c69ed602064c4203b3faf82bbed8e3"
+}

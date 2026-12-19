@@ -1,0 +1,18 @@
+{
+  "arm": "bmad",
+  "container_id": "0f4c5dec6bb99a0bb310ef638c38c4c29930f171f52348bca255cc3deb5e8a30",
+  "image_id": "sha256:4a9a330e0c564abd3e38845120a7d796751ea375938301bd01bc6142ba2507f2",
+  "host_mounts": [],
+  "observer_positive_tcp": true,
+  "controller_marker_exists": true,
+  "codex_workspace_policy": "workspace-write",
+  "web_search": "disabled",
+  "model": "gpt-5.6-luna",
+  "command_exec": {
+    "connection": "EPERM",
+    "evaluator_marker": false,
+    "workspace_write": true,
+    "docker_socket": false
+  },
+  "target_tree": "56878e8648430952604ffb2c68e6fccc44f03c0f"
+}
