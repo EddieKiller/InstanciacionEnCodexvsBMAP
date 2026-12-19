@@ -41,3 +41,9 @@ Crear un CODEX_HOME nuevo por ejecución fuera de la tarea. Usar el flujo intera
 Por corrida, registrar F2P aprobadas y totales (funcionalidad nueva), P2P aprobadas y totales (conservación), resuelto cuando aprueban ambas familias completas y sin regresión cuando aprueban todas las P2P. Informar valores y diferencias por bloque. Para cada proporción principal se comparan las medias Core-V1 menos BMAD dentro de la tarea y se suman las tres diferencias. El contraste exacto bilateral permuta las etiquetas dentro de cada bloque y contempla 216 repartos. Ajustar los dos valores p con Holm a 0,05. Las dos corridas piloto quedan fuera del análisis.
 
 Fuentes del software: [FeatureBench](https://huggingface.co/datasets/LiberCoders/FeatureBench/tree/76b4a4566e04f4bcc13c35125d4f301791efa736) y [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3).
+
+## Comprobaciones reproducibles
+
+- `python comparison/draw.py` reproduce la prioridad por semilla y muestra las candidatas compatibles con una GPU. La elegibilidad final requiere el control externo descrito arriba.
+- `python comparison/check_profiles.py` inicia dos App Servers sin turno de modelo y consulta config/read para verificar los valores que Codex cargó en cada brazo.
+- `python comparison/analyze.py comparison/ejecuciones.csv` calcula los dos contrastes exactos y Holm cuando las 12 filas formales tienen conteos, evidencia y estado `valida`.
