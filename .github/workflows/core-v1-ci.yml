@@ -3,8 +3,7 @@ name: Core-V1 CI
 on:
   push:
     branches:
-      - build/core-v1-runtime
-      - feature/codex_home_native_publication
+      - main
   pull_request:
   workflow_dispatch:
 
