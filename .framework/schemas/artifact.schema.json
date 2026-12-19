@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artifact.schema.json",
+  "title": "Core-V1 Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "artifact_type",
+    "revision",
+    "ref",
+    "digest",
+    "logical_producer_agent_id",
+    "logical_producer_role"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_type": {
+      "enum": [
+        "Specification",
+        "Codebase",
+        "SystemMap",
+        "TechnicalPlan",
+        "ChangeSet",
+        "TestSuite",
+        "TaskList",
+        "SecurityReport",
+        "ExecutionTrace"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logical_producer_agent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "logical_producer_role": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "Codebase"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "oneOf": [
+          {
+            "properties": {
+              "logical_producer_agent_id": {
+                "type": "null"
+              },
+              "logical_producer_role": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "logical_producer_agent_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logical_producer_role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "logical_producer_agent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logical_producer_role": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

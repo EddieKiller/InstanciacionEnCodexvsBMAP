@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "framework-event.schema.json",
+  "title": "Core-V1 Framework Event",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "event",
+    "layer",
+    "timestamp"
+  ],
+  "properties": {
+    "event": {
+      "enum": [
+        "AGENT_BOUND",
+        "ARTIFACT_PUBLISHED",
+        "CHANGESET_RECONSTRUCTIBILITY_VALIDATED",
+        "COMMAND_COMPLETED",
+        "COMMAND_STARTED",
+        "FILE_CHANGE_OBSERVED",
+        "GATE_DECIDED",
+        "GATE_REQUESTED",
+        "GATE_REVIEW_UPDATED",
+        "HANDOFF_CREATED",
+        "HANDOFF_RUNTIME_CORRELATED",
+        "HANDOFF_STATUS_CHANGED",
+        "NATIVE_APPROVAL_DECIDED",
+        "NATIVE_APPROVAL_REQUESTED",
+        "ROLE_ARTIFACT_INPUT_OBSERVED",
+        "ROLE_ARTIFACT_INPUT_PRESENTED",
+        "RUNTIME_COLLAB_COMPLETED",
+        "RUNTIME_COLLAB_STARTED",
+        "RUNTIME_ERROR",
+        "RUNTIME_THREAD_STARTED",
+        "RUNTIME_THREAD_STATUS_CHANGED",
+        "RUNTIME_TURN_COMPLETED",
+        "RUNTIME_TURN_STARTED",
+        "RUN_COMPLETED",
+        "RUN_STARTED",
+        "SECURITY_AUDIT_RECORDED",
+        "VERIFIER_SOURCE_CONTENT_ASSESSED",
+        "VERIFICATION_RECORDED"
+      ]
+    },
+    "layer": {
+      "enum": [
+        "runtime",
+        "semantic"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

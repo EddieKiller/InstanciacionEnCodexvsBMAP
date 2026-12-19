@@ -1,0 +1,38 @@
+{
+  "selection_version": "core-v1-methodology-v1",
+  "dataset": "FeatureBench",
+  "dataset_version": "V1.1",
+  "status": "pre_pilot_ready_pending_latest_head_local_validation",
+  "selection_policy": {
+    "gold_patch_visible_during_selection": false,
+    "test_patch_visible_to_framework": false,
+    "leaderboard_used_for_selection": false,
+    "formal_cases_must_individually_exercise_full_process": true
+  },
+  "pilot": {
+    "label": "P0",
+    "instance_id": "Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1",
+    "repository": "Netflix/metaflow",
+    "base_sha": "b390a8d4459fed4c5e13271a434f9d77e756164c"
+  },
+  "formal_cases": [
+    {
+      "label": "E1",
+      "instance_id": "mlflow__mlflow.93dab383.test_security.98fcde1d.lv1",
+      "repository": "mlflow/mlflow",
+      "base_sha": "93dab383a1a3fc9882ebc32283ad2a05d79ff70f"
+    },
+    {
+      "label": "E2",
+      "instance_id": "mesonbuild__meson.f5d81d07.cargotests.8e49c2d0.lv1",
+      "repository": "mesonbuild/meson",
+      "base_sha": "f5d81d071e411618ca0c1ec270565aa6f4b12dbc"
+    },
+    {
+      "label": "E3",
+      "instance_id": "pypa__packaging.013f3b03.test_metadata.e00b5801.lv1",
+      "repository": "pypa/packaging",
+      "base_sha": "013f3b03a61fb795587d2b6e0c288656abca1d45"
+    }
+  ]
+}

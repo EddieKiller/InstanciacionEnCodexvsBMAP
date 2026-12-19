@@ -1,0 +1,79 @@
+# Core-V1 / Pilot-v3 logical contracts.
+# IO arrays are allowlists, not required bundles.
+# HandoffIntent is limited to the four values defined in Core-V1.
+# AccessPolicy is retained as a declared PSM policy and evaluated qualitatively
+# until ArtifactSubtype-level enforcement exists.
+
+[enums]
+artifact_subtypes = [
+  "Specification",
+  "Codebase",
+  "SystemMap",
+  "TechnicalPlan",
+  "ChangeSet",
+  "TestSuite",
+  "TaskList",
+  "SecurityReport",
+  "ExecutionTrace",
+]
+handoff_intents = [
+  "DELEGATE_TASK",
+  "PROVIDE_RESULT",
+  "PROVIDE_FEEDBACK",
+  "REQUEST_INFO",
+]
+handoff_statuses = ["PENDING", "ACCEPTED", "REJECTED", "COMPLETED", "FAILED"]
+
+[io_contracts.decomposer]
+input = []
+output = ["Specification", "TaskList"]
+
+[io_contracts.explorer]
+input = ["Codebase", "Specification"]
+output = ["SystemMap"]
+
+[io_contracts.architect]
+input = ["Specification", "TaskList", "SystemMap"]
+output = ["TechnicalPlan"]
+
+[io_contracts.implementer]
+input = ["Specification", "TechnicalPlan", "SystemMap", "Codebase", "ExecutionTrace"]
+output = ["ChangeSet"]
+
+[io_contracts.verifier]
+input = ["Specification", "Codebase", "ChangeSet", "TestSuite"]
+output = ["TestSuite", "ExecutionTrace"]
+
+[io_contracts.security_auditor]
+input = ["Specification", "Codebase", "ChangeSet", "TestSuite", "ExecutionTrace"]
+output = ["SecurityReport"]
+
+[access_policies.decomposer]
+read = []
+create = ["Specification", "TaskList"]
+write = []
+
+[access_policies.explorer]
+read = ["Codebase", "Specification"]
+create = ["SystemMap"]
+write = []
+
+[access_policies.architect]
+read = ["Specification", "TaskList", "SystemMap", "Codebase"]
+create = ["TechnicalPlan"]
+write = []
+
+[access_policies.implementer]
+read = ["Specification", "TechnicalPlan", "SystemMap", "Codebase", "ExecutionTrace"]
+create = ["ChangeSet"]
+write = ["Codebase"]
+
+[access_policies.verifier]
+read = ["Specification", "Codebase", "ChangeSet", "TestSuite"]
+create = ["TestSuite", "ExecutionTrace"]
+write = ["TestSuite"]
+
+[access_policies.security_auditor]
+read = ["Specification", "Codebase", "ChangeSet", "TestSuite", "ExecutionTrace"]
+create = ["SecurityReport"]
+write = []

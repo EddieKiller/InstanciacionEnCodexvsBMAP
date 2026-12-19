@@ -1,0 +1,50 @@
+%% PSM Codex Core-V1 instanciado en el caso de estudio P0 (run P0-RECOVERY-20261122-174948-cb318993).
+%% Diagrama documental elaborado después del run (2026-12-08); no forma parte de la evidencia ni de los modelos congelados.
+flowchart TB
+    subgraph PC["Equipo del investigador (Windows)"]
+        direction TB
+
+        subgraph HOME["CODEX_HOME aislado por ejecución, en %LOCALAPPDATA%"]
+            AGENTS["AGENTS.md<br/>instrucciones del Orchestrator"]
+            CFG["config.toml y agents/*.toml<br/>sandbox, límites y seis RoleProfiles"]
+            SKILLS["skills/*/SKILL.md<br/>cinco Skills, solo lectura"]
+            REF["core-v1-reference/<br/>copia de modelos, contratos y esquemas"]
+            AGENTS ~~~ SKILLS
+            CFG ~~~ REF
+        end
+
+        subgraph CODEX["Codex App Server: proceso local de Codex controlado por un script"]
+            OR["Hilo raíz<br/>Orchestrator"]
+            VR["Subagente<br/>Verifier"]
+            EX["Subagente<br/>Explorer (opcional)"]
+            AR["Subagente<br/>Architect"]
+            IM["Subagente<br/>Implementer"]
+            DC["Subagente<br/>Decomposer"]
+            AS["Subagente<br/>SecurityAuditor"]
+        end
+
+        TERM["Terminal de decisiones<br/>el HumanActor revisa los artefactos<br/>y aprueba o rechaza cada Gate"]
+
+        subgraph FWR["Repositorio del framework (agent-integration-framework-experiments)"]
+            subgraph PUB["Publicación del run: .framework/runs/&lt;id&gt;"]
+                ART["artifacts/<br/>contenido de cada artefacto, un archivo por revisión:<br/>Specification, TaskList, TechnicalPlan, ChangeSet,<br/>TestSuite, ExecutionTrace, SecurityReport"]
+                FE["artifacts.jsonl y framework-events.jsonl<br/>registro de cada artefacto (revisión y digest),<br/>de los Handoffs y de los Gates"]
+            end
+        end
+
+        subgraph CHK["Repositorio de la tarea (Metaflow)"]
+            CODE["Codebase en el commit de partida<br/>directorio de trabajo de Codex<br/>ChangeSet y TestSuite"]
+        end
+    end
+
+    HOME -->|"Codex toma de aquí su configuración e instrucciones"| CODEX
+
+    OR -->|"delega y espera"| DC & AR & IM & VR & AS
+    OR -->|"guarda y registra"| PUB
+    OR -->|"solicita el Gate y se detiene"| TERM
+    TERM -->|"la decisión reanuda el hilo raíz"| OR
+    OR -.->|"solo si el Architect pide exploración"| EX
+    IM -->|"escribe código"| CODE
+    VR -->|"escribe pruebas"| CODE
+    DC ~~~ TERM
+    AS ~~~ FWR

@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+*.egg-info/
+
+.framework/runs/*
+!.framework/runs/.gitkeep
+.framework/observer-runs/*
+evaluation/featurebench/preflight-*.json
+evaluation/featurebench/*-task.json
+evaluation/featurebench/*-prediction.jsonl
+evaluation/featurebench/*-eval-invocation.json
+evaluation/featurebench/p0-exit-validation.json
+
+# Hidden FeatureBench evaluator outputs must never be committed.
+evaluation/featurebench/eval_outputs/
+evaluation/featurebench/report.json
+
+# Local experimental freeze; canonical SHA is captured in P0 curated evidence.
+.framework/frozen-baseline.json
+
+# External synthetic checkouts are evidence/targets, never repository content.
+core-v1-h1-d4-target-20261117/
+.framework/live-preflight-*.json
+
+# Protected official inputs and raw evaluator outputs remain local.
+evaluation/featurebench/inputs/
+evaluation/runs/*/*/raw/

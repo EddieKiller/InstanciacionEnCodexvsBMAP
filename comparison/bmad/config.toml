@@ -1,0 +1,30 @@
+# BMAD experimental Codex policy.
+model = "gpt-5.6-luna"
+model_reasoning_effort = "medium"
+web_search = "disabled"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+
+[windows]
+sandbox = "unelevated"
+
+[sandbox_workspace_write]
+network_access = false
+
+# Native Codex V1 multi-agent tools include wait_agent when agents are enabled.
+# There is no configured automatic/mandatory wait_agent invocation.
+# Collector completion policy lives in .framework/observability.toml.
+# This observational track uses Codex V1 multi-agent semantics: native
+# spawn_agent / wait_agent and collabAgentToolCall telemetry. V2 has a different
+# wait_agent contract and must be evaluated separately before migration.
+[features]
+multi_agent_v2 = false
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 1
+max_depth = 1
+default_subagent_model = "gpt-5.6-luna"
+default_subagent_reasoning_effort = "medium"
+interrupt_message = true
+

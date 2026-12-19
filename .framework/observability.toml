@@ -1,0 +1,6 @@
+# Observer transport configuration; does not affect the model's delegation decisions.
+# Native wait_agent belongs to Codex multi-agent tooling, not App Server JSON-RPC.
+[collection]
+child_settle_seconds = 120.0
+child_poll_seconds = 0.5
+recover_root_history = true

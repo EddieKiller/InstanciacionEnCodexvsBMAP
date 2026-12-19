@@ -1,0 +1,137 @@
+sequenceDiagram
+    actor TEAM as HumanActor / Equipo de Desarrollo
+    participant OR as Orquestador
+    participant DC as Descomponedor
+    participant AR as Arquitecto
+    participant EX as Explorador
+    participant IM as Implementador
+    participant VR as Verificador
+    participant AS as Auditor de Seguridad
+
+    %% =====================================================
+    %% v6: orquestación completa. Toda interacción entre
+    %% especialistas pasa por el Orquestador.
+    %% =====================================================
+
+    %% Fase 1 — Especificación
+    TEAM->>OR: Intención de negocio
+    OR->>DC: DELEGATE_TASK + Context(summary)
+    DC-->>OR: PROVIDE_RESULT<br/>Specification + TaskList
+
+    OR->>TEAM: Solicitar Gate G01 [PENDING]<br/>reviews: Specification + TaskList
+
+    opt Ajustes solicitados durante revisión de G01
+        TEAM-->>OR: Feedback de revisión<br/>(G01 permanece PENDING)
+        OR->>DC: PROVIDE_FEEDBACK
+        DC-->>OR: PROVIDE_RESULT<br/>Revised Specification + TaskList
+        OR->>TEAM: Actualizar revisión G01<br/>nuevas revisiones de Artifact
+    end
+
+    TEAM-->>OR: Decidir Gate G01<br/>APPROVED / REJECTED
+
+    alt Gate G01 APPROVED
+        %% Fase 2 — Exploración y arquitectura
+        OR->>AR: DELEGATE_TASK<br/>Specification + TaskList
+
+        opt Architect requiere evidencia dirigida del Codebase
+            AR-->>OR: REQUEST_INFO<br/>Codebase
+            OR->>EX: DELEGATE_TASK<br/>Codebase
+            EX-->>OR: PROVIDE_RESULT<br/>SystemMap
+            OR->>AR: PROVIDE_RESULT<br/>SystemMap
+        end
+
+        AR-->>OR: PROVIDE_RESULT<br/>TechnicalPlan [+ SystemMap]
+
+        OR->>TEAM: Solicitar Gate G02 [PENDING]<br/>reviews: Specification + TechnicalPlan [+ SystemMap si fue producido]
+
+        opt Ajustes solicitados durante revisión de G02
+            TEAM-->>OR: Feedback de revisión<br/>(G02 permanece PENDING)
+            OR->>AR: PROVIDE_FEEDBACK
+            opt Architect requiere nueva evidencia
+                AR-->>OR: REQUEST_INFO<br/>Codebase
+                OR->>EX: DELEGATE_TASK<br/>Codebase
+                EX-->>OR: PROVIDE_RESULT<br/>Revised SystemMap
+                OR->>AR: PROVIDE_RESULT<br/>Revised SystemMap
+            end
+            AR-->>OR: PROVIDE_RESULT<br/>Revised TechnicalPlan [+ SystemMap]
+            OR->>TEAM: Actualizar revisión G02<br/>nuevas revisiones de Artifact
+        end
+
+        TEAM-->>OR: Decidir Gate G02<br/>APPROVED / REJECTED
+
+        alt Gate G02 APPROVED
+            %% Fase 3 — Implementación y verificación
+            OR->>IM: DELEGATE_TASK<br/>Specification + TechnicalPlan [+ SystemMap]
+            IM-->>OR: PROVIDE_RESULT<br/>ChangeSet
+            OR->>VR: DELEGATE_TASK<br/>Specification + ChangeSet
+
+            loop Hasta obtener verificación funcional satisfactoria
+                VR->>VR: Derive verification scope<br/>Specification + Codebase + ChangeSet
+                VR->>VR: Select existing tests and/or<br/>create/update verification tests
+                VR->>VR: Publish/Update TestSuite
+                VR->>VR: Execute TestSuite<br/>against exact ChangeSet revision
+
+                alt Verificación fallida
+                    VR-->>OR: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                    OR->>IM: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                    IM-->>OR: PROVIDE_RESULT<br/>Revised ChangeSet
+                    OR->>VR: DELEGATE_TASK<br/>Specification + Revised ChangeSet
+                else Verificación aprobada
+                    VR-->>OR: PROVIDE_RESULT<br/>ChangeSet + TestSuite + ExecutionTrace
+                end
+            end
+
+            %% Fase 4 — Auditoría de seguridad
+            OR->>AS: DELEGATE_TASK<br/>ChangeSet + TestSuite + ExecutionTrace
+            AS->>AS: Security review
+            AS-->>OR: PROVIDE_RESULT<br/>SecurityReport
+
+            %% Fase 5 — Gate final y remediación dirigida
+            OR->>TEAM: Solicitar Gate G03 [PENDING]<br/>reviews: SecurityReport + ChangeSet + ExecutionTrace
+
+            loop Mientras HumanActor solicite cambios de seguridad
+                TEAM-->>OR: Feedback de revisión<br/>(G03 permanece PENDING)
+
+                OR->>AS: PROVIDE_FEEDBACK<br/>dirección de mitigación aprobada
+                AS-->>OR: PROVIDE_FEEDBACK<br/>Security findings a corregir
+                OR->>IM: PROVIDE_FEEDBACK<br/>Security findings a corregir
+                IM-->>OR: PROVIDE_RESULT<br/>Revised ChangeSet
+                OR->>VR: DELEGATE_TASK<br/>Specification + Revised ChangeSet
+
+                loop Hasta verificar satisfactoriamente la candidata corregida
+                    VR->>VR: Re-evaluate verification scope
+                    VR->>VR: Reuse/select/update TestSuite as required
+                    VR->>VR: Execute TestSuite<br/>against exact Revised ChangeSet
+
+                    alt Verificación fallida
+                        VR-->>OR: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                        OR->>IM: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                        IM-->>OR: PROVIDE_RESULT<br/>Revised ChangeSet
+                        OR->>VR: DELEGATE_TASK<br/>Specification + Revised ChangeSet
+                    else Verificación aprobada
+                        VR-->>OR: PROVIDE_RESULT<br/>Revised ChangeSet + TestSuite + ExecutionTrace
+                    end
+                end
+
+                OR->>AS: DELEGATE_TASK<br/>Revised ChangeSet + TestSuite + ExecutionTrace
+                AS->>AS: Re-audit same verified candidate
+                AS-->>OR: PROVIDE_RESULT<br/>Revised SecurityReport
+
+                OR->>TEAM: Actualizar revisión G03<br/>SecurityReport + ChangeSet + ExecutionTrace finales
+            end
+
+            TEAM-->>OR: Decidir Gate G03<br/>APPROVED / REJECTED
+
+            alt Gate G03 APPROVED
+                OR-->>TEAM: Proceso listo para cierre
+            else Gate G03 REJECTED
+                Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+            end
+
+        else Gate G02 REJECTED
+            Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+        end
+
+    else Gate G01 REJECTED
+        Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+    end

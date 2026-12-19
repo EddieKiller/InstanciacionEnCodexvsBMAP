@@ -1,0 +1,846 @@
+{
+  "actors": [
+    {
+      "id": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c",
+      "text": "Curador",
+      "type": "istar.Agent",
+      "x": 376,
+      "y": 684,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "b3c537f7-a43e-445e-9842-50ed74bc0d99",
+      "text": "Auditor de seguridad",
+      "type": "istar.Agent",
+      "x": 724,
+      "y": 698,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "text": "Verificador (QA tester)",
+      "type": "istar.Agent",
+      "x": 1256,
+      "y": 691,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60",
+      "text": "Implementador",
+      "type": "istar.Agent",
+      "x": 1380,
+      "y": 389,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "e9a14acc-4490-41cb-a404-093bd107ed09",
+      "text": "Reflector",
+      "type": "istar.Agent",
+      "x": 837,
+      "y": 507,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "343663fd-e500-485c-99ac-72bdfc7539b2",
+      "text": "Explorador",
+      "type": "istar.Agent",
+      "x": 1625,
+      "y": 99,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "text": "Orquestador",
+      "type": "istar.Agent",
+      "x": 658,
+      "y": 234,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60",
+      "text": "Arquitecto",
+      "type": "istar.Agent",
+      "x": 1057,
+      "y": 79,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "0113b176-4f5f-42c8-b3de-b98338fe7b31",
+      "text": "Descomponedor",
+      "type": "istar.Agent",
+      "x": 607,
+      "y": 85,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    },
+    {
+      "id": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "text": "Equipo de Desarrollo",
+      "type": "istar.Role",
+      "x": 60,
+      "y": 97,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": []
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "474b89bc-351c-4b38-94ae-66dfc27aa73b",
+      "text": "tareas atómicas ejecutables definidas",
+      "type": "istar.Goal",
+      "x": 327,
+      "y": 7,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "0113b176-4f5f-42c8-b3de-b98338fe7b31"
+    },
+    {
+      "id": "3fd12a1c-b760-40fe-8d5b-1266a549ecfe",
+      "text": "intención de negocio expresada sin ambigüedad",
+      "type": "istar.Goal",
+      "x": 314,
+      "y": 93,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "0113b176-4f5f-42c8-b3de-b98338fe7b31",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "7f9300e1-f862-4c5a-a7dd-d2ea6455c650",
+      "text": "Elaborar el plan técnico (arquitectura, modelos de datos, etc.)",
+      "type": "istar.Task",
+      "x": 803,
+      "y": 73,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "0113b176-4f5f-42c8-b3de-b98338fe7b31",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "fc094927-b5d8-481e-8538-ce0d7aafa0f3",
+      "text": "mapa y/o estructura de sistema/código existente (para reutilizar, entender estructura de código)",
+      "type": "istar.Resource",
+      "x": 1304,
+      "y": 76,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60",
+      "target": "343663fd-e500-485c-99ac-72bdfc7539b2"
+    },
+    {
+      "id": "7f3b4a11-597f-422e-a607-d71c6f18242a",
+      "text": "código funcional generado conforme al plan",
+      "type": "istar.Goal",
+      "x": 1072,
+      "y": 300,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60",
+      "target": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60"
+    },
+    {
+      "id": "9246b178-7f14-4e0a-aad4-87f0fd9ce423",
+      "text": "plan técnico detallado (arquitectura, interfaces, convenciones)",
+      "type": "istar.Resource",
+      "x": 1171,
+      "y": 187,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "3a042241-d992-437f-854a-c17e0289c785",
+      "text": "Realizar la verificación funcional independiente mediante selección, diseño y ejecución de pruebas",
+      "type": "istar.Task",
+      "x": 1152,
+      "y": 454,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60",
+      "target": "979e6e3b-599c-491e-ac00-3a70830098b5"
+    },
+    {
+      "id": "a93e68e3-da9b-4f9a-8438-c8314fa14370",
+      "text": "código implementado a validar",
+      "type": "istar.Resource",
+      "x": 1372,
+      "y": 521,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60"
+    },
+    {
+      "id": "94105c9c-0957-4476-859c-f35e6ad6b54c",
+      "text": "vulnerabilidades críticas mitigadas",
+      "type": "istar.Goal",
+      "x": 906,
+      "y": 574,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "b3c537f7-a43e-445e-9842-50ed74bc0d99"
+    },
+    {
+      "id": "23478505-4b89-43aa-a083-58e038df88be",
+      "text": "evidencia de tests de soporte",
+      "type": "istar.Resource",
+      "x": 906,
+      "y": 693,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "b3c537f7-a43e-445e-9842-50ed74bc0d99",
+      "target": "979e6e3b-599c-491e-ac00-3a70830098b5"
+    },
+    {
+      "id": "3b8b211b-15bf-4c0a-aa7d-df089e7e45d0",
+      "text": "fase aprobada explícitamente",
+      "type": "istar.Goal",
+      "x": 295,
+      "y": 410,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "b3c537f7-a43e-445e-9842-50ed74bc0d99",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "140ca79e-8a6e-4d85-807f-876fadd2ce87",
+      "text": "informe / modelo de amenazas",
+      "type": "istar.Resource",
+      "x": 283,
+      "y": 538,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "b3c537f7-a43e-445e-9842-50ed74bc0d99"
+    },
+    {
+      "id": "567fa95e-3609-4cc8-be68-4c74a2716d4a",
+      "text": "Traza de razonamiento, identificación de error y causa raíz",
+      "type": "istar.Resource",
+      "x": 471,
+      "y": 349,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "e9a14acc-4490-41cb-a404-093bd107ed09"
+    },
+    {
+      "id": "db7b2e31-2e9a-4fa9-822b-86ad9b3022d5",
+      "text": "historial de interacción acumulado",
+      "type": "istar.Resource",
+      "x": 682,
+      "y": 358,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "e9a14acc-4490-41cb-a404-093bd107ed09",
+      "target": "a2170fa5-19af-4f68-97f1-a05918fc3c78"
+    },
+    {
+      "id": "ec26b7c9-c373-4fd9-85f4-086556853ee5",
+      "text": "Mutar la base de conocimiento",
+      "type": "istar.Task",
+      "x": 589,
+      "y": 526,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "e9a14acc-4490-41cb-a404-093bd107ed09",
+      "target": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c"
+    },
+    {
+      "id": "9a69c3d4-91aa-4679-b50a-7b006d9fd949",
+      "text": "conocimiento tribal / respuestas específicas a checklist",
+      "type": "istar.Resource",
+      "x": 44,
+      "y": 596,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "e338cae9-49ae-4d41-a182-ac63ab289b04",
+      "text": "checklist estructurado de información faltante",
+      "type": "istar.Resource",
+      "x": 123,
+      "y": 488,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c"
+    },
+    {
+      "id": "50c5a9e9-7335-407f-a30c-33ed16e39bbe",
+      "text": "dirección estratégica y adaptación organizacional",
+      "type": "istar.Goal",
+      "x": 307,
+      "y": 178,
+      "customProperties": {
+        "Description": "[NUEVA] agregada en la unificación del Equipo de Desarrollo"
+      },
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "a2170fa5-19af-4f68-97f1-a05918fc3c78"
+    },
+    {
+      "id": "776c2960-94a6-4a66-afe1-a8b157a19e37",
+      "text": "estado de proyecto observado / predicción de resultados",
+      "type": "istar.Resource",
+      "x": 287,
+      "y": 276,
+      "customProperties": {
+        "Description": "[NUEVA] agregada en la unificación del Equipo de Desarrollo"
+      },
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "632768df-e52b-4205-8170-7aab5f06b2ad",
+      "text": "Enrutar y asignar la capacidad de ejecución",
+      "type": "istar.Task",
+      "x": 874,
+      "y": 209,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "d8c2c7a0-8a53-4a81-9c56-0f15b72b7e01",
+      "text": "especificación y criterios de aceptación aprobados",
+      "type": "istar.Resource",
+      "x": 922,
+      "y": 429,
+      "customProperties": {
+        "Description": "Necesarios para que el Verificador derive la verificación independientemente de la implementación."
+      },
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "0113b176-4f5f-42c8-b3de-b98338fe7b31"
+    }
+  ],
+  "links": [
+    {
+      "id": "cd532edf-b160-4953-a627-f238a47f0a04",
+      "type": "istar.DependencyLink",
+      "source": "d8c2c7a0-8a53-4a81-9c56-0f15b72b7e01",
+      "target": "0113b176-4f5f-42c8-b3de-b98338fe7b31"
+    },
+    {
+      "id": "9ae53b80-8f80-4d12-ad45-81e0043e2322",
+      "type": "istar.DependencyLink",
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "d8c2c7a0-8a53-4a81-9c56-0f15b72b7e01"
+    },
+    {
+      "id": "930415d1-8676-4652-b10f-1797dce6cdf3",
+      "type": "istar.DependencyLink",
+      "source": "632768df-e52b-4205-8170-7aab5f06b2ad",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "02ce9d75-19e6-4b54-b737-64b3068b3aa1",
+      "type": "istar.DependencyLink",
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "632768df-e52b-4205-8170-7aab5f06b2ad"
+    },
+    {
+      "id": "c96b2ce2-073a-474d-ac56-2a33833277c1",
+      "type": "istar.DependencyLink",
+      "source": "776c2960-94a6-4a66-afe1-a8b157a19e37",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "78c4c235-e29d-4cca-b625-8cb833e47d1d",
+      "type": "istar.DependencyLink",
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "776c2960-94a6-4a66-afe1-a8b157a19e37"
+    },
+    {
+      "id": "bf4fc386-792d-4e58-9649-51985ad45af3",
+      "type": "istar.DependencyLink",
+      "source": "50c5a9e9-7335-407f-a30c-33ed16e39bbe",
+      "target": "a2170fa5-19af-4f68-97f1-a05918fc3c78"
+    },
+    {
+      "id": "ca355c41-b516-4acf-a3c8-a38d5b8511fe",
+      "type": "istar.DependencyLink",
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "50c5a9e9-7335-407f-a30c-33ed16e39bbe"
+    },
+    {
+      "id": "dc046247-6571-4395-82c2-12bdf0efc1c3",
+      "type": "istar.DependencyLink",
+      "source": "e338cae9-49ae-4d41-a182-ac63ab289b04",
+      "target": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c"
+    },
+    {
+      "id": "082e9ac0-afe7-466a-aa79-c0cdf562c26e",
+      "type": "istar.DependencyLink",
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "e338cae9-49ae-4d41-a182-ac63ab289b04"
+    },
+    {
+      "id": "07879d32-b567-4b39-b78e-3fdc1ad58cdf",
+      "type": "istar.DependencyLink",
+      "source": "9a69c3d4-91aa-4679-b50a-7b006d9fd949",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "b8d2cec6-42b0-43dd-8331-49730f960453",
+      "type": "istar.DependencyLink",
+      "source": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c",
+      "target": "9a69c3d4-91aa-4679-b50a-7b006d9fd949"
+    },
+    {
+      "id": "125de93c-63b1-404b-8a32-ec7aabc468fa",
+      "type": "istar.DependencyLink",
+      "source": "ec26b7c9-c373-4fd9-85f4-086556853ee5",
+      "target": "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c"
+    },
+    {
+      "id": "a8ce090d-cc73-4046-8b67-5b4ed12e7418",
+      "type": "istar.DependencyLink",
+      "source": "e9a14acc-4490-41cb-a404-093bd107ed09",
+      "target": "ec26b7c9-c373-4fd9-85f4-086556853ee5"
+    },
+    {
+      "id": "f9295a27-8a74-45c3-bd79-08b6f13a8686",
+      "type": "istar.DependencyLink",
+      "source": "db7b2e31-2e9a-4fa9-822b-86ad9b3022d5",
+      "target": "a2170fa5-19af-4f68-97f1-a05918fc3c78"
+    },
+    {
+      "id": "226fa45b-1950-4014-aba0-be5e83292ddf",
+      "type": "istar.DependencyLink",
+      "source": "e9a14acc-4490-41cb-a404-093bd107ed09",
+      "target": "db7b2e31-2e9a-4fa9-822b-86ad9b3022d5"
+    },
+    {
+      "id": "429937e9-7949-43d5-9220-f6f2d8ee5dfa",
+      "type": "istar.DependencyLink",
+      "source": "567fa95e-3609-4cc8-be68-4c74a2716d4a",
+      "target": "e9a14acc-4490-41cb-a404-093bd107ed09"
+    },
+    {
+      "id": "4b631f3d-1671-4362-bea0-2b9d3b4b4dd2",
+      "type": "istar.DependencyLink",
+      "source": "a2170fa5-19af-4f68-97f1-a05918fc3c78",
+      "target": "567fa95e-3609-4cc8-be68-4c74a2716d4a"
+    },
+    {
+      "id": "6cf0fa48-e6c7-44f3-9943-0d83ec0dc554",
+      "type": "istar.DependencyLink",
+      "source": "140ca79e-8a6e-4d85-807f-876fadd2ce87",
+      "target": "b3c537f7-a43e-445e-9842-50ed74bc0d99"
+    },
+    {
+      "id": "8f5a46cd-8d18-4ff4-ad73-a88010980e8d",
+      "type": "istar.DependencyLink",
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "140ca79e-8a6e-4d85-807f-876fadd2ce87"
+    },
+    {
+      "id": "570f5931-3058-4a8c-a397-8e8ce9b58511",
+      "type": "istar.DependencyLink",
+      "source": "3b8b211b-15bf-4c0a-aa7d-df089e7e45d0",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "e0d4601e-e7aa-4444-ab29-7b437734653d",
+      "type": "istar.DependencyLink",
+      "source": "b3c537f7-a43e-445e-9842-50ed74bc0d99",
+      "target": "3b8b211b-15bf-4c0a-aa7d-df089e7e45d0"
+    },
+    {
+      "id": "21fc6869-52f8-4042-80ba-a778fdb38e0b",
+      "type": "istar.DependencyLink",
+      "source": "23478505-4b89-43aa-a083-58e038df88be",
+      "target": "979e6e3b-599c-491e-ac00-3a70830098b5"
+    },
+    {
+      "id": "d7401741-e1e7-42b6-86e4-b92df6a032cf",
+      "type": "istar.DependencyLink",
+      "source": "b3c537f7-a43e-445e-9842-50ed74bc0d99",
+      "target": "23478505-4b89-43aa-a083-58e038df88be"
+    },
+    {
+      "id": "5ca67a5d-d457-4b68-8896-dd1862e90d44",
+      "type": "istar.DependencyLink",
+      "source": "94105c9c-0957-4476-859c-f35e6ad6b54c",
+      "target": "b3c537f7-a43e-445e-9842-50ed74bc0d99"
+    },
+    {
+      "id": "5ae7d760-a2cf-478e-b699-0c3feb7267de",
+      "type": "istar.DependencyLink",
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "94105c9c-0957-4476-859c-f35e6ad6b54c"
+    },
+    {
+      "id": "5e68c0c5-c89e-4004-b1cc-94e21fb1b415",
+      "type": "istar.DependencyLink",
+      "source": "a93e68e3-da9b-4f9a-8438-c8314fa14370",
+      "target": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60"
+    },
+    {
+      "id": "582d4a71-9c21-499c-98fb-1df3c95569b6",
+      "type": "istar.DependencyLink",
+      "source": "979e6e3b-599c-491e-ac00-3a70830098b5",
+      "target": "a93e68e3-da9b-4f9a-8438-c8314fa14370"
+    },
+    {
+      "id": "7c44fcf1-b153-4c60-bfc4-64e182860ab5",
+      "type": "istar.DependencyLink",
+      "source": "3a042241-d992-437f-854a-c17e0289c785",
+      "target": "979e6e3b-599c-491e-ac00-3a70830098b5"
+    },
+    {
+      "id": "b1df5b2a-6d6a-4cdf-8100-fd514fb994e5",
+      "type": "istar.DependencyLink",
+      "source": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60",
+      "target": "3a042241-d992-437f-854a-c17e0289c785"
+    },
+    {
+      "id": "71a73a0a-55c2-46e9-8f2d-141fa6d46ba5",
+      "type": "istar.DependencyLink",
+      "source": "9246b178-7f14-4e0a-aad4-87f0fd9ce423",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "f55464d0-ed44-4309-be28-602cd788ce1c",
+      "type": "istar.DependencyLink",
+      "source": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60",
+      "target": "9246b178-7f14-4e0a-aad4-87f0fd9ce423"
+    },
+    {
+      "id": "3ddde469-74f1-4244-8fac-8ae6f6be5aa2",
+      "type": "istar.DependencyLink",
+      "source": "7f3b4a11-597f-422e-a607-d71c6f18242a",
+      "target": "23147c4c-9ffd-4382-ad23-8c55bdbc2c60"
+    },
+    {
+      "id": "f170f7d5-5587-42ff-8aa8-bfb42cd7e31a",
+      "type": "istar.DependencyLink",
+      "source": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60",
+      "target": "7f3b4a11-597f-422e-a607-d71c6f18242a"
+    },
+    {
+      "id": "c814ec35-9083-43a1-b079-f3797f249e0c",
+      "type": "istar.DependencyLink",
+      "source": "fc094927-b5d8-481e-8538-ce0d7aafa0f3",
+      "target": "343663fd-e500-485c-99ac-72bdfc7539b2"
+    },
+    {
+      "id": "8577d90f-385f-4ae6-a0d0-fa9560f96ec3",
+      "type": "istar.DependencyLink",
+      "source": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60",
+      "target": "fc094927-b5d8-481e-8538-ce0d7aafa0f3"
+    },
+    {
+      "id": "ffc7da06-4c34-463a-9a20-294ef20994dc",
+      "type": "istar.DependencyLink",
+      "source": "7f9300e1-f862-4c5a-a7dd-d2ea6455c650",
+      "target": "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60"
+    },
+    {
+      "id": "0f707677-6d1a-4d0f-bc8d-52c53572eb36",
+      "type": "istar.DependencyLink",
+      "source": "0113b176-4f5f-42c8-b3de-b98338fe7b31",
+      "target": "7f9300e1-f862-4c5a-a7dd-d2ea6455c650"
+    },
+    {
+      "id": "1b0b9ecc-9b8c-454c-8308-5b1e96b26b09",
+      "type": "istar.DependencyLink",
+      "source": "3fd12a1c-b760-40fe-8d5b-1266a549ecfe",
+      "target": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a"
+    },
+    {
+      "id": "2807a16e-18e1-4b5b-b9a8-8107013034af",
+      "type": "istar.DependencyLink",
+      "source": "0113b176-4f5f-42c8-b3de-b98338fe7b31",
+      "target": "3fd12a1c-b760-40fe-8d5b-1266a549ecfe"
+    },
+    {
+      "id": "58c97c46-7bf6-4dfa-be6e-e2074927b1a4",
+      "type": "istar.DependencyLink",
+      "source": "474b89bc-351c-4b38-94ae-66dfc27aa73b",
+      "target": "0113b176-4f5f-42c8-b3de-b98338fe7b31"
+    },
+    {
+      "id": "7943ac87-07a5-48de-add3-70d8f674ac65",
+      "type": "istar.DependencyLink",
+      "source": "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a",
+      "target": "474b89bc-351c-4b38-94ae-66dfc27aa73b"
+    }
+  ],
+  "display": {
+    "474b89bc-351c-4b38-94ae-66dfc27aa73b": {
+      "width": 106.96875,
+      "height": 53.953125
+    },
+    "3fd12a1c-b760-40fe-8d5b-1266a549ecfe": {
+      "width": 136.96875,
+      "height": 51.953125
+    },
+    "7f9300e1-f862-4c5a-a7dd-d2ea6455c650": {
+      "width": 137.5,
+      "height": 69.953125
+    },
+    "fc094927-b5d8-481e-8538-ce0d7aafa0f3": {
+      "width": 175.96875,
+      "height": 93.953125
+    },
+    "7f3b4a11-597f-422e-a607-d71c6f18242a": {
+      "width": 137.96875,
+      "height": 58.953125
+    },
+    "9246b178-7f14-4e0a-aad4-87f0fd9ce423": {
+      "width": 132.96875,
+      "height": 66.953125
+    },
+    "3a042241-d992-437f-854a-c17e0289c785": {
+      "width": 159.5,
+      "height": 89.953125
+    },
+    "a93e68e3-da9b-4f9a-8438-c8314fa14370": {
+      "width": 109.5,
+      "height": 75.953125
+    },
+    "94105c9c-0957-4476-859c-f35e6ad6b54c": {
+      "width": 144.96875,
+      "height": 57.953125
+    },
+    "23478505-4b89-43aa-a083-58e038df88be": {
+      "width": 131.96875,
+      "height": 52.953125
+    },
+    "3b8b211b-15bf-4c0a-aa7d-df089e7e45d0": {
+      "width": 139.96875,
+      "height": 39.953125
+    },
+    "140ca79e-8a6e-4d85-807f-876fadd2ce87": {
+      "width": 126.96875,
+      "height": 37.953125
+    },
+    "567fa95e-3609-4cc8-be68-4c74a2716d4a": {
+      "width": 125.96875,
+      "height": 78.953125
+    },
+    "db7b2e31-2e9a-4fa9-822b-86ad9b3022d5": {
+      "width": 113.96875,
+      "height": 55.953125
+    },
+    "ec26b7c9-c373-4fd9-85f4-086556853ee5": {
+      "width": 124.5,
+      "height": 65.953125
+    },
+    "9a69c3d4-91aa-4679-b50a-7b006d9fd949": {
+      "width": 99.96875,
+      "height": 71.953125
+    },
+    "e338cae9-49ae-4d41-a182-ac63ab289b04": {
+      "width": 102.96875,
+      "height": 73.953125
+    },
+    "50c5a9e9-7335-407f-a30c-33ed16e39bbe": {
+      "width": 170.96875,
+      "height": 63.953125
+    },
+    "776c2960-94a6-4a66-afe1-a8b157a19e37": {
+      "width": 131.96875,
+      "height": 54.953125
+    },
+    "632768df-e52b-4205-8170-7aab5f06b2ad": {
+      "width": 145.96875,
+      "height": 100.953125
+    },
+    "d8c2c7a0-8a53-4a81-9c56-0f15b72b7e01": {
+      "width": 134.96875,
+      "height": 54.953125
+    },
+    "02ce9d75-19e6-4b54-b737-64b3068b3aa1": {
+      "vertices": [
+        {
+          "x": 808,
+          "y": 236
+        }
+      ]
+    },
+    "b8d2cec6-42b0-43dd-8331-49730f960453": {
+      "vertices": [
+        {
+          "x": 226,
+          "y": 707
+        }
+      ]
+    },
+    "429937e9-7949-43d5-9220-f6f2d8ee5dfa": {
+      "vertices": [
+        {
+          "x": 689,
+          "y": 467
+        }
+      ]
+    },
+    "4b631f3d-1671-4362-bea0-2b9d3b4b4dd2": {
+      "vertices": [
+        {
+          "x": 585,
+          "y": 318
+        }
+      ]
+    },
+    "6cf0fa48-e6c7-44f3-9943-0d83ec0dc554": {
+      "vertices": [
+        {
+          "x": 550,
+          "y": 673
+        }
+      ]
+    },
+    "e0d4601e-e7aa-4444-ab29-7b437734653d": {
+      "vertices": [
+        {
+          "x": 498,
+          "y": 548
+        }
+      ]
+    },
+    "5ca67a5d-d457-4b68-8896-dd1862e90d44": {
+      "vertices": [
+        {
+          "x": 847,
+          "y": 648
+        }
+      ]
+    },
+    "5ae7d760-a2cf-478e-b699-0c3feb7267de": {
+      "vertices": [
+        {
+          "x": 1132,
+          "y": 657
+        }
+      ]
+    },
+    "582d4a71-9c21-499c-98fb-1df3c95569b6": {
+      "vertices": [
+        {
+          "x": 1382,
+          "y": 637
+        }
+      ]
+    },
+    "f170f7d5-5587-42ff-8aa8-bfb42cd7e31a": {
+      "vertices": [
+        {
+          "x": 1094,
+          "y": 228
+        }
+      ]
+    },
+    "58c97c46-7bf6-4dfa-be6e-e2074927b1a4": {
+      "vertices": [
+        {
+          "x": 527,
+          "y": 49
+        }
+      ]
+    },
+    "7943ac87-07a5-48de-add3-70d8f674ac65": {
+      "vertices": [
+        {
+          "x": 219,
+          "y": 59
+        }
+      ]
+    },
+    "d9bae87d-d03c-471e-ba4e-ba730fdbaa0c": {
+      "collapsed": true
+    },
+    "b3c537f7-a43e-445e-9842-50ed74bc0d99": {
+      "collapsed": true
+    },
+    "979e6e3b-599c-491e-ac00-3a70830098b5": {
+      "collapsed": true
+    },
+    "23147c4c-9ffd-4382-ad23-8c55bdbc2c60": {
+      "collapsed": true
+    },
+    "e9a14acc-4490-41cb-a404-093bd107ed09": {
+      "collapsed": true
+    },
+    "343663fd-e500-485c-99ac-72bdfc7539b2": {
+      "collapsed": true
+    },
+    "a2170fa5-19af-4f68-97f1-a05918fc3c78": {
+      "collapsed": true
+    },
+    "d30b6b13-29f9-4538-b5e5-ebc2f4baeb60": {
+      "collapsed": true
+    },
+    "0113b176-4f5f-42c8-b3de-b98338fe7b31": {
+      "collapsed": true
+    },
+    "df77dbf7-db0b-4ac1-99b3-52a5aa772e8a": {
+      "collapsed": true
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Wed, 02 Dec 2026 21:50:10 GMT",
+  "diagram": {
+    "width": 1748,
+    "height": 840,
+    "name": "CIM_MDA_Agentes_v5_NomenclaturaIstar",
+    "customProperties": {
+      "Description": "CIM v5 (versión final): conserva las dependencias y vínculos del CIM v4. Ajusta la nomenclatura i*: los dependums Goal se redactan como estados alcanzados, los Task comienzan con un verbo en infinitivo y los Resource se mantienen como sustantivos. Los actores se modelan como agentes i*, salvo el Equipo de Desarrollo, que se mantiene como rol."
+    }
+  }
+}

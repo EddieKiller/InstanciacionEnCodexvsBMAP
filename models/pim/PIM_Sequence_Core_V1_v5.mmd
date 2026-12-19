@@ -1,0 +1,129 @@
+sequenceDiagram
+    actor TEAM as HumanActor / Equipo de Desarrollo
+    participant OR as Orquestador
+    participant DC as Descomponedor
+    participant AR as Arquitecto
+    participant EX as Explorador
+    participant IM as Implementador
+    participant VR as Verificador
+    participant AS as Auditor de Seguridad
+
+    %% =====================================================
+    %% Fase 1 — Especificación
+    %% =====================================================
+    TEAM->>OR: Intención de negocio
+    OR->>DC: DELEGATE_TASK + Context(summary)
+    DC-->>OR: PROVIDE_RESULT<br/>Specification + TaskList
+
+    OR->>TEAM: Solicitar Gate S01 [PENDING]<br/>reviews: Specification + TaskList
+
+    opt Ajustes solicitados durante revisión de S01
+        TEAM-->>OR: Feedback de revisión<br/>(S01 permanece PENDING)
+        OR->>DC: PROVIDE_FEEDBACK
+        DC-->>OR: PROVIDE_RESULT<br/>Revised Specification + TaskList
+        OR->>TEAM: Actualizar revisión S01<br/>nuevas revisiones de Artifact
+    end
+
+    TEAM-->>OR: Decidir Gate S01<br/>APPROVED / REJECTED
+
+    alt Gate S01 APPROVED
+        %% =================================================
+        %% Fase 2 — Exploración y arquitectura
+        %% =================================================
+        OR->>AR: DELEGATE_TASK<br/>Specification + TaskList
+
+        opt Architect requiere evidencia dirigida del Codebase
+            AR->>EX: REQUEST_INFO<br/>Codebase + scope
+            EX-->>AR: PROVIDE_RESULT<br/>SystemMap
+        end
+
+        AR-->>OR: PROVIDE_RESULT<br/>TechnicalPlan [+ SystemMap]
+
+        OR->>TEAM: Solicitar Gate S02 [PENDING]<br/>reviews: Specification + TechnicalPlan [+ SystemMap si fue producido]
+
+        opt Ajustes solicitados durante revisión de S02
+            TEAM-->>OR: Feedback de revisión<br/>(S02 permanece PENDING)
+            OR->>AR: PROVIDE_FEEDBACK
+            opt Architect requiere nueva evidencia
+                AR->>EX: REQUEST_INFO<br/>Codebase + scope
+                EX-->>AR: PROVIDE_RESULT<br/>Revised SystemMap
+            end
+            AR-->>OR: PROVIDE_RESULT<br/>Revised TechnicalPlan [+ SystemMap]
+            OR->>TEAM: Actualizar revisión S02<br/>nuevas revisiones de Artifact
+        end
+
+        TEAM-->>OR: Decidir Gate S02<br/>APPROVED / REJECTED
+
+        alt Gate S02 APPROVED
+            %% =============================================
+            %% Fase 3 — Implementación y verificación
+            %% =============================================
+            AR->>IM: DELEGATE_TASK<br/>Specification + TechnicalPlan [+ SystemMap]
+            IM-->>VR: PROVIDE_RESULT<br/>Specification + ChangeSet
+
+            loop Hasta obtener verificación funcional satisfactoria
+                VR->>VR: Derive verification scope<br/>Specification + Codebase + ChangeSet
+                VR->>VR: Select existing tests and/or<br/>create/update verification tests
+                VR->>VR: Publish/Update TestSuite
+                VR->>VR: Execute TestSuite<br/>against exact ChangeSet revision
+
+                alt Verificación fallida
+                    VR-->>IM: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                    IM-->>VR: PROVIDE_RESULT<br/>Specification + Revised ChangeSet
+                else Verificación aprobada
+                    VR-->>AS: PROVIDE_RESULT<br/>ChangeSet + TestSuite + ExecutionTrace
+                end
+            end
+
+            %% =============================================
+            %% Fase 4 — Auditoría de seguridad
+            %% =============================================
+            AS->>AS: Security review
+            AS-->>OR: PROVIDE_RESULT<br/>SecurityReport
+
+            %% =============================================
+            %% Fase 5 — Gate final y remediación dirigida
+            %% =============================================
+            OR->>TEAM: Solicitar Gate S07/S08 [PENDING]<br/>reviews: SecurityReport + ChangeSet + ExecutionTrace
+
+            loop Mientras HumanActor solicite cambios de seguridad
+                TEAM-->>OR: Feedback de revisión<br/>(S07/S08 permanece PENDING)
+
+                OR->>AS: PROVIDE_FEEDBACK<br/>dirección de mitigación aprobada
+                AS->>IM: PROVIDE_FEEDBACK<br/>Security findings a corregir
+                IM-->>VR: PROVIDE_RESULT<br/>Specification + Revised ChangeSet
+
+                loop Hasta verificar satisfactoriamente la candidata corregida
+                    VR->>VR: Re-evaluate verification scope
+                    VR->>VR: Reuse/select/update TestSuite as required
+                    VR->>VR: Execute TestSuite<br/>against exact Revised ChangeSet
+
+                    alt Verificación fallida
+                        VR-->>IM: PROVIDE_FEEDBACK<br/>ExecutionTrace + verification result
+                        IM-->>VR: PROVIDE_RESULT<br/>Specification + Revised ChangeSet
+                    else Verificación aprobada
+                        VR-->>AS: PROVIDE_RESULT<br/>Revised ChangeSet + TestSuite + ExecutionTrace
+                    end
+                end
+
+                AS->>AS: Re-audit same verified candidate
+                AS-->>OR: PROVIDE_RESULT<br/>Revised SecurityReport
+
+                OR->>TEAM: Actualizar revisión S07/S08<br/>SecurityReport + ChangeSet + ExecutionTrace finales
+            end
+
+            TEAM-->>OR: Decidir Gate S07/S08<br/>APPROVED / REJECTED
+
+            alt Gate S07/S08 APPROVED
+                OR-->>TEAM: Proceso listo para cierre
+            else Gate S07/S08 REJECTED
+                Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+            end
+
+        else Gate S02 REJECTED
+            Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+        end
+
+    else Gate S01 REJECTED
+        Note over OR,TEAM: La continuación queda bloqueada.<br/>El camino de remediación posterior al rechazo<br/>no está definido en Core-V1.
+    end

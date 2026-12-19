@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"raw-event.schema.json",
+  "title":"Raw App Server Event",
+  "type":"object",
+  "additionalProperties":true,
+  "required":["captured_at","payload"],
+  "properties":{
+    "captured_at":{"type":"string","format":"date-time"},
+    "direction":{"enum":["server_to_client","client_to_server"]},
+    "evidence_ref":{"type":["string","null"]},
+    "payload":{"type":"object"}
+  }
+}

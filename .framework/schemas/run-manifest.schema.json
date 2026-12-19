@@ -1,0 +1,28 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"run-manifest.schema.json",
+  "title":"Core-V1 Run Manifest",
+  "type":"object",
+  "additionalProperties":true,
+  "required":["run_id","run_kind","framework_version","pim_domain_version","pim_sequence_version","obligations_version","repository","base_sha","benchmark","model","reasoning_effort","sandbox_mode","instrumentation_version","normalizer_version","analyzer_version"],
+  "properties":{
+    "run_id":{"type":"string","minLength":1},
+    "run_kind":{"enum":["pilot","experiment","synthetic_smoke","d30-pre-p0-native-appserver","d30-live-instrumental-preflight"]},
+    "experimental_case":{"enum":["P0","E1","E2","E3"]},
+    "baseline_manifest_sha256":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "approval_record_sha256":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "pim_domain_version":{"const":"Core-V1-v5"},
+    "pim_sequence_version":{"const":"Core-V1-v5"},
+    "obligations_version":{"const":"Core-V1-v8"},
+    "repository":{"type":"string","minLength":1},
+    "base_sha":{"type":"string","minLength":7},
+    "benchmark":{"enum":["FeatureBench","synthetic"]},
+    "instance_id":{"type":["string","null"]},
+    "model":{"type":"string","minLength":1},
+    "reasoning_effort":{"type":"string","minLength":1},
+    "sandbox_mode":{"type":"string","minLength":1},
+    "network_access":{"type":"boolean"},
+    "approval_policy":{"type":"string","minLength":1},
+    "max_concurrent_subagents":{"type":"integer","minimum":1}
+  }
+}

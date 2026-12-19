@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "thread-binding.schema.json",
+  "title": "Core-V1 Thread Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["thread_id","session_id","agent_id","role_profile_id","parent_thread_id","spawn_call_id","bound_at","closed_at","evidence_ref"],
+  "properties": {
+    "thread_id":{"type":"string","minLength":1},
+    "session_id":{"type":["string","null"]},
+    "agent_id":{"type":"string","minLength":1},
+    "role_profile_id":{"type":"string","minLength":1},
+    "parent_thread_id":{"type":["string","null"]},
+    "spawn_call_id":{"type":["string","null"]},
+    "bound_at":{"type":"string","format":"date-time"},
+    "closed_at":{"type":["string","null"],"format":"date-time"},
+    "evidence_ref":{"type":["string","null"]}
+  }
+}

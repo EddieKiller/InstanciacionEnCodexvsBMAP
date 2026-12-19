@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"handoff.schema.json",
+  "title":"Core-V1 Handoff",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["handoff_id","source","target","intent","purpose","status","artifact_refs"],
+  "$defs":{
+    "artifactRef":{"type":"object","additionalProperties":false,"required":["artifact_id","artifact_type","revision"],"properties":{"artifact_id":{"type":"string","minLength":1},"artifact_type":{"enum":["Specification","Codebase","SystemMap","TechnicalPlan","ChangeSet","TestSuite","TaskList","SecurityReport","ExecutionTrace"]},"revision":{"type":"integer","minimum":1}}},
+    "participant":{"type":"object","additionalProperties":false,"required":["agent_id","role"],"properties":{"agent_id":{"type":["string","null"]},"role":{"type":"string","minLength":1}}},
+    "contextSource":{"type":"object","additionalProperties":false,"required":["source_kind","source_id"],"properties":{"source_kind":{"enum":["Artifact","SemanticMemory","EpisodicMemory"]},"source_id":{"type":"string","minLength":1},"revision":{"type":["integer","null"],"minimum":1}},"allOf":[{"if":{"properties":{"source_kind":{"const":"Artifact"}},"required":["source_kind"]},"then":{"required":["revision"],"properties":{"revision":{"type":"integer","minimum":1}}}}]}
+  },
+  "properties":{
+    "handoff_id":{"type":"string","minLength":1},
+    "source":{"$ref":"#/$defs/participant"},
+    "target":{"$ref":"#/$defs/participant"},
+    "intent":{"enum":["DELEGATE_TASK","PROVIDE_RESULT","PROVIDE_FEEDBACK","REQUEST_INFO"]},
+    "purpose":{"type":"string","minLength":1},
+    "status":{"enum":["PENDING","ACCEPTED","REJECTED","COMPLETED","FAILED"]},
+    "artifact_refs":{"type":"array","items":{"$ref":"#/$defs/artifactRef"}},
+    "context":{"anyOf":[{"type":"object","additionalProperties":false,"required":["context_id","summary","source_refs"],"properties":{"context_id":{"type":"string","minLength":1},"summary":{"type":"string","minLength":1},"source_refs":{"type":"array","items":{"$ref":"#/$defs/contextSource"}}}},{"type":"null"}]},
+    "runtime_correlation":{"type":["object","null"],"additionalProperties":false,"properties":{"call_id":{"type":["string","null"]},"sender_thread_id":{"type":["string","null"]},"receiver_thread_id":{"type":["string","null"]}}}
+  }
+}

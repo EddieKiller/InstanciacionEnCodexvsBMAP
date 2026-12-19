@@ -1,0 +1,164 @@
+classDiagram
+direction TB
+
+class Agent {
+    +String id
+}
+
+class HumanActor {
+    +String id
+    +String name
+}
+
+class Gate {
+    +String id
+    +String purpose
+    +GateStatus status
+    +String feedback
+}
+
+class GateStatus {
+    <<enumeration>>
+    PENDING
+    APPROVED
+    REJECTED
+}
+
+class RoleProfile {
+    +String id
+    +String name
+    +String purpose
+}
+
+class Capability {
+    +String id
+    +String name
+    +String description
+}
+
+class IOContract {
+    +String id
+}
+
+class IOContractEntry {
+    +String id
+    +IODirection direction
+    +ArtifactSubtype artifactType
+}
+
+class AccessPolicy {
+    +String id
+}
+
+class AccessRule {
+    +String id
+    +AccessOperation operation
+    +ArtifactSubtype artifactType
+}
+
+class Handoff {
+    +String id
+    +HandoffIntent intent
+    +String purpose
+    +HandoffStatus status
+}
+
+class HandoffIntent {
+    <<enumeration>>
+    DELEGATE_TASK
+    PROVIDE_RESULT
+    PROVIDE_FEEDBACK
+    REQUEST_INFO
+}
+
+class HandoffStatus {
+    <<enumeration>>
+    PENDING
+    ACCEPTED
+    REJECTED
+    COMPLETED
+    FAILED
+}
+
+class Context {
+    +String id
+    +String summary
+}
+
+class ContextSource {
+    <<abstract>>
+    +String id
+}
+
+class Artifact {
+    <<abstract>>
+    +String id
+    +Integer revision
+}
+
+class Memory {
+    <<abstract>>
+    +String id
+    +String description
+}
+
+class EpisodicMemory
+class SemanticMemory
+class ProceduralMemory
+
+class Specification
+class Codebase
+class SystemMap
+class TechnicalPlan
+class ChangeSet
+class TestSuite
+class TaskList
+class SecurityReport
+class ExecutionTrace
+
+Agent "0..*" --> "1" RoleProfile : configuredBy
+
+RoleProfile "0..*" --> "0..*" Capability : declares
+RoleProfile "0..*" --> "0..*" IOContract : defines
+RoleProfile "0..*" --> "0..*" AccessPolicy : constrainedBy
+
+IOContract "1" *-- "1..*" IOContractEntry : contains
+AccessPolicy "1" *-- "0..*" AccessRule : contains
+
+Capability "0..*" --> "0..*" ProceduralMemory : supportedBy
+
+Agent "1" -- "0..*" Handoff : produces
+Agent "1" -- "0..*" Handoff : consumes
+
+Agent "1" --> "0..*" Gate : requests
+HumanActor "1" --> "0..*" Gate : decides
+Gate "1" --> "1..*" Artifact : reviews
+
+Handoff "1" --> "0..1" Context : providesContext
+Handoff "1" --> "0..*" Artifact : transfers
+
+Context "0..*" --> "0..*" ContextSource : references
+
+ContextSource <|-- Artifact
+ContextSource <|-- EpisodicMemory
+ContextSource <|-- SemanticMemory
+
+Memory <|-- EpisodicMemory
+Memory <|-- SemanticMemory
+Memory <|-- ProceduralMemory
+
+Artifact <|-- Specification
+Artifact <|-- Codebase
+Artifact <|-- SystemMap
+Artifact <|-- TechnicalPlan
+Artifact <|-- ChangeSet
+Artifact <|-- TestSuite
+Artifact <|-- TaskList
+Artifact <|-- SecurityReport
+Artifact <|-- ExecutionTrace
+
+note for IOContractEntry "IODirection ∈ {INPUT, OUTPUT}"
+note for AccessRule "AccessOperation ∈ {READ, WRITE, CREATE}"
+note for Handoff "HandoffIntent ∈ {DELEGATE_TASK, PROVIDE_RESULT, PROVIDE_FEEDBACK, REQUEST_INFO}"
+note for Context "Context representa la vista activa de información relevante para una interacción. Puede referenciar artefactos, memoria episódica y memoria semántica."
+note for Memory "Memory es una abstracción de conocimiento o experiencia persistente y recuperable. Se especializa en memoria episódica, semántica y procedural."
