@@ -47,3 +47,9 @@ Fuentes del software: [FeatureBench](https://huggingface.co/datasets/LiberCoders
 - `python comparison/draw.py` reproduce la prioridad por semilla y muestra las candidatas compatibles con una GPU. La elegibilidad final requiere el control externo descrito arriba.
 - `python comparison/check_profiles.py` inicia dos App Servers sin turno de modelo y consulta config/read para verificar los valores que Codex cargó en cada brazo.
 - `python comparison/analyze.py comparison/ejecuciones.csv` calcula los dos contrastes exactos y Holm cuando las 12 filas formales tienen conteos, evidencia y estado `valida`.
+
+## Estado de aislamiento del piloto
+
+En Windows con Codex CLI 0.166.0 y sandbox unelevated, los perfiles cargaron los valores previstos. El 19 de diciembre de 2026 una sonda de App Server command/exec con workspaceWrite y networkAccess=false consiguió abrir una conexión TCP externa y leer un señuelo sintético fuera del objetivo. Por ese motivo el piloto en este entorno está bloqueado. El control se hizo sin turno de modelo y sin leer datos del oráculo.
+
+Para repetir el diagnóstico, usar un señuelo sintético junto al evaluador, abrir la terminal del controlador en la tarea preparada y seleccionar el CODEX_HOME del tratamiento. Ejecutar `python <ruta-controlador>/comparison/check_isolation.py --marker <ruta-del-señuelo>`. Un código distinto de cero detiene el piloto. La comprobación debe repetirse dentro de la ruta efectiva de ejecución de cada tratamiento. Una máquina/contenedor de trabajo limpio requiere su propio control de salida y acceso a archivos antes de medir. El agente no debe poder abrir el socket Docker del anfitrión.
