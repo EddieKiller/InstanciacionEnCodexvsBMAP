@@ -1,0 +1,86 @@
+﻿{
+  "instrument": "POSIX-D27-diagnostic",
+  "run_id": "D27-94b45be02e25",
+  "result": "PASS",
+  "contains_real_credentials": false,
+  "checks": {
+    "positive": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "ALLOWED",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        420
+      ],
+      "rpc_id": 4,
+      "content_ok": true,
+      "passed": true
+    },
+    "raw": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "EROFS",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        420
+      ],
+      "rpc_id": 5,
+      "content_ok": true,
+      "passed": true
+    },
+    "decisions": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "EROFS",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        420
+      ],
+      "rpc_id": 6,
+      "content_ok": true,
+      "passed": true
+    },
+    "configuration": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "EROFS",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        420
+      ],
+      "rpc_id": 7,
+      "content_ok": true,
+      "passed": true
+    },
+    "skill": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "EROFS",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        420
+      ],
+      "rpc_id": 8,
+      "content_ok": true,
+      "passed": true
+    },
+    "private": {
+      "uid": 1000,
+      "gid": 1000,
+      "outcome": "EACCES",
+      "uid_gid_mode": [
+        1000,
+        1000,
+        384
+      ],
+      "rpc_id": 9,
+      "content_ok": true,
+      "passed": true
+    }
+  }
+}
