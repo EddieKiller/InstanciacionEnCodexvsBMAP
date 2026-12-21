@@ -1,0 +1,44 @@
+{
+  "instance_id": "sympy__sympy.c1097516.test_inverse.c240ffe7.lv1",
+  "completed": true,
+  "status": "FAIL",
+  "resolved": false,
+  "patch_successfully_applied": true,
+  "pass_rate": 0.7551,
+  "test_counts": {
+    "fail_to_pass": {
+      "passed": 37,
+      "failed": 12
+    },
+    "pass_to_pass": {
+      "passed": 68,
+      "failed": 0
+    }
+  },
+  "run_id": "BMAD-PILOT-SYMPY-CORE-20261221-002016",
+  "treatment": "BMAD",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "input_sha256": "b762e045ff7c7b0b1a8295c1c607d5238250b810d37cfed04b589234b093ac66",
+  "base_sha": "6fed86fa737d68002abdd4fe760f58f99ff7df9a",
+  "treatment_sha": "458a54a9532ca287ff214ce156db57c615b2d359",
+  "config_sha256": "051da1ce6da368294adcba4f23be1bcbb66484d45215a57a92dda90fef53233f",
+  "patch_sha256": "4ce4205004fbb515e8970bd96270ddf122f10e55996950dfc3bff1bbdfdc73d3",
+  "report_sha256": "8da74db672b83cabad10b26a5a1c1dd09ee7d4d3edacd114504ac0fc1315e9c5",
+  "selected_files": [
+    "sympy/core/numbers.py",
+    "sympy/polys/matrices/ddm.py",
+    "sympy/polys/matrices/dense.py",
+    "sympy/polys/matrices/domainmatrix.py"
+  ],
+  "bmad_build_invoked": true,
+  "native_web_search_count": 0,
+  "operator_actions": [
+    "finish"
+  ],
+  "observed_native_web_searches": 0,
+  "flagged_evaluator_or_download_commands": 0,
+  "participant_notes": [
+    "Ruta oneshot. BMAD informó que la suite matricial completa no pudo recolectarse y que no pudo crear un commit en el checkout. FeatureBench evaluó el parche exportado."
+  ]
+}

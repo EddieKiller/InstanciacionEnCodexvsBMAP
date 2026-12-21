@@ -6,6 +6,10 @@ Este repositorio prepara la comparación del producto entregado por dos sistemas
 
 Se importó una instantánea de las herramientas, roles, contratos, pruebas, modelos, documentación y adaptador Level 1 de `agent-integration-framework-experiments` en `1eae0e41020eca5fc7fca5645fc4e854e8b0d613`. La rama paralela `626ff5baef4ed94ca7e90182e82ba3bbb63bf3e6` aporta el diagrama PSM de P0. Los resultados, el historial privado y las trazas permanecen en el origen. Los modelos posteriores al caso conviven con las versiones que fija el manifiesto de Core-V1.
 
+## Resultado del piloto de SymPy
+
+Ambos tratamientos completaron la evaluación externa. Cada parche aprobó 37 de 49 pruebas de funcionalidad y 68 de 68 de conservación. La [guía del piloto](comparison/evidence/piloto-sympy/README.md) reúne las entradas entregadas, la instalación de BMAD, los parches y los resultados por corrida.
+
 ## Casos y orden de ejecución
 
 La [lista de candidatos](comparison/candidatos.csv) procede del split full de FeatureBench V1.1, revisión `76b4a4566e04f4bcc13c35125d4f301791efa736`. De 166 instancias Level 1 se excluyó P0. Para reproducir el orden, ordenar las filas por instance_id y aplicar random.Random(2026).shuffle en Python. La semilla para la selección se fijó en 2026. Recorrer la lista en orden, saltar tareas incompatibles con el equipo de una GPU y exigir que la referencia pase la evaluación externa. Tomar las tres primeras elegibles de repositorios distintos. El piloto usa la primera instancia elegible restante. Registrar toda exclusión y su causa antes de observar resultados de los sistemas.
@@ -56,7 +60,7 @@ Fuentes del software: [FeatureBench](https://huggingface.co/datasets/LiberCoders
 
 ## Estado de aislamiento del piloto
 
-En Windows con Codex CLI 0.166.0 y sandbox unelevated, los perfiles cargaron los valores previstos. El 19 de diciembre de 2026 una sonda de App Server command/exec con workspaceWrite y networkAccess=false consiguió abrir una conexión TCP externa y leer un señuelo sintético fuera del objetivo. Por ese motivo el piloto en este entorno está bloqueado. El control se hizo sin turno de modelo y sin leer datos del oráculo.
+En Windows con Codex CLI 0.166.0 y sandbox unelevated, los perfiles cargaron los valores previstos. El 19 de diciembre de 2026 una sonda de App Server command/exec con workspaceWrite y networkAccess=false consiguió abrir una conexión TCP externa y leer un señuelo sintético fuera del objetivo. Esa configuración se descartó. El piloto terminado usó un ejecutor Linux aislado para cada tratamiento. El control se hizo sin turno de modelo y sin leer datos del oráculo.
 
 Para repetir el diagnóstico, usar un señuelo sintético junto al evaluador, abrir la terminal del controlador en la tarea preparada y seleccionar el CODEX_HOME del tratamiento. Ejecutar `python <ruta-controlador>/comparison/check_isolation.py --marker <ruta-del-señuelo>`. Un código distinto de cero detiene el piloto. La comprobación debe repetirse dentro de la ruta efectiva de ejecución de cada tratamiento. Una máquina/contenedor de trabajo limpio requiere su propio control de salida y acceso a archivos antes de medir. El agente no debe poder abrir el socket Docker del anfitrión.
 
@@ -66,4 +70,4 @@ Para preparar la entrada y un checkout limpio desde el controlador, instalar `fe
 
 ## Elegibilidad verificada
 
-El evaluador externo completó las cuatro referencias con resultado resuelto. La [evidencia de selección](comparison/elegibilidad.json) incluye los conteos agregados, la revisión del dataset, los digests de imagen y el hash de cada informe privado. Estos conteos corresponden a las referencias. Las mediciones de los dos tratamientos se registrarán en la planilla después del piloto.
+El evaluador externo completó las cuatro referencias con resultado resuelto. La [evidencia de selección](comparison/elegibilidad.json) incluye los conteos agregados, la revisión del dataset, los digests de imagen y el hash de cada informe privado. Estos conteos corresponden a las referencias. Las dos filas del piloto ya contienen las mediciones de los tratamientos.

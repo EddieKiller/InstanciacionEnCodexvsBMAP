@@ -1,0 +1,17 @@
+{
+  "source": "raw-appserver-events.jsonl",
+  "line": 14,
+  "evidence_ref": "raw:e9292ed74b5c4d37b7db20d8c01319b4:14",
+  "timestamp": "2026-12-21T16:54:43.919830Z",
+  "method": "turn/start",
+  "direction": "client_to_server",
+  "thread_id": "01a29986-e31b-77e0-80ee-7731966e871b",
+  "input": [
+    {
+      "type": "text",
+      "text_ref": "../piloto-sympy/enunciado.md",
+      "sha256": "b762e045ff7c7b0b1a8295c1c607d5238250b810d37cfed04b589234b093ac66",
+      "bytes": 28185
+    }
+  ]
+}

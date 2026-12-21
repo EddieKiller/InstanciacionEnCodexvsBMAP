@@ -1,0 +1,364 @@
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index 23e3eacb7a0fe1302d832145d83d433931fd3fab..9f98a8f1a649bc5e731c27ca1e001b8a37e4e30f 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -39,6 +39,62 @@
+ _LOG2 = math.log(2)
+ 
+ 
++def all_close(expr1, expr2, rtol=1e-5, atol=1e-8):
++    """Recursively compare expressions, allowing approximate numbers."""
++    if isinstance(expr1, (list, tuple)) or isinstance(expr2, (list, tuple)):
++        if type(expr1) is not type(expr2) or len(expr1) != len(expr2):
++            return False
++        return all(all_close(a, b, rtol, atol) for a, b in zip(expr1, expr2))
++
++    a, b = sympify(expr1), sympify(expr2)
++
++    if isinstance(a, Number) and isinstance(b, Number):
++        try:
++            return bool(abs(a.evalf() - b.evalf()) <=
++                        atol + rtol * abs(b.evalf()))
++        except (TypeError, ValueError):
++            return a == b
++
++    # Add and Mul are associative/commutative, and unevaluated instances can
++    # have their arguments in different orders.  Remove their respective
++    # identity terms before matching the remaining arguments.
++    if b.is_Add and not a.is_Add:
++        return all_close(b, a, rtol, atol)
++    if b.is_Mul and not a.is_Mul:
++        return all_close(b, a, rtol, atol)
++    if a.is_Add and (b.is_Add or not b.is_Add):
++        aa = [x for x in a.args if not (x.is_number and
++             bool(abs(x.evalf()) <= atol))]
++        bargs = b.args if b.is_Add else (b,)
++        bb = [x for x in bargs if not (x.is_number and
++             bool(abs(x.evalf()) <= atol))]
++        if len(aa) != len(bb):
++            return False
++        return all(all_close(x, y, rtol, atol)
++                   for x, y in zip(ordered(aa), ordered(bb)))
++
++    if a.is_Mul:
++        aa = [x for x in a.args if not (x.is_number and
++             bool(abs(x.evalf() - 1) <= 1e-12))]
++        bargs = b.args if b.is_Mul else (b,)
++        bb = [x for x in bargs if not (x.is_number and
++             bool(abs(x.evalf() - 1) <= 1e-12))]
++        if len(aa) != len(bb):
++            return False
++        return all(all_close(x, y, rtol, atol)
++                   for x, y in zip(ordered(aa), ordered(bb)))
++
++    if type(a) is not type(b):
++        return False
++    if isinstance(a, Basic):
++        if not a.args:
++            return a == b
++        if len(a.args) != len(b.args):
++            return False
++        return all(all_close(x, y, rtol, atol) for x, y in zip(a.args, b.args))
++    return a == b
++
++
+ def comp(z1, z2, tol=None):
+     r"""Return a bool indicating whether the error between z1 and z2
+     is $\le$ ``tol``.
+@@ -4492,4 +4548,4 @@ def _register_classes():
+ 
+ _register_classes()
+ 
+-_illegal = (S.NaN, S.Infinity, S.NegativeInfinity, S.ComplexInfinity)
+\ No newline at end of file
++_illegal = (S.NaN, S.Infinity, S.NegativeInfinity, S.ComplexInfinity)
+diff --git a/sympy/polys/matrices/ddm.py b/sympy/polys/matrices/ddm.py
+index a59eb716ae717751cf809b74e78e86babe1a5a6a..87d0f0ea791b5e95e6b513ce34475ef4d8c1c027 100644
+--- a/sympy/polys/matrices/ddm.py
++++ b/sympy/polys/matrices/ddm.py
+@@ -75,7 +75,9 @@ class takes care of copying etc and also stores a Domain object associated
+ 
+ from sympy.polys.domains import QQ
+ 
+-from .dense import ddm_transpose, ddm_isub, ddm_ineg, ddm_irmul, ddm_imatmul, ddm_irref_den, ddm_idet, ddm_ilu_split, ddm_ilu_solve, ddm_berk
++from .dense import (ddm_transpose, ddm_iadd, ddm_isub, ddm_ineg, ddm_imul,
++                    ddm_irmul, ddm_imatmul, ddm_irref_den, ddm_idet,
++                    ddm_iinv, ddm_ilu_split, ddm_ilu_solve, ddm_berk)
+ 
+ 
+ 
+diff --git a/sympy/polys/matrices/dense.py b/sympy/polys/matrices/dense.py
+index 4b82dae9e65b4163c47354440afaa8c08b93f005..e70b6d39b2b7dbf49bcda23d608792de4d52e2ff 100644
+--- a/sympy/polys/matrices/dense.py
++++ b/sympy/polys/matrices/dense.py
+@@ -72,6 +72,13 @@ def ddm_isub(a: list[list[R]], b: Sequence[Sequence[R]]) -> None:
+             ai[j] -= bij
+ 
+ 
++def ddm_iadd(a: list[list[R]], b: Sequence[Sequence[R]]) -> None:
++    """a += b"""
++    for ai, bi in zip(a, b):
++        for j, bij in enumerate(bi):
++            ai[j] += bij
++
++
+ def ddm_ineg(a: list[list[R]]) -> None:
+     """a <-- -a"""
+     for ai in a:
+@@ -93,6 +100,13 @@ def ddm_irmul(a: list[list[R]], b: R) -> None:
+             ai[j] = b * aij
+ 
+ 
++def ddm_imul(a: list[list[R]], b: R) -> None:
++    """a <-- a*b"""
++    for ai in a:
++        for j, aij in enumerate(ai):
++            ai[j] = aij * b
++
++
+ def ddm_imatmul(
+     a: list[list[R]], b: Sequence[Sequence[R]], c: Sequence[Sequence[R]]
+ ) -> None:
+@@ -104,6 +118,50 @@ def ddm_imatmul(
+             ai[j] = sum(map(mul, bi, cTj), ai[j])
+ 
+ 
++def ddm_iinv(ainv: list[list[R]], a: Sequence[Sequence[R]], K) -> None:
++    """Replace ``ainv`` with the inverse of ``a`` in place.
++
++    The input matrix is used only for reading.  Gauss-Jordan elimination is
++    performed on a separate augmented matrix so that callers can safely keep
++    using ``a`` after this operation.
++    """
++    if not K.is_Field:
++        raise DMDomainError("Not a field")
++
++    n = len(a)
++    if any(len(row) != n for row in a):
++        raise DMNonSquareMatrixError("Inverse of non-square matrix")
++
++    if n == 0:
++        ainv[:] = []
++        return
++
++    one, zero = K.one, K.zero
++    aug = [list(row) + [one if i == j else zero for j in range(n)]
++           for i, row in enumerate(a)]
++
++    for col in range(n):
++        pivot = next((row for row in range(col, n) if aug[row][col]), None)
++        if pivot is None:
++            raise DMNonInvertibleMatrixError("Matrix det == 0; not invertible")
++        if pivot != col:
++            aug[col], aug[pivot] = aug[pivot], aug[col]
++
++        pivot_value = aug[col][col]
++        if pivot_value != one:
++            inv_pivot = K.quo(one, pivot_value)
++            aug[col] = [value * inv_pivot for value in aug[col]]
++
++        for row in range(n):
++            if row == col:
++                continue
++            factor = aug[row][col]
++            if factor:
++                aug[row] = [x - factor * y for x, y in zip(aug[row], aug[col])]
++
++    ainv[:] = [row[n:] for row in aug]
++
++
+ 
+ 
+ 
+@@ -821,4 +879,4 @@ def ddm_berk(M, K):
+ 
+     qout = [[K.zero] for _ in range(n+1)]
+     ddm_imatmul(qout, T, q)
+-    return qout
+\ No newline at end of file
++    return qout
+diff --git a/sympy/polys/matrices/domainmatrix.py b/sympy/polys/matrices/domainmatrix.py
+index 07c716bd983fbddffae96b7101a5e26df83e7f60..8d743ae05a650bec11f531ae1b8d8b12c6dab4f1 100644
+--- a/sympy/polys/matrices/domainmatrix.py
++++ b/sympy/polys/matrices/domainmatrix.py
+@@ -1355,6 +1355,12 @@ def __sub__(A, B):
+         A, B = A.unify(B, fmt='dense')
+         return A.sub(B)
+ 
++    def __add__(A, B):
++        if not isinstance(B, DomainMatrix):
++            return NotImplemented
++        A, B = A.unify(B, fmt='dense')
++        return A.add(B)
++
+     def __neg__(A):
+         return A.neg()
+ 
+@@ -1371,6 +1377,86 @@ def __mul__(A, B):
+         else:
+             return NotImplemented
+ 
++    def __rmul__(A, B):
++        if B in A.domain:
++            return A.rscalarmul(B)
++        elif isinstance(B, DomainScalar):
++            A, B = A.unify(B)
++            return A.rscalarmul(B.element)
++        else:
++            return NotImplemented
++
++    def scalarmul(A, b):
++        """Multiply every entry on the right by a domain scalar."""
++        if b not in A.domain:
++            raise DMDomainError("Scalar is not in the matrix domain")
++        if b == A.domain.one:
++            return A
++        return A.from_rep(A.rep.mul(b))
++
++    def rscalarmul(A, b):
++        """Multiply every entry on the left by a domain scalar."""
++        if b not in A.domain:
++            raise DMDomainError("Scalar is not in the matrix domain")
++        if b == A.domain.one:
++            return A
++        return A.from_rep(A.rep.rmul(b))
++
++    def add(A, B):
++        A._check('+', B, A.shape, B.shape)
++        return A.from_rep(A.rep.add(B.rep))
++
++    def to_sdm(self):
++        return self.from_rep(self.rep.to_sdm())
++
++    def inv(self):
++        if not self.domain.is_Field:
++            raise DMNotAField("Not a field")
++        m, n = self.shape
++        if m != n:
++            raise DMNonSquareMatrixError("Inverse of non-square matrix")
++        return self.from_rep(self.rep.inv())
++
++    def adj_det(self):
++        m, n = self.shape
++        if m != n:
++            raise DMNonSquareMatrixError("Adjugate of non-square matrix")
++        K = self.domain
++        if n == 0:
++            return self.copy(), K.one
++        if n == 1:
++            return self.from_rep(self.rep.ones((1, 1), K)), self.rep.getitem(0, 0)
++
++        adj_rows = []
++        indices = range(n)
++        for i in indices:
++            row = []
++            for j in indices:
++                minor = self.rep.extract([k for k in indices if k != j],
++                                         [k for k in indices if k != i])
++                value = minor.det()
++                if (i + j) % 2:
++                    value = -value
++                row.append(value)
++            adj_rows.append(row)
++        adj = DomainMatrix(adj_rows, (n, n), K,
++                           fmt='sparse' if self.rep.fmt == 'sparse' else 'dense')
++        return adj, self.det()
++
++    def cancel_denom(self, denom):
++        K = self.domain
++        denom = K.convert(denom)
++        if denom == K.zero:
++            raise ZeroDivisionError('denominator is zero')
++        content, primitive = self.primitive()
++        _, content_num, denom = K.cofactors(content, denom)
++        numerator = primitive.mul(content_num)
++        unit = K.canonical_unit(denom)
++        if unit != K.one:
++            numerator = numerator.mul(unit)
++            denom = denom * unit
++        return numerator, denom
++
+ 
+ 
+ 
+@@ -2071,8 +2157,9 @@ def cancel_denom_elementwise(self, denom):
+         """
+         K = self.domain
+         M = self
++        denom = K.convert(denom)
+ 
+-        if K.is_zero(denom):
++        if denom == K.zero:
+             raise ZeroDivisionError('denominator is zero')
+         elif K.is_one(denom):
+             M_numers = M.copy()
+diff --git a/sympy/polys/matrices/sdm.py b/sympy/polys/matrices/sdm.py
+index 2fd61539f1cd89498dc60bd13b181a9eba541123..d65fa5172978c7c28913c6989346be1123f5ebad 100644
+--- a/sympy/polys/matrices/sdm.py
++++ b/sympy/polys/matrices/sdm.py
+@@ -4,7 +4,7 @@
+ 
+ """
+ 
+-from operator import add, neg, pos, sub, mul
++from operator import add, neg, sub, mul
+ from collections import defaultdict
+ 
+ from sympy.external.gmpy import GROUND_TYPES
+@@ -875,7 +875,7 @@ def add(A, B):
+         {0: {0: 3, 1: 2}, 1: {0: 1, 1: 4}}
+ 
+         """
+-        Csdm = binop_dict(A, B, add, pos, pos)
++        Csdm = binop_dict(A, B, add, _identity, _identity)
+         return A.new(Csdm, A.shape, A.domain)
+ 
+     def sub(A, B):
+@@ -894,7 +894,7 @@ def sub(A, B):
+         {0: {0: -3, 1: 2}, 1: {0: 1, 1: -4}}
+ 
+         """
+-        Csdm = binop_dict(A, B, sub, pos, neg)
++        Csdm = binop_dict(A, B, sub, _identity, neg)
+         return A.new(Csdm, A.shape, A.domain)
+ 
+     def neg(A):
+@@ -1465,6 +1465,31 @@ def unop_dict(A, f):
+     return B
+ 
+ 
++def _identity(value):
++    return value
++
++
++def binop_dict(A, B, op, fzero_a, fzero_b):
++    """Apply a binary operation to two sparse matrix dictionaries."""
++    C = {}
++    for i in A.keys() | B.keys():
++        Ai = A.get(i, {})
++        Bi = B.get(i, {})
++        Ci = {}
++        for j in Ai.keys() | Bi.keys():
++            if j in Ai and j in Bi:
++                Cij = op(Ai[j], Bi[j])
++            elif j in Ai:
++                Cij = fzero_a(Ai[j])
++            else:
++                Cij = fzero_b(Bi[j])
++            if Cij:
++                Ci[j] = Cij
++        if Ci:
++            C[i] = Ci
++    return C
++
++
+ def sdm_transpose(M):
+     MT = {}
+     for i, Mi in M.items():
+@@ -2232,4 +2257,4 @@ def sdm_berk(M, n, K):
+         if Tqi := sdm_dotvec(Ti, q, K):
+             Tq[i] = Tqi
+ 
+-    return Tq
+\ No newline at end of file
++    return Tq
