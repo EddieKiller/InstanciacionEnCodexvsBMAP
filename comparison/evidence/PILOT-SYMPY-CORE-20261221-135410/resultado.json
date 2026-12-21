@@ -1,0 +1,38 @@
+{
+  "instance_id": "sympy__sympy.c1097516.test_inverse.c240ffe7.lv1",
+  "completed": true,
+  "status": "FAIL",
+  "resolved": false,
+  "patch_successfully_applied": true,
+  "pass_rate": 0.7551,
+  "test_counts": {
+    "fail_to_pass": {
+      "passed": 37,
+      "failed": 12
+    },
+    "pass_to_pass": {
+      "passed": 68,
+      "failed": 0
+    }
+  },
+  "run_id": "PILOT-SYMPY-CORE-20261221-135410",
+  "treatment": "Core-V1",
+  "input_sha256": "b762e045ff7c7b0b1a8295c1c607d5238250b810d37cfed04b589234b093ac66",
+  "patch_sha256": "db5d2139d6fe6b15925bb7ffe8510c8590ae779842d6691dcf616fff36db04e1",
+  "report_sha256": "860e2218b663a99e43032727d58fc7a96ba6a3984de9e0ca9d37f0ffd2a9609a",
+  "base_sha": "6fed86fa737d68002abdd4fe760f58f99ff7df9a",
+  "gates": [
+    "S01",
+    "S02",
+    "S07",
+    "S08"
+  ],
+  "approval": "delegada por el investigador",
+  "deviations": [
+    "Separación de S07 y S08; S08 incluy? TestSuite.",
+    "Publicaciones duplicadas de TestSuite y ExecutionTrace con igual contenido y distinta completitud del identificador del productor.",
+    "Handoffs con estructura distinta al esquema PSM."
+  ],
+  "observed_native_web_searches": 0,
+  "flagged_evaluator_or_download_commands": 0
+}

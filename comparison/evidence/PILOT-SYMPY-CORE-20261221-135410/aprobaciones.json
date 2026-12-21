@@ -1,0 +1,97 @@
+[
+  {
+    "gate_id": "S01",
+    "outcome": "APPROVED",
+    "executed_by": "Codex operator",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "timestamp": "2026-12-21T16:58:08.845272Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "id": "A:Specification:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:7aae1d352357aa84ad1bd2e477d05540ae3202bc8cb93498aef07fde68a14d87"
+      },
+      {
+        "id": "A:TaskList:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:8c125d47facf3927f831dc5400792f70d69d0295e4dbf58932ab18f43e162a33"
+      }
+    ]
+  },
+  {
+    "gate_id": "S02",
+    "outcome": "APPROVED",
+    "executed_by": "Codex operator",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "timestamp": "2026-12-21T17:02:11.015775Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "id": "A:Specification:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:7aae1d352357aa84ad1bd2e477d05540ae3202bc8cb93498aef07fde68a14d87"
+      },
+      {
+        "id": "A:TechnicalPlan:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:115e8142a7920f7da896818d4a328460a93988d5277bd813ff18bf5ae153ff28"
+      }
+    ]
+  },
+  {
+    "gate_id": "S07",
+    "outcome": "APPROVED",
+    "executed_by": "Codex operator",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "timestamp": "2026-12-21T18:06:52.281612Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "id": "A:SecurityReport:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:79a5d42448a2df79ee5c0509cf73b170e5000dfa4ff13963b4042c01287ac19c"
+      },
+      {
+        "id": "A:ChangeSet:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 3,
+        "digest": "sha256:4a2253ab005d5a079b46f4ae25b39dd11717f42551f482163ffb75f9868e4c79"
+      },
+      {
+        "id": "A:ExecutionTrace:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:e794f4a042e207a6dbb63ffe08fea172e0c54c40266f6d2fac8e331094552018"
+      }
+    ]
+  },
+  {
+    "gate_id": "S08",
+    "outcome": "APPROVED",
+    "executed_by": "Codex operator",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "timestamp": "2026-12-21T18:06:52.284290Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "id": "A:SecurityReport:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:79a5d42448a2df79ee5c0509cf73b170e5000dfa4ff13963b4042c01287ac19c"
+      },
+      {
+        "id": "A:ChangeSet:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 3,
+        "digest": "sha256:4a2253ab005d5a079b46f4ae25b39dd11717f42551f482163ffb75f9868e4c79"
+      },
+      {
+        "id": "A:TestSuite:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:998515671e112953277488771f01a1da4cbfe281e233194ef3afa0307345b2ea"
+      },
+      {
+        "id": "A:ExecutionTrace:PILOT-SYMPY-CORE-20261221-135410",
+        "revision": 1,
+        "digest": "sha256:e794f4a042e207a6dbb63ffe08fea172e0c54c40266f6d2fac8e331094552018"
+      }
+    ]
+  }
+]

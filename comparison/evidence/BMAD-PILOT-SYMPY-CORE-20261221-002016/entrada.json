@@ -1,0 +1,21 @@
+{
+  "source": "raw-appserver-events.jsonl",
+  "line": 12,
+  "evidence_ref": "raw:0c36585a57f44adfa9d59f1503037a72:12",
+  "timestamp": "2026-12-21T22:24:02.250387Z",
+  "method": "turn/start",
+  "direction": "client_to_server",
+  "thread_id": "01a29ab4-600b-7af3-a2bc-52a3345adf82",
+  "input": [
+    {
+      "text": "$bmad-build ? follow the installed interactive workflow in /testbed/.agents/skills/bmad-build/SKILL.md.",
+      "type": "text"
+    },
+    {
+      "type": "text",
+      "text_ref": "../piloto-sympy/enunciado.md",
+      "sha256": "b762e045ff7c7b0b1a8295c1c607d5238250b810d37cfed04b589234b093ac66",
+      "bytes": 28185
+    }
+  ]
+}

@@ -11,5 +11,5 @@ t3,1,Core-V1,astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1,programada,,,
 t3,2,Core-V1,astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1,programada,,,,,,,
 t3,3,BMAD,astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1,programada,,,,,,,
 t3,4,BMAD,astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1,programada,,,,,,,
-piloto,1,Core-V1,sympy__sympy.c1097516.test_inverse.c240ffe7.lv1,programada,,,,,,,
-piloto,2,BMAD,sympy__sympy.c1097516.test_inverse.c240ffe7.lv1,programada,,,,,,,
+piloto,1,Core-V1,sympy__sympy.c1097516.test_inverse.c240ffe7.lv1,evaluada,37,49,68,68,false,true,comparison/evidence/PILOT-SYMPY-CORE-20261221-135410/resultado.json
+piloto,2,BMAD,sympy__sympy.c1097516.test_inverse.c240ffe7.lv1,evaluada,37,49,68,68,false,true,comparison/evidence/BMAD-PILOT-SYMPY-CORE-20261221-002016/resultado.json
