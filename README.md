@@ -12,6 +12,8 @@ Ambos tratamientos completaron la evaluación externa. Cada parche aprobó 37 de
 
 ## Casos y orden de ejecución
 
+La [muestra formal congelada](comparison/muestra-formal-v1.json) fija las doce corridas. La [instrucción para operar T1](comparison/OPERAR_T1.md) especifica los modelos, la aprobación delegada y el cierre de cada observación.
+
 La [lista de candidatos](comparison/candidatos.csv) procede del split full de FeatureBench V1.1, revisión `76b4a4566e04f4bcc13c35125d4f301791efa736`. De 166 instancias Level 1 se excluyó P0. Para reproducir el orden, ordenar las filas por instance_id y aplicar random.Random(2026).shuffle en Python. La semilla para la selección se fijó en 2026. Recorrer la lista en orden, saltar tareas incompatibles con el equipo de una GPU y exigir que la referencia pase la evaluación externa. Tomar las tres primeras elegibles de repositorios distintos. El piloto usa la primera instancia elegible restante. Registrar toda exclusión y su causa antes de observar resultados de los sistemas.
 
 La [planilla](comparison/ejecuciones.csv) identifica las cuatro candidatas con sus repeticiones. Ejecutar primero el piloto, una vez por sistema. Los bloques formales siguen el orden BBAA, ABBA y AABB del informe, con A = Core-V1 y B = BMAD. Las etiquetas P0/E1/E2/E3 en evaluation/featurebench y las etiquetas Git que espera scripts/run_experiment.py pertenecen al estudio anterior. No usar ese comando como lanzador de la nueva comparación.
