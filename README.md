@@ -48,6 +48,10 @@ Crear un CODEX_HOME nuevo por ejecución fuera de la tarea. Usar el flujo intera
 5. Extraer los cambios de producto con la misma política en ambos brazos, excluyendo pruebas creadas por agentes, archivos de BMAD y artefactos del proceso. Evaluar el parche sobre la imagen oficial mediante fb eval. Conservar base, parche, registro de decisiones y resultado. Revisar la bitácora para detectar exposición a soluciones. Descartar y repetir una ejecución contaminada.
 6. Completar las dos filas piloto y comprobar extracción, evaluación y aislamiento antes de congelar la muestra formal. La planilla vacía no constituye evidencia de una corrida.
 
+## Resultados formales
+
+Las doce corridas formales están registradas en la [planilla](comparison/ejecuciones.csv). El [índice de evidencia](comparison/evidence/formal/README.md) explica cómo revisar los parches evaluados, las entradas y las decisiones por corrida.
+
 ## Medición
 
 Por corrida, registrar F2P aprobadas y totales (funcionalidad nueva), P2P aprobadas y totales (conservación), resuelto cuando aprueban ambas familias completas y sin regresión cuando aprueban todas las P2P. Informar valores y diferencias por bloque. Para cada proporción principal se comparan las medias Core-V1 menos BMAD dentro de la tarea y se suman las tres diferencias. El contraste exacto bilateral permuta las etiquetas dentro de cada bloque y contempla 216 repartos. Ajustar los dos valores p con Holm a 0,05. Las dos corridas piloto quedan fuera del análisis.

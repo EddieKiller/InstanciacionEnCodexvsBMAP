@@ -1,0 +1,23 @@
+{
+  "dataset_commit": "76b4a4566e04f4bcc13c35125d4f301791efa736",
+  "dataset_split": "full",
+  "evaluator_prepatch_tree_sha": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "featurebench_version": "0.3.0",
+  "harness_runtime_sha256": "sha256:6b53a751f862bf51ad74ade75765040d4ff38e775bf62d68c5dcadb588595a06",
+  "hidden_test_paths_absent": true,
+  "image_digest": "sha256:5a63b594bc99a6dcd876289974979606b276edd49e966020111db3590c40add4",
+  "image_name": "docker.io/libercoders/featurebench-specs_mlflow-instance_efffa87e",
+  "infer_runtime_sha256": "sha256:1b8de15a5c921b0bb5eebdc9beb95212e4f27e8224348991beb6749cb1026adc",
+  "instance_id": "mlflow__mlflow.93dab383.test_rest_store_webhooks.6d85971c.lv1",
+  "official_linux_tree_sha": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "preparation_version": "featurebench-0.3.0-infer-level1-lf-v1",
+  "prepared_base_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "prepared_tree_sha": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "repository": "mlflow/mlflow",
+  "run_id": "comparison-t1-4aeeaaebba3345468569d530c63c40f4",
+  "source_base_sha": "93dab383a1a3fc9882ebc32283ad2a05d79ff70f",
+  "source_history_absent": true,
+  "task_sha256": "sha256:a03f3bbd7cb826e90a9cfc7c0ce62a7625f6835350afbbe0bf2026d8e753beb2",
+  "tree_equal": true,
+  "workspace_clean": true
+}

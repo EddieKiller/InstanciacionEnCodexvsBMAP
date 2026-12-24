@@ -1,0 +1,21 @@
+{
+  "original_sha256": "559e9137ce3737da96350a2232d37954241b8b99718ce3e2f4b78c444bebdf83",
+  "events": [
+    {
+      "method": "turn/started",
+      "ref": "raw:fe5f01a5ceaf4a90bdd6291cbfdd9e2a:16",
+      "utc": "2026-12-24T22:25:39.135104Z",
+      "thread_id": "01a2aa28-ed27-7002-8f99-245d5368f35c",
+      "turn_id": "01a2aa28-eeb6-7b01-a903-6e1266182677",
+      "status": "inProgress"
+    },
+    {
+      "method": "turn/completed",
+      "ref": "raw:fe5f01a5ceaf4a90bdd6291cbfdd9e2a:625",
+      "utc": "2026-12-24T22:27:16.089396Z",
+      "thread_id": "01a2aa28-ed27-7002-8f99-245d5368f35c",
+      "turn_id": "01a2aa28-eeb6-7b01-a903-6e1266182677",
+      "status": "completed"
+    }
+  ]
+}

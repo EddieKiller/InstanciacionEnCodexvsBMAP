@@ -1,0 +1,74 @@
+[
+  {
+    "bloque": "t1",
+    "orden": 1,
+    "sistema": "BMAD",
+    "run_id": "T1-1-bmad-20261221-211859"
+  },
+  {
+    "bloque": "t1",
+    "orden": 2,
+    "sistema": "BMAD",
+    "run_id": "T1-2-bmad-20261221-211921"
+  },
+  {
+    "bloque": "t1",
+    "orden": 3,
+    "sistema": "Core-V1",
+    "run_id": "T1-3-core-20261221-214014"
+  },
+  {
+    "bloque": "t1",
+    "orden": 4,
+    "sistema": "Core-V1",
+    "run_id": "T1-4-core-20261221-212532"
+  },
+  {
+    "bloque": "t2",
+    "orden": 1,
+    "sistema": "Core-V1",
+    "run_id": "T2-1-core-20261222-105621"
+  },
+  {
+    "bloque": "t2",
+    "orden": 2,
+    "sistema": "BMAD",
+    "run_id": "T2-2-bmad-20261222-104814"
+  },
+  {
+    "bloque": "t2",
+    "orden": 3,
+    "sistema": "BMAD",
+    "run_id": "T2-3-bmad-20261222-104955"
+  },
+  {
+    "bloque": "t2",
+    "orden": 4,
+    "sistema": "Core-V1",
+    "run_id": "T2-4-core-20261222-134143"
+  },
+  {
+    "bloque": "t3",
+    "orden": 1,
+    "sistema": "Core-V1",
+    "run_id": "T3-1-core-20261224-132325"
+  },
+  {
+    "bloque": "t3",
+    "orden": 2,
+    "sistema": "Core-V1",
+    "run_id": "T3-2-core-20261224-151452"
+  },
+  {
+    "bloque": "t3",
+    "orden": 3,
+    "sistema": "BMAD",
+    "run_id": "T3-3-bmad-20261224-132441"
+  },
+  {
+    "bloque": "t3",
+    "orden": 4,
+    "sistema": "BMAD",
+    "run_id": "T3-4-bmad-20261224-132452"
+  }
+]

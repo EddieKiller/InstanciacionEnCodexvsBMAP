@@ -1,0 +1,627 @@
+{
+  "original_sha256": "36b1d19dbcd16e0983cbc3971b46ada0fb58eed8dc3997b2d74210824fccf833",
+  "events": [
+    {
+      "line": 1,
+      "event": "RUN_STARTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T13:57:34.322962Z",
+      "run_id": "T2-1-core-20261222-105621"
+    },
+    {
+      "line": 2,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T13:57:34.327799Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:Codebase:T2-1-core-20261222-105621",
+        "artifact_type": "Codebase",
+        "revision": 1,
+        "digest": "sha256:40d6b191971bdbffe15b6a053799f9c94195f954f1779bdb6563e1e43719c54e",
+        "logical_producer_role": null
+      }
+    },
+    {
+      "line": 3,
+      "event": "AGENT_BOUND",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T13:57:34.540312Z",
+      "run_id": "T2-1-core-20261222-105621"
+    },
+    {
+      "line": 4,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T13:58:04.473Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S01:DECOMPOSE:REQUEST",
+        "status": "PENDING",
+        "handoff_intent": "DELEGATE_TASK",
+        "artifact_refs": []
+      }
+    },
+    {
+      "line": 5,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:01.217Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+        "artifact_type": "Specification",
+        "revision": 1,
+        "digest": "sha256:af00b8e2fc47b8c470f1deccab838b1afbb42149af630753a9fa45e61fb2988b",
+        "logical_producer_role": "decomposer"
+      }
+    },
+    {
+      "line": 6,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:01.217Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:TaskList:T2-1-core-20261222-105621",
+        "artifact_type": "TaskList",
+        "revision": 1,
+        "digest": "sha256:64e60195837a62c062294cbb1b57be8348fcf5dfa957086b7c92ff89db0046e9",
+        "logical_producer_role": "decomposer"
+      }
+    },
+    {
+      "line": 7,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:01.217Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S01:DECOMPOSE:REQUEST"
+      }
+    },
+    {
+      "line": 8,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:01.217Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S01:DECOMPOSE:RESULT",
+        "status": "COMPLETED",
+        "handoff_intent": "PROVIDE_RESULT",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          },
+          {
+            "artifact_id": "A:TaskList:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/tasklist-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 9,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:13.108Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S01",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          },
+          {
+            "artifact_id": "A:TaskList:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/tasklist-r1.md"
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 10,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:41.732Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S01",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md",
+            "artifact_type": "Specification",
+            "digest": "sha256:af00b8e2fc47b8c470f1deccab838b1afbb42149af630753a9fa45e61fb2988b"
+          },
+          {
+            "artifact_id": "A:TaskList:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/tasklist-r1.md",
+            "artifact_type": "TaskList",
+            "digest": "sha256:64e60195837a62c062294cbb1b57be8348fcf5dfa957086b7c92ff89db0046e9"
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 11,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:00:41.732Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:REQUEST",
+        "status": "PENDING",
+        "handoff_intent": "DELEGATE_TASK",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 12,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:02:54.004Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:REQUEST"
+      }
+    },
+    {
+      "line": 13,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:02:54.004Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:EXPLORER",
+        "status": "PENDING",
+        "handoff_intent": "REQUEST_INFO",
+        "artifact_refs": []
+      }
+    },
+    {
+      "line": 14,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:04:50.368Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:EXPLORER"
+      }
+    },
+    {
+      "line": 15,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:05.799Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+        "artifact_type": "TechnicalPlan",
+        "revision": 1,
+        "digest": "sha256:d3070677c79492781b3e2f59f153f27fe511f1fb4efbc8eb2b6d214b93f995e5",
+        "logical_producer_role": "architect"
+      }
+    },
+    {
+      "line": 16,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:05.799Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:REQUEST"
+      }
+    },
+    {
+      "line": 17,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:05.799Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S02:ARCHITECT:RESULT",
+        "status": "COMPLETED",
+        "handoff_intent": "PROVIDE_RESULT",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/technicalplan-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 18,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:05.799Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S02",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          },
+          {
+            "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/technicalplan-r1.md"
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 19,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:38.739Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S02",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md",
+            "artifact_type": "Specification",
+            "digest": "sha256:af00b8e2fc47b8c470f1deccab838b1afbb42149af630753a9fa45e61fb2988b"
+          },
+          {
+            "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/technicalplan-r1.md",
+            "artifact_type": "TechnicalPlan",
+            "digest": "sha256:d3070677c79492781b3e2f59f153f27fe511f1fb4efbc8eb2b6d214b93f995e5"
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 20,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:46:38.739Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S03:IMPLEMENTER:REQUEST",
+        "status": "PENDING",
+        "handoff_intent": "DELEGATE_TASK",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          },
+          {
+            "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/technicalplan-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 21,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:53:15.752Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+        "artifact_type": "ChangeSet",
+        "revision": 1,
+        "digest": "sha256:89cb4d688d08900e916fa07aa2a8ad24f5ccff977a657d96a2b78b7c701eaf9f",
+        "logical_producer_role": "implementer"
+      }
+    },
+    {
+      "line": 22,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:53:15.752Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S03:IMPLEMENTER:VERIFIER",
+        "status": "PENDING",
+        "handoff_intent": "DELEGATE_TASK",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md"
+          },
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 23,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:57:19.342Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:TestSuite:T2-1-core-20261222-105621",
+        "artifact_type": "TestSuite",
+        "revision": 1,
+        "digest": "sha256:0fc1df62892c2de2c7925cce0539178d9946f566e8a0ac4aa65e658a52d058f2",
+        "logical_producer_role": "verifier"
+      }
+    },
+    {
+      "line": 24,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:57:19.342Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+        "artifact_type": "ExecutionTrace",
+        "revision": 1,
+        "digest": "sha256:2a43dc224eb58977f6aa54c7b08175c7419757f0ef558fbd9fb38edf38a65505",
+        "logical_producer_role": "verifier"
+      }
+    },
+    {
+      "line": 25,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:57:19.342Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S03:IMPLEMENTER:VERIFIER"
+      }
+    },
+    {
+      "line": 26,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:57:19.342Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S04:VERIFIER:SECURITY",
+        "status": "PENDING",
+        "handoff_intent": "DELEGATE_TASK",
+        "artifact_refs": [
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md"
+          },
+          {
+            "artifact_id": "A:TestSuite:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/testsuite-r1.md"
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md"
+          }
+        ]
+      }
+    },
+    {
+      "line": 27,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:59:47.165Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "artifact": {
+        "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+        "artifact_type": "SecurityReport",
+        "revision": 1,
+        "digest": "sha256:d5b9a3a32bc85c81022c040153c71d4f9a619418f2c52a1663013cbefdb4d120",
+        "logical_producer_role": "security_auditor"
+      }
+    },
+    {
+      "line": 28,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:59:47.165Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "handoff": {
+        "handoff_id": "H:T2-1-core-20261222-105621:S04:VERIFIER:SECURITY"
+      }
+    },
+    {
+      "line": 29,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:59:47.165Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S07",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md"
+          },
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md"
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md"
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 30,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T14:59:47.165Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S08",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md"
+          },
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md"
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md"
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 31,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T15:00:20.115Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S07",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md",
+            "artifact_type": "SecurityReport",
+            "digest": "sha256:d5b9a3a32bc85c81022c040153c71d4f9a619418f2c52a1663013cbefdb4d120"
+          },
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md",
+            "artifact_type": "ChangeSet",
+            "digest": "sha256:89cb4d688d08900e916fa07aa2a8ad24f5ccff977a657d96a2b78b7c701eaf9f"
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md",
+            "artifact_type": "ExecutionTrace",
+            "digest": "sha256:2a43dc224eb58977f6aa54c7b08175c7419757f0ef558fbd9fb38edf38a65505"
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 32,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T15:00:20.115Z",
+      "run_id": "T2-1-core-20261222-105621",
+      "gate": {
+        "gate_id": "S08",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T2-1-core-20261222-105621:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md",
+            "artifact_type": "SecurityReport",
+            "digest": "sha256:d5b9a3a32bc85c81022c040153c71d4f9a619418f2c52a1663013cbefdb4d120"
+          },
+          {
+            "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md",
+            "artifact_type": "ChangeSet",
+            "digest": "sha256:89cb4d688d08900e916fa07aa2a8ad24f5ccff977a657d96a2b78b7c701eaf9f"
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+            "revision": 1,
+            "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md",
+            "artifact_type": "ExecutionTrace",
+            "digest": "sha256:2a43dc224eb58977f6aa54c7b08175c7419757f0ef558fbd9fb38edf38a65505"
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 33,
+      "event": "RUN_COMPLETED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T15:00:20.115Z",
+      "run_id": "T2-1-core-20261222-105621"
+    }
+  ]
+}

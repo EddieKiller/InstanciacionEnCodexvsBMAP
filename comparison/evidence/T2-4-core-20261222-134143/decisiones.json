@@ -1,0 +1,122 @@
+[
+  {
+    "gate_id": "S01",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-23T02:52:33.613380Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:T2-4-core-20261222-134143",
+          "artifact_type": "Specification",
+          "revision": 1
+        },
+        "digest": "sha256:d2678a93cef0779ef755bf679fd8959c948d390164ca65f51b0e25d37b18459e"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TaskList:T2-4-core-20261222-134143",
+          "artifact_type": "TaskList",
+          "revision": 1
+        },
+        "digest": "sha256:eba3d93fd9a655944e7adc90795a66b315e95b96bbc7a505fe4066fa14b778cc"
+      }
+    ]
+  },
+  {
+    "gate_id": "S02",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-23T02:57:02.933422Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:T2-4-core-20261222-134143",
+          "artifact_type": "Specification",
+          "revision": 1
+        },
+        "digest": "sha256:d2678a93cef0779ef755bf679fd8959c948d390164ca65f51b0e25d37b18459e"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TechnicalPlan:T2-4-core-20261222-134143",
+          "artifact_type": "TechnicalPlan",
+          "revision": 1
+        },
+        "digest": "sha256:4336c1cba140d79d0ef2ed4cfc58732bcd8783541df5d7eaf36117b29f513948"
+      }
+    ]
+  },
+  {
+    "gate_id": "S07",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-23T03:14:25.117663Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:SecurityReport:T2-4-core-20261222-134143",
+          "artifact_type": "SecurityReport",
+          "revision": 1
+        },
+        "digest": "sha256:b64454d39c99518c015b8bcbb1125296215c08eba3a48e603dc2c30813a4c219"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ChangeSet:T2-4-core-20261222-134143",
+          "artifact_type": "ChangeSet",
+          "revision": 1
+        },
+        "digest": "sha256:ca0cfe10a07e544abd0da7d56e84edbe11e0d6a080a67c9f3128c17af39795af"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ExecutionTrace:T2-4-core-20261222-134143",
+          "artifact_type": "ExecutionTrace",
+          "revision": 1
+        },
+        "digest": "sha256:1709c99d1df6a6c1083072b2f871072239ff42dffafb1d1c9db45025bbc96cf0"
+      }
+    ]
+  },
+  {
+    "gate_id": "S08",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-23T03:14:25.125018Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:SecurityReport:T2-4-core-20261222-134143",
+          "artifact_type": "SecurityReport",
+          "revision": 1
+        },
+        "digest": "sha256:b64454d39c99518c015b8bcbb1125296215c08eba3a48e603dc2c30813a4c219"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ChangeSet:T2-4-core-20261222-134143",
+          "artifact_type": "ChangeSet",
+          "revision": 1
+        },
+        "digest": "sha256:ca0cfe10a07e544abd0da7d56e84edbe11e0d6a080a67c9f3128c17af39795af"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ExecutionTrace:T2-4-core-20261222-134143",
+          "artifact_type": "ExecutionTrace",
+          "revision": 1
+        },
+        "digest": "sha256:1709c99d1df6a6c1083072b2f871072239ff42dffafb1d1c9db45025bbc96cf0"
+      }
+    ]
+  }
+]

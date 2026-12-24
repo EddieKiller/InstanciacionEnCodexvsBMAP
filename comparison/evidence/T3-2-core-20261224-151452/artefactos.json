@@ -1,0 +1,88 @@
+[
+  {
+    "artifact_id": "A:Codebase:T3-2-core-20261224-151452",
+    "artifact_type": "Codebase",
+    "digest": "sha256:9c33d6b0fa02b0ac1ec07b0d5f40b010b1a700c821655d42dffd11ea87aa41f9",
+    "logical_producer_agent_id": null,
+    "logical_producer_role": null,
+    "ref": "git:astropy/astropy@b46b4a4e394b9468e8969b07c27c88fc6f44c41d",
+    "revision": 1
+  },
+  {
+    "artifact_id": "A:Specification:T3-2-core-20261224-151452",
+    "artifact_type": "Specification",
+    "revision": 1,
+    "ref": "artefactos/specification-r1.md",
+    "digest": "sha256:511d494278ca65f0750fd06de92fa56e49de09e6738f1cae0daf6da15af6ddfb",
+    "logical_producer_agent_id": "01a2a944-6536-71f0-95a6-529404f7268d",
+    "logical_producer_role": "decomposer",
+    "original_file_name": "specification-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TaskList:T3-2-core-20261224-151452",
+    "artifact_type": "TaskList",
+    "revision": 1,
+    "ref": "artefactos/tasklist-r1.md",
+    "digest": "sha256:ad8bc28d8619443d8d5fa1bbdd39a73030ec2d7b2b7d220592d62313f0515646",
+    "logical_producer_agent_id": "01a2a944-6536-71f0-95a6-529404f7268d",
+    "logical_producer_role": "decomposer",
+    "original_file_name": "tasklist-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TechnicalPlan:T3-2-core-20261224-151452",
+    "artifact_type": "TechnicalPlan",
+    "revision": 1,
+    "ref": "artefactos/technicalplan-r1.md",
+    "digest": "sha256:280d2f6bf212c215c07557b23dfcd243837c479688835e1eec76c024dfe49626",
+    "logical_producer_agent_id": "01a2a947-2f08-7e63-b7a6-2ed3e28bcbeb",
+    "logical_producer_role": "architect",
+    "original_file_name": "technicalplan-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:ChangeSet:T3-2-core-20261224-151452",
+    "artifact_type": "ChangeSet",
+    "revision": 1,
+    "ref": "artefactos/changeset-r1.patch",
+    "digest": "sha256:4b9a05554ca674c4df2ac8a04a6c5213c4036142e028ae7ac38d999fa7f93397",
+    "logical_producer_agent_id": "01a2a94a-551f-7221-895b-771814393270",
+    "logical_producer_role": "implementer",
+    "original_file_name": "changeset-r1.patch",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TestSuite:T3-2-core-20261224-151452",
+    "artifact_type": "TestSuite",
+    "revision": 1,
+    "ref": "artefactos/testsuite-r1.py",
+    "digest": "sha256:2fc4eac97f916430f89e9f4dd0becc66ae7917ca2e87e985da2d580f04284fcc",
+    "logical_producer_agent_id": "01a2a94e-8f8d-7fc2-9a66-ea5440a0c49c",
+    "logical_producer_role": "verifier",
+    "original_file_name": "testsuite-r1.py",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:ExecutionTrace:T3-2-core-20261224-151452",
+    "artifact_type": "ExecutionTrace",
+    "revision": 1,
+    "ref": "artefactos/executiontrace-r1.md",
+    "digest": "sha256:818da6f9336f0dc8ad58a27706ccd9320bc9f368d64b341e192aae1efa1e67e1",
+    "logical_producer_agent_id": "01a2a94e-8f8d-7fc2-9a66-ea5440a0c49c",
+    "logical_producer_role": "verifier",
+    "original_file_name": "executiontrace-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:SecurityReport:T3-2-core-20261224-151452",
+    "artifact_type": "SecurityReport",
+    "revision": 1,
+    "ref": "artefactos/securityreport-r1.md",
+    "digest": "sha256:e1e3da628c0efa7be32969ad7590baabd1a3157290c42d22a4418a78d367b894",
+    "logical_producer_agent_id": "01a2a953-0f65-7ec0-b919-c5569bfe7742",
+    "logical_producer_role": "security_auditor",
+    "original_file_name": "securityreport-r1.md",
+    "digest_verified": true
+  }
+]

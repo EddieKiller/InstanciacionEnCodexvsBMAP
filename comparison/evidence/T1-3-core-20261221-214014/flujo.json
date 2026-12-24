@@ -1,0 +1,696 @@
+{
+  "original_sha256": "1966fa6d56e012bbe22e45149396dd974c68faba5b8003267c916311970e4904",
+  "events": [
+    {
+      "line": 1,
+      "event": "RUN_STARTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:43:48.147493Z",
+      "run_id": "T1-3-core-20261221-214014"
+    },
+    {
+      "line": 2,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:43:48.154046Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:Codebase:T1-3-core-20261221-214014",
+        "artifact_type": "Codebase",
+        "revision": 1,
+        "digest": "sha256:7b85cacb2b3519c46e53fd84079ffcd4113c0c8ec56cd53ffb21fce7e1149dfc",
+        "logical_producer_role": null
+      }
+    },
+    {
+      "line": 3,
+      "event": "AGENT_BOUND",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:43:48.401195Z",
+      "run_id": "T1-3-core-20261221-214014"
+    },
+    {
+      "line": 4,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:00.000000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:S01:DECOMPOSE:DELEGATE",
+        "status": "PENDING",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "target": {
+          "agent_id": null,
+          "role": "decomposer"
+        },
+        "artifact_refs": [],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 5,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:44.918Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:Specification:webhook-secret",
+        "artifact_type": "Specification",
+        "revision": 1,
+        "digest": "sha256:aba5e25df861d2d1253c1fa97fbcdb1ea8f1d7566dec9cbf825872e2f987c0c0",
+        "logical_producer_role": "decomposer"
+      }
+    },
+    {
+      "line": 6,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:44.918Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:TaskList:webhook-secret",
+        "artifact_type": "TaskList",
+        "revision": 1,
+        "digest": "sha256:4482a57584d2daa96b3fe4b1736ace770075462cf477b5a062760e2207bd3db4",
+        "logical_producer_role": "decomposer"
+      }
+    },
+    {
+      "line": 7,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:44.918Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:S01:DECOMPOSE:DELEGATE",
+        "status": "COMPLETED",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "target": {
+          "agent_id": "01a29b35-2a90-7c82-b6c4-5f0dc6496afa",
+          "role": "decomposer"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TaskList:webhook-secret",
+            "artifact_type": "TaskList",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 8,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:44.918Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:S01:DECOMPOSE:RESULT",
+        "status": "COMPLETED",
+        "intent": "PROVIDE_RESULT",
+        "source": {
+          "agent_id": "01a29b35-2a90-7c82-b6c4-5f0dc6496afa",
+          "role": "decomposer"
+        },
+        "target": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TaskList:webhook-secret",
+            "artifact_type": "TaskList",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 9,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:45:44.918Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S01",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TaskList:webhook-secret",
+            "artifact_type": "TaskList",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 10,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:50:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S01",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TaskList:webhook-secret",
+            "artifact_type": "TaskList",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 11,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:51:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:ARCHITECT:EXPLORER:REQUEST",
+        "status": "PENDING",
+        "intent": "REQUEST_INFO",
+        "source": {
+          "agent_id": "01a29b37-b0fb-77e1-8668-e64f5dacc358",
+          "role": "architect"
+        },
+        "target": {
+          "agent_id": null,
+          "role": "explorer"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 12,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:55:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:SystemMap:webhook-secret",
+        "artifact_type": "SystemMap",
+        "revision": 1,
+        "digest": "sha256:4abcd4b6ba155be2903e6a681ead26bf057ca59f87ea31043b152bc515af801d",
+        "logical_producer_role": "explorer"
+      }
+    },
+    {
+      "line": 13,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:55:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:ARCHITECT:EXPLORER:REQUEST",
+        "status": "COMPLETED",
+        "intent": "REQUEST_INFO",
+        "source": {
+          "agent_id": "01a29b37-b0fb-77e1-8668-e64f5dacc358",
+          "role": "architect"
+        },
+        "target": {
+          "agent_id": "01a29b38-a0fb-7500-bfc1-e3b167417576",
+          "role": "explorer"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:SystemMap:webhook-secret",
+            "artifact_type": "SystemMap",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 14,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:00:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:TechnicalPlan:webhook-secret",
+        "artifact_type": "TechnicalPlan",
+        "revision": 1,
+        "digest": "sha256:cade1302ac497c3fd5833491246349ebb13e3958ca04d66f9eb784c050f843da",
+        "logical_producer_role": "architect"
+      }
+    },
+    {
+      "line": 15,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:00:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:ARCHITECT:ORCHESTRATOR:RESULT",
+        "status": "COMPLETED",
+        "intent": "PROVIDE_RESULT",
+        "source": {
+          "agent_id": "01a29b37-b0fb-77e1-8668-e64f5dacc358",
+          "role": "architect"
+        },
+        "target": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:TechnicalPlan:webhook-secret",
+            "artifact_type": "TechnicalPlan",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 16,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:00:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S02",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TechnicalPlan:webhook-secret",
+            "artifact_type": "TechnicalPlan",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:SystemMap:webhook-secret",
+            "artifact_type": "SystemMap",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 17,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:05:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S02",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TechnicalPlan:webhook-secret",
+            "artifact_type": "TechnicalPlan",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:SystemMap:webhook-secret",
+            "artifact_type": "SystemMap",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 18,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:10:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:ChangeSet:webhook-secret",
+        "artifact_type": "ChangeSet",
+        "revision": 1,
+        "digest": "sha256:96a58f77787097f43673885261250988883b64f0abfdbd5b74c9eb48add3a81f",
+        "logical_producer_role": "implementer"
+      }
+    },
+    {
+      "line": 19,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:10:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:IMPLEMENTER:VERIFIER:DELEGATE",
+        "status": "PENDING",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "01a29b3d-31e1-7e63-80b9-f658c367105a",
+          "role": "implementer"
+        },
+        "target": {
+          "agent_id": null,
+          "role": "verifier"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:Specification:webhook-secret",
+            "artifact_type": "Specification",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:ChangeSet:webhook-secret",
+            "artifact_type": "ChangeSet",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 20,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:20:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:TestSuite:webhook-secret",
+        "artifact_type": "TestSuite",
+        "revision": 1,
+        "digest": "sha256:16c1d3082d6a82398b197909298e8b34621fe0990b34a92f6a3669d0fc3024f1",
+        "logical_producer_role": "verifier"
+      }
+    },
+    {
+      "line": 21,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:20:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:ExecutionTrace:webhook-secret",
+        "artifact_type": "ExecutionTrace",
+        "revision": 1,
+        "digest": "sha256:aaab76389c8d10040290bc7b3e9ada9223e62f4d2bbffd2c05ac41537a4d4c29",
+        "logical_producer_role": "verifier"
+      }
+    },
+    {
+      "line": 22,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:20:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:IMPLEMENTER:VERIFIER:DELEGATE",
+        "status": "COMPLETED",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "01a29b3d-31e1-7e63-80b9-f658c367105a",
+          "role": "implementer"
+        },
+        "target": {
+          "agent_id": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+          "role": "verifier"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:TestSuite:webhook-secret",
+            "artifact_type": "TestSuite",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:webhook-secret",
+            "artifact_type": "ExecutionTrace",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 23,
+      "event": "HANDOFF_CREATED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:20:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:VERIFIER:SECURITY:DELEGATE",
+        "status": "PENDING",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+          "role": "verifier"
+        },
+        "target": {
+          "agent_id": null,
+          "role": "security_auditor"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:ChangeSet:webhook-secret",
+            "artifact_type": "ChangeSet",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TestSuite:webhook-secret",
+            "artifact_type": "TestSuite",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:webhook-secret",
+            "artifact_type": "ExecutionTrace",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 24,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:30:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:SecurityReport:webhook-secret",
+        "artifact_type": "SecurityReport",
+        "revision": 1,
+        "digest": "sha256:911a9bd135daedf9af8115f011911d648af7cbfa690798bf8cadd800f34034ad",
+        "logical_producer_role": "security_auditor"
+      }
+    },
+    {
+      "line": 25,
+      "event": "SECURITY_AUDIT_RECORDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:30:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:SecurityReport:webhook-secret",
+        "artifact_type": "SecurityReport",
+        "revision": 1,
+        "digest": "sha256:911a9bd135daedf9af8115f011911d648af7cbfa690798bf8cadd800f34034ad",
+        "logical_producer_role": "security_auditor"
+      }
+    },
+    {
+      "line": 26,
+      "event": "HANDOFF_STATUS_CHANGED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:30:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "handoff": {
+        "handoff_id": "H:T1-3-core-20261221-214014:VERIFIER:SECURITY:DELEGATE",
+        "status": "COMPLETED",
+        "intent": "DELEGATE_TASK",
+        "source": {
+          "agent_id": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+          "role": "verifier"
+        },
+        "target": {
+          "agent_id": "01a29b43-9352-77c0-866f-79ed66557ef5",
+          "role": "security_auditor"
+        },
+        "artifact_refs": [
+          {
+            "artifact_id": "A:SecurityReport:webhook-secret",
+            "artifact_type": "SecurityReport",
+            "revision": 1
+          }
+        ],
+        "runtime_correlation": null
+      }
+    },
+    {
+      "line": 27,
+      "event": "GATE_REQUESTED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T01:30:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S07/S08",
+        "status": "PENDING",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:ChangeSet:webhook-secret",
+            "artifact_type": "ChangeSet",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TestSuite:webhook-secret",
+            "artifact_type": "TestSuite",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:webhook-secret",
+            "artifact_type": "ExecutionTrace",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:SecurityReport:webhook-secret",
+            "artifact_type": "SecurityReport",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": null
+      }
+    },
+    {
+      "line": 28,
+      "event": "GATE_DECIDED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T02:00:00.000Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "gate": {
+        "gate_id": "S07/S08",
+        "status": "APPROVED",
+        "requested_by": {
+          "agent_id": "A:T1-3-core-20261221-214014:OR",
+          "role": "orchestrator"
+        },
+        "reviewed_artifact_refs": [
+          {
+            "artifact_id": "A:ChangeSet:webhook-secret",
+            "artifact_type": "ChangeSet",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:TestSuite:webhook-secret",
+            "artifact_type": "TestSuite",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:ExecutionTrace:webhook-secret",
+            "artifact_type": "ExecutionTrace",
+            "revision": 1
+          },
+          {
+            "artifact_id": "A:SecurityReport:webhook-secret",
+            "artifact_type": "SecurityReport",
+            "revision": 1
+          }
+        ],
+        "decided_by_human_actor_id": "EquipoDeDesarrollo"
+      }
+    },
+    {
+      "line": 29,
+      "event": "RUN_COMPLETED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T02:00:00.000Z",
+      "run_id": "T1-3-core-20261221-214014"
+    },
+    {
+      "line": 30,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:58:36.556Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:TestSuite:webhook-secret",
+        "artifact_type": "TestSuite",
+        "revision": 1,
+        "digest": "sha256:16c1d3082d6a82398b197909298e8b34621fe0990b34a92f6a3669d0fc3024f1",
+        "logical_producer_role": "verifier"
+      }
+    },
+    {
+      "line": 31,
+      "event": "ARTIFACT_PUBLISHED",
+      "layer": "semantic",
+      "timestamp": "2026-12-22T00:58:36.556Z",
+      "run_id": "T1-3-core-20261221-214014",
+      "artifact": {
+        "artifact_id": "A:ExecutionTrace:webhook-secret",
+        "artifact_type": "ExecutionTrace",
+        "revision": 1,
+        "digest": "sha256:aaab76389c8d10040290bc7b3e9ada9223e62f4d2bbffd2c05ac41537a4d4c29",
+        "logical_producer_role": "verifier"
+      }
+    }
+  ]
+}

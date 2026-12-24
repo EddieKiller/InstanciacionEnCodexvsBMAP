@@ -1,0 +1,19 @@
+{
+  "astropy/compiler_version.cpython-311-x86_64-linux-gnu.so": "9b3a256f8c8778100201dda02687f8d8239b07b4cf5df6e832cdb619dc7a68b1",
+  "astropy/convolution/_convolve.cpython-311-x86_64-linux-gnu.so": "abcb7f844b5718f4331fdf2b2d82b165cc6123892018ee4ae4c3856a15687eaf",
+  "astropy/cosmology/_src/flrw/scalar_inv_efuncs.cpython-311-x86_64-linux-gnu.so": "b159e81f6276b9c0080c84e3417a2524a5b0a445901651f914fcc8067524b963",
+  "astropy/cosmology/_src/signature_deprecations.cpython-311-x86_64-linux-gnu.so": "25c016388c95228037681e6117c22c244bd6b9156f9249d877b65338280610df",
+  "astropy/io/ascii/cparser.cpython-311-x86_64-linux-gnu.so": "1bb8d0809ddb44e8de4ee377edd35b6445ba72f1e1dac3eebd4c57b65cfa605e",
+  "astropy/io/fits/_utils.cpython-311-x86_64-linux-gnu.so": "e325917f0fbb654cb1420db468159352652e076e4a3e2fcf3b9fca861969802f",
+  "astropy/io/fits/hdu/compressed/_compression.cpython-311-x86_64-linux-gnu.so": "1307b66747aaef5e4aef1bb094816146cd717451798b60a2cd7085d4eff36e4e",
+  "astropy/io/votable/tablewriter.cpython-311-x86_64-linux-gnu.so": "d2367d7cdbafb4b091f76cae466302e47bf4f2f281774bf821e9a157f85e665b",
+  "astropy/stats/_fast_sigma_clip.cpython-311-x86_64-linux-gnu.so": "195675ac3f132ba5ddfefc76b6d2a6a4e5b00a6aeb5c478d0dd758d317320d73",
+  "astropy/stats/_stats.cpython-311-x86_64-linux-gnu.so": "fb1c8053b3ac6848b75c596f9897026a67d287a56e76433b0bbbbd3a66966e1e",
+  "astropy/table/_column_mixins.cpython-311-x86_64-linux-gnu.so": "a2829391842f22415fecd82b479a86c05f6276e0e6edf891dc54ed5dca5af117",
+  "astropy/table/_np_utils.cpython-311-x86_64-linux-gnu.so": "7196cbebe72d10bf00c592e1e7663a188970ccd1990cc5c39cf7539fe4a65c43",
+  "astropy/time/_parse_times.cpython-311-x86_64-linux-gnu.so": "82638cbcc3a1e43f47f77900a7774ec12c9dd379c8ab13649ec1897e97329fa9",
+  "astropy/timeseries/periodograms/bls/_impl.cpython-311-x86_64-linux-gnu.so": "9db6a66414cd855e2dabcbe769770fef1a20c992866603c8e5c0aa622822dc80",
+  "astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.cpython-311-x86_64-linux-gnu.so": "98d94f5b655953924f63785aabb21c4fa2fcd666b9461ac12df831fc6c78cb61",
+  "astropy/utils/xml/_iterparser.cpython-311-x86_64-linux-gnu.so": "76f10c7b9dfc4a8abf0661667c451e074fcf8058e5f6269afa8577fa6292923f",
+  "astropy/wcs/_wcs.cpython-311-x86_64-linux-gnu.so": "95e8579112456850ccbcd256ac1dfc7fc6a728f05c0f432e7bea4dd1ca9ef102"
+}

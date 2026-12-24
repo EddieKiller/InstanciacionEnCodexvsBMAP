@@ -1,0 +1,26 @@
+[
+  {
+    "action": "continue",
+    "basis": "Aprobacion delegada del plan BMAD",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-24T22:22:28.7489991Z",
+    "ref": "01a2aa24-19f1-7222-94d0-ea5c04a242ec"
+  },
+  {
+    "action": "continue",
+    "basis": "BMAD quick review, separate reviewer 01a2aa28-ed27-7002-8f99-245d5368f35c, turn 01a2aa28-eeb6-7b01-a903-6e1266182677",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-24T22:27:24.3447544Z",
+    "ref": "01a2aa26-0d2f-7ab3-ba5a-b50fd44a0341"
+  },
+  {
+    "action": "finish",
+    "basis": "BMAD reported review and verification complete",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-24T22:29:33.7093346Z",
+    "ref": "01a2aa2a-8af4-7120-a4fb-2a74eaf6ba86"
+  }
+]

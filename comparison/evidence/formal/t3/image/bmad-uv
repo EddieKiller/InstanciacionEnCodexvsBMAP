@@ -1,0 +1,10 @@
+#!/bin/sh
+if [ "$1" = run ]; then
+    for arg in "$@"; do
+        if [ "$arg" = /testbed/_bmad/scripts/render_skill.py ]; then
+            export UV_NO_CONFIG=1 UV_PYTHON=/usr/local/bin/python3.12
+            break
+        fi
+    done
+fi
+exec /usr/local/bin/uv-native "$@"

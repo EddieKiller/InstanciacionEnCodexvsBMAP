@@ -164,8 +164,9 @@ def _fresh_git(target: Path, executable: dict[str, bool], expected_tree: str) ->
     _git(target, "config", "user.name", "FeatureBench")
     _git(target, "config", "user.email", "fb@bench.com")
     _git(target, "add", "-A")
+    tracked = set(_git(target, "ls-files", "-z").split("\0"))
     for relative, is_executable in executable.items():
-        if is_executable:
+        if is_executable and relative in tracked:
             _git(target, "update-index", "--chmod=+x", "--", relative)
     tree = _git(target, "write-tree")
     if tree != expected_tree:

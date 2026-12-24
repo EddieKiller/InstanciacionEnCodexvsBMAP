@@ -1,0 +1,10 @@
+# Evidencia de las 12 corridas formales
+
+La [planilla](../../ejecuciones.csv) enlaza los conteos F2P y P2P de cada corrida. [Muestra y condiciones congeladas](../../muestra-formal-v1.json) · [Índice de corridas](corridas.json)
+
+- **Entrada.** Cada entrada.json identifica el primer turno y enlaza el enunciado exacto del bloque. Conserva el orden de los bloques de texto, incluida la invocación de BMAD cuando corresponde. [T1 · MLflow](t1/enunciado.md) · [T2 · pandas](t2/enunciado.md) · [T3 · Astropy](t3/enunciado.md)
+- **Evaluación.** product.patch contiene los bytes exactos entregados a FeatureBench. resultado.json conserva los conteos agregados, las incidencias y los hashes del enunciado, del parche y del informe íntegro. preparacion.json conserva la identidad del árbol y de la imagen del evaluador. Las recetas de las imágenes de ejecución están en el directorio de cada bloque.
+- **Proceso.** traza-resumida.json conserva los turnos, las ejecuciones de terminal, las llamadas a agentes y sus estados, con referencias fechadas y el hash del registro original. Los registros de decisiones identifican al operador y las aprobaciones delegadas. Las carpetas de Core-V1 incluyen el flujo semántico y los artefactos registrados cuyo hash coincide con los bytes guardados. Las de BMAD incluyen el plan y, cuando se realizó una revisión en una sesión separada, su entrada, respuesta y traza resumida.
+- **Evidencia privada.** Los registros completos del transporte, los informes con nombres de pruebas ocultas, los intentos descartados sin evaluación y la configuración privada de autenticación permanecen en el equipo del investigador. Los resúmenes publicados conservan los hashes y las referencias necesarios para contrastarlos con esos originales bajo acceso autorizado.
+
+La etiqueta muestra-formal-v1 identifica la revisión previa a las mediciones. Las incidencias de aprovisionamiento y publicación se describen por corrida. El preparador de pandas conserva permisos de ejecución solo para los archivos versionados y sigue comprobando la igualdad del árbol con el del evaluador.

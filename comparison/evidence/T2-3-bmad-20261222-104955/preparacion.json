@@ -1,0 +1,23 @@
+{
+  "dataset_commit": "76b4a4566e04f4bcc13c35125d4f301791efa736",
+  "dataset_split": "full",
+  "evaluator_prepatch_tree_sha": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "featurebench_version": "0.3.0",
+  "harness_runtime_sha256": "sha256:6b53a751f862bf51ad74ade75765040d4ff38e775bf62d68c5dcadb588595a06",
+  "hidden_test_paths_absent": true,
+  "image_digest": "sha256:e484ae407255b4c2c481a842e476c3c3285d2032738adf0abd410fb5f776dab7",
+  "image_name": "docker.io/libercoders/featurebench-specs_pandas-instance_15f634a6",
+  "infer_runtime_sha256": "sha256:1b8de15a5c921b0bb5eebdc9beb95212e4f27e8224348991beb6749cb1026adc",
+  "instance_id": "pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1",
+  "official_linux_tree_sha": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "preparation_version": "featurebench-0.3.0-infer-level1-lf-v1",
+  "prepared_base_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "prepared_tree_sha": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "repository": "pandas-dev/pandas",
+  "run_id": "comparison-t2-b150c7ced9ee4b44b8727ed6b268b30b",
+  "source_base_sha": "82fa27153e5b646ecdb78cfc6ecf3e1750443892",
+  "source_history_absent": true,
+  "task_sha256": "sha256:75fc565bd6ba13fe78c9ae0686939e4245bd4efbd74ea5c1a889e09963183731",
+  "tree_equal": true,
+  "workspace_clean": true
+}

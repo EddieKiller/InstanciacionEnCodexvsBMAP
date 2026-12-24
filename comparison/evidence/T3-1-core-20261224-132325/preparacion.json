@@ -1,0 +1,23 @@
+{
+  "dataset_commit": "76b4a4566e04f4bcc13c35125d4f301791efa736",
+  "dataset_split": "full",
+  "evaluator_prepatch_tree_sha": "fa5dfa5c122fad6fd0b787eb30250e64261393ab",
+  "featurebench_version": "0.3.0",
+  "harness_runtime_sha256": "sha256:6b53a751f862bf51ad74ade75765040d4ff38e775bf62d68c5dcadb588595a06",
+  "hidden_test_paths_absent": true,
+  "image_digest": "sha256:4b5e7489d8bee8e20b53f94c74833e6d9ee0163673ac4a36eecb0372ef01fda2",
+  "image_name": "docker.io/libercoders/featurebench-specs_astropy-instance_493bb78b",
+  "infer_runtime_sha256": "sha256:1b8de15a5c921b0bb5eebdc9beb95212e4f27e8224348991beb6749cb1026adc",
+  "instance_id": "astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1",
+  "official_linux_tree_sha": "fa5dfa5c122fad6fd0b787eb30250e64261393ab",
+  "preparation_version": "featurebench-0.3.0-infer-level1-lf-v1",
+  "prepared_base_sha": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d",
+  "prepared_tree_sha": "fa5dfa5c122fad6fd0b787eb30250e64261393ab",
+  "repository": "astropy/astropy",
+  "run_id": "comparison-t3-7734e2111f6446b185b2aec4bd165162",
+  "source_base_sha": "b0db0daac6b851596851cb43e5456fb6c916c071",
+  "source_history_absent": true,
+  "task_sha256": "sha256:72b3c3ce92df1a48941961db4735c2f5c81817564b5ca8ab2011b8260a826d22",
+  "tree_equal": true,
+  "workspace_clean": true
+}

@@ -1,0 +1,112 @@
+{
+  "instance_id": "mlflow__mlflow.93dab383.test_rest_store_webhooks.6d85971c.lv1",
+  "completed": true,
+  "status": "FAIL",
+  "resolved": false,
+  "patch_successfully_applied": true,
+  "pass_rate": 0.0,
+  "test_counts": {
+    "fail_to_pass": {
+      "passed": 0,
+      "failed": 12
+    },
+    "pass_to_pass": {
+      "passed": 195,
+      "failed": 0
+    }
+  },
+  "run_id": "T1-4-core-20261221-212532",
+  "source_base_sha": "93dab383a1a3fc9882ebc32283ad2a05d79ff70f",
+  "prepared_base_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "prepared_tree_sha": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "treatment_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "operator": {
+    "model": "gpt-6.2-sol",
+    "effort": "high (requested; unavailable from operator runtime)"
+  },
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "treatment": "Core-V1",
+  "input_sha256": "c996b65fb0ea0cb3872a15e8d41e31f6b353712e3bf0d18b964cd99a3a5f754f",
+  "patch_sha256": "30be2f86a163b067ade588d903f170dc0096e92fd82c31b8a638b53917886a44",
+  "report_sha256": "a54ae85a4217ad3170c08b00bfc3f20306a755e2c740b32da2d0cf112234337c",
+  "config_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+  "observed_native_web_searches": 0,
+  "flagged_evaluator_or_download_commands": 0,
+  "input_event": {
+    "ref": "raw:aade2aa6cb674fd5b2653609351f3d1e:14",
+    "line": 14,
+    "blocks": 1
+  },
+  "operator_actions": [
+    {
+      "gate_id": "S01",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S02",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S07",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S08",
+      "outcome": "APPROVED",
+      "delegated": true
+    }
+  ],
+  "selected_files": [
+    "mlflow/entities/webhook.py"
+  ],
+  "events_after_run_completed": [],
+  "gate_diagnostics": [
+    {
+      "gate": "S01",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S02",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S07",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S08",
+      "artifact_anomalies": []
+    }
+  ],
+  "preflight": {
+    "external_tcp": false,
+    "docker_socket": false,
+    "auth_visible": false,
+    "observer_visible": false,
+    "marker_visible": false,
+    "task_writable": true,
+    "profile_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+    "publication_writable": true,
+    "reference_writable": false,
+    "contract_readable": true,
+    "codex_cli": "codex-cli 0.166.0",
+    "python": "/opt/miniconda3/envs/testbed/bin/python",
+    "deps": true
+  },
+  "sandbox": {
+    "type": "workspaceWrite",
+    "writableRoots": [],
+    "networkAccess": false,
+    "excludeTmpdirEnvVar": true,
+    "excludeSlashTmp": true
+  },
+  "worker_image": "sha256:74a290798fce5acacc0ff3812fce368aa674758da9ce46fe8663370597cb419b",
+  "preparation_manifest_sha256": "df80b58eb51dbe78c5a24295993ec3e9c7f0d40c3c4e234424d10204c7101f15",
+  "environment_notes": [
+    "The official MLflow Python environment was copied separately from evaluator data. A launcher wrapper isolated BMAD renderer dependencies from MLflow's uv pin; the already prepared BMAD package and application tree were unchanged."
+  ]
+}

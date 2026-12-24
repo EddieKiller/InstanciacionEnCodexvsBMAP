@@ -1,0 +1,28 @@
+diff --git a/mlflow/entities/webhook.py b/mlflow/entities/webhook.py
+index 1d5093035cac7c6d526b1e329cd6a82efb565857..297d25540664cccaa4ddd95773b20549a3556599 100644
+--- a/mlflow/entities/webhook.py
++++ b/mlflow/entities/webhook.py
+@@ -315,6 +315,16 @@ class Webhook:
+     def status(self) -> WebhookStatus:
+         return self._status
+ 
++    @property
++    def secret(self) -> str | None:
++        """
++        Get the secret value stored on this Webhook entity.
++
++        Returns:
++            The value supplied when this entity object was constructed, or None.
++        """
++        return self._secret
++
+ 
+ 
+ 
+@@ -434,4 +444,4 @@ class WebhookTestResult:
+             f"response_body={self.response_body!r}, "
+             f"error_message={self.error_message!r}"
+             f")"
+-        )
+\ No newline at end of file
++        )

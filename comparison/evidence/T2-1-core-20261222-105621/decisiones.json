@@ -1,0 +1,132 @@
+[
+  {
+    "gate_id": "S01",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T14:00:16.618927Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+          "artifact_type": "Specification",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:af00b8e2fc47b8c470f1deccab838b1afbb42149af630753a9fa45e61fb2988b"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TaskList:T2-1-core-20261222-105621",
+          "artifact_type": "TaskList",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/tasklist-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:64e60195837a62c062294cbb1b57be8348fcf5dfa957086b7c92ff89db0046e9"
+      }
+    ]
+  },
+  {
+    "gate_id": "S02",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T14:46:09.940315Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:T2-1-core-20261222-105621",
+          "artifact_type": "Specification",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/specification-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:af00b8e2fc47b8c470f1deccab838b1afbb42149af630753a9fa45e61fb2988b"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TechnicalPlan:T2-1-core-20261222-105621",
+          "artifact_type": "TechnicalPlan",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/technicalplan-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:d3070677c79492781b3e2f59f153f27fe511f1fb4efbc8eb2b6d214b93f995e5"
+      }
+    ]
+  },
+  {
+    "gate_id": "S07",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T14:59:50.951767Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+          "artifact_type": "SecurityReport",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:d5b9a3a32bc85c81022c040153c71d4f9a619418f2c52a1663013cbefdb4d120"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+          "artifact_type": "ChangeSet",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:89cb4d688d08900e916fa07aa2a8ad24f5ccff977a657d96a2b78b7c701eaf9f"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+          "artifact_type": "ExecutionTrace",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:2a43dc224eb58977f6aa54c7b08175c7419757f0ef558fbd9fb38edf38a65505"
+      }
+    ]
+  },
+  {
+    "gate_id": "S08",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T14:59:50.958733Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:SecurityReport:T2-1-core-20261222-105621",
+          "artifact_type": "SecurityReport",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/securityreport-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:d5b9a3a32bc85c81022c040153c71d4f9a619418f2c52a1663013cbefdb4d120"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ChangeSet:T2-1-core-20261222-105621",
+          "artifact_type": "ChangeSet",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/changeset-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:89cb4d688d08900e916fa07aa2a8ad24f5ccff977a657d96a2b78b7c701eaf9f"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ExecutionTrace:T2-1-core-20261222-105621",
+          "artifact_type": "ExecutionTrace",
+          "ref": ".framework/runs/T2-1-core-20261222-105621/artifacts/executiontrace-r1.md",
+          "revision": 1
+        },
+        "digest": "sha256:2a43dc224eb58977f6aa54c7b08175c7419757f0ef558fbd9fb38edf38a65505"
+      }
+    ]
+  }
+]

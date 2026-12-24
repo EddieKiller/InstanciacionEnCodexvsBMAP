@@ -1,0 +1,200 @@
+diff --git a/astropy/visualization/basic_rgb.py b/astropy/visualization/basic_rgb.py
+index cd8257e6ba2816b8677cd910a409bcc5ff0ac285..0c7c7559734c549b87c5a152d41e57be8a516522 100644
+--- a/astropy/visualization/basic_rgb.py
++++ b/astropy/visualization/basic_rgb.py
+@@ -33,6 +33,52 @@ class RGBImageMapping:
+ 
+     """
+ 
++    def __init__(
++        self,
++        interval=ManualInterval(vmin=0, vmax=None),
++        stretch=LinearStretch(),
++    ):
++        try:
++            len(interval)
++        except TypeError:
++            interval = [interval] * 3
++        else:
++            if len(interval) != 3:
++                raise ValueError("interval must be a single interval or a sequence of 3 intervals")
++            interval = list(interval)
++        self.intervals = interval
++        self.stretch = stretch
++
++    def apply_mappings(self, image_r, image_g, image_b):
++        images = (image_r, image_g, image_b)
++        mapped = [self.stretch(self.intervals[i](images[i])) for i in range(3)]
++        if any(np.shape(channel) != images[0].shape for channel in mapped):
++            raise ValueError("The mapped image shapes must match the input image shape")
++        return np.asarray(mapped)
++
++    def make_rgb_image(self, image_r, image_g, image_b, output_dtype=np.uint8):
++        try:
++            output_dtype = np.dtype(output_dtype)
++        except TypeError as exc:
++            raise ValueError("output_dtype must be float, np.float64, or np.uint8") from exc
++        if output_dtype not in (np.dtype(float), np.dtype(np.uint8)):
++            raise ValueError("output_dtype must be float, np.float64, or np.uint8")
++
++        images = tuple(np.asarray(image) for image in (image_r, image_g, image_b))
++        if not (images[0].shape == images[1].shape == images[2].shape):
++            raise ValueError(
++                "The image shapes must match. r: {}, g: {} b: {}".format(
++                    images[0].shape, images[1].shape, images[2].shape
++                )
++            )
++
++        rgb = np.moveaxis(self.apply_mappings(*images), 0, -1)
++        if output_dtype == np.dtype(np.uint8):
++            rgb = (rgb * 255).astype(np.uint8)
++        else:
++            rgb = rgb.astype(output_dtype)
++        return rgb
++
+ 
+ 
+ 
+@@ -214,4 +260,4 @@ def make_rgb(
+ 
+         matplotlib.image.imsave(filename, rgb, origin="lower")
+ 
+-    return rgb
+\ No newline at end of file
++    return rgb
+diff --git a/astropy/visualization/interval.py b/astropy/visualization/interval.py
+index 6689b2af720e702c106c3935b0bb89b5604a9ddb..4bcadc57d178a16902ef44bd3044f413e70814c8 100644
+--- a/astropy/visualization/interval.py
++++ b/astropy/visualization/interval.py
+@@ -49,6 +49,20 @@ class BaseInterval(BaseTransform):
+         """
+         raise NotImplementedError("Needs to be implemented in a subclass.")
+ 
++    @staticmethod
++    def _process_values(values):
++        """Return finite, unmasked values as a one-dimensional array."""
++        values, mask = get_data_and_mask(values)
++        values = np.asarray(values).ravel()
++        if mask is not None:
++            mask = np.asarray(mask)
++            if mask.ndim == 0:
++                if mask:
++                    values = values[:0]
++            else:
++                values = values[~mask.ravel()]
++        return values[np.isfinite(values)]
++
+ 
+ 
+ 
+@@ -318,6 +332,60 @@ class ZScaleInterval(BaseInterval):
+         self.krej = krej
+         self.max_iterations = max_iterations
+ 
++    def get_limits(self, values):
++        values = self._process_values(values)
++        if values.size == 0:
++            raise ValueError("Cannot determine interval from an empty array")
++
++        if self.n_samples is not None and values.size > self.n_samples:
++            stride = max(1, values.size // self.n_samples)
++            values = values[::stride][: self.n_samples]
++
++        npix = values.size
++        vmin, vmax = np.min(values), np.max(values)
++        if npix < self.min_npixels or vmin == vmax:
++            return vmin, vmax
++
++        values = np.sort(values)
++        x = np.arange(npix, dtype=float)
++        good = np.ones(npix, dtype=bool)
++        for _ in range(self.max_iterations):
++            if good.sum() < self.min_npixels:
++                return vmin, vmax
++            if npix - good.sum() > self.max_reject * npix:
++                return vmin, vmax
++
++            try:
++                slope, intercept = np.polyfit(x[good], values[good], 1)
++            except (np.linalg.LinAlgError, ValueError):
++                return vmin, vmax
++            residual = values - (slope * x + intercept)
++            sigma = np.std(residual[good])
++            if not np.isfinite(sigma) or sigma == 0:
++                return vmin, vmax
++            new_good = np.abs(residual) < self.krej * sigma
++            if np.array_equal(new_good, good):
++                break
++            good = new_good
++
++        if good.sum() < self.min_npixels or npix - good.sum() > self.max_reject * npix:
++            return vmin, vmax
++
++        try:
++            slope, intercept = np.polyfit(x[good], values[good], 1)
++        except (np.linalg.LinAlgError, ValueError):
++            return vmin, vmax
++        if not np.isfinite(slope) or not np.isfinite(intercept):
++            return vmin, vmax
++        if self.contrast > 0:
++            slope /= self.contrast
++        center = (npix - 1) / 2.0
++        z1 = intercept + slope * (0 - center)
++        z2 = intercept + slope * (npix - 1 - center)
++        if not np.isfinite(z1) or not np.isfinite(z2) or z1 >= z2:
++            return vmin, vmax
++        return max(vmin, z1), min(vmax, z2)
++
+ 
+ 
+ 
+diff --git a/astropy/visualization/lupton_rgb.py b/astropy/visualization/lupton_rgb.py
+index a8ecc2dbd7d3c923245b5e11852487a83981c015..c8979750e7c91ab67b12340dc8d26f4cae1bc179 100644
+--- a/astropy/visualization/lupton_rgb.py
++++ b/astropy/visualization/lupton_rgb.py
+@@ -11,7 +11,7 @@ For details, see : https://ui.adsabs.harvard.edu/abs/2004PASP..116..133L
+ import numpy as np
+ 
+ from astropy.visualization.interval import ManualInterval, ZScaleInterval
+-from astropy.visualization.stretch import BaseStretch
++from astropy.visualization.stretch import BaseStretch, _stretch_prepare
+ 
+ 
+ from .basic_rgb import RGBImageMapping
+diff --git a/astropy/visualization/stretch.py b/astropy/visualization/stretch.py
+index 502dfb8825726a4a7b67c2473c486605f9d7fddb..d5e1738bf475510e09b98f96504d0240f99fac52 100644
+--- a/astropy/visualization/stretch.py
++++ b/astropy/visualization/stretch.py
+@@ -37,6 +37,24 @@ def _logn(n, x, out=None):
+         return out
+ 
+ 
++def _prepare(values, clip=True, out=None):
++    """Make a writable floating-point working array for a stretch."""
++    if out is None:
++        values = np.array(values, dtype=float, copy=True)
++    else:
++        if out.dtype.kind != "f":
++            raise TypeError("Can only do in-place stretching for floating-point arrays")
++        np.copyto(out, values)
++        values = out
++    if clip:
++        np.clip(values, 0.0, 1.0, out=values)
++    return values
++
++
++# Private compatibility name used by the Lupton-specific stretch classes.
++_stretch_prepare = _prepare
++
++
+ 
+ 
+ 
+@@ -985,3 +1003,7 @@ class CompositeStretch(CompositeTransform, BaseStretch):
+         The second stretch to apply.
+     """
+ 
++    def __call__(self, values, clip=True, out=None):
++        values = self.transform_1(values, clip=clip)
++        return self.transform_2(values, clip=clip, out=out)
++

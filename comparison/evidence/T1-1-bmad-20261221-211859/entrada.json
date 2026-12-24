@@ -1,0 +1,19 @@
+{
+  "ref": "raw:4c82847380244db89203ce5226c9e493:12",
+  "utc": "2026-12-22T00:22:48.929403Z",
+  "method": "turn/start",
+  "line": 12,
+  "thread_id": "01a29b21-1ead-7a50-b645-083f432c5728",
+  "input": [
+    {
+      "text": "$bmad-build ? follow the installed interactive workflow in /testbed/.agents/skills/bmad-build/SKILL.md.",
+      "type": "text"
+    },
+    {
+      "type": "text",
+      "ref": "../formal/t1/enunciado.md",
+      "sha256": "c996b65fb0ea0cb3872a15e8d41e31f6b353712e3bf0d18b964cd99a3a5f754f",
+      "bytes": 5426
+    }
+  ]
+}
