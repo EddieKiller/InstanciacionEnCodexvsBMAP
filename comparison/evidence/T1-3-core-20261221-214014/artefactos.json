@@ -1,0 +1,121 @@
+[
+  {
+    "artifact_id": "A:Codebase:T1-3-core-20261221-214014",
+    "artifact_type": "Codebase",
+    "digest": "sha256:7b85cacb2b3519c46e53fd84079ffcd4113c0c8ec56cd53ffb21fce7e1149dfc",
+    "logical_producer_agent_id": null,
+    "logical_producer_role": null,
+    "ref": "git:mlflow/mlflow@6217a70b21b2949810f22caa29a0a19e22d02bb2",
+    "revision": 1
+  },
+  {
+    "artifact_id": "A:Specification:webhook-secret",
+    "artifact_type": "Specification",
+    "revision": 1,
+    "ref": "artefactos/specification-r1.md",
+    "digest": "sha256:aba5e25df861d2d1253c1fa97fbcdb1ea8f1d7566dec9cbf825872e2f987c0c0",
+    "logical_producer_agent_id": "01a29b35-2a90-7c82-b6c4-5f0dc6496afa",
+    "logical_producer_role": "decomposer",
+    "original_file_name": "specification-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TaskList:webhook-secret",
+    "artifact_type": "TaskList",
+    "revision": 1,
+    "ref": "artefactos/tasklist-r1.md",
+    "digest": "sha256:4482a57584d2daa96b3fe4b1736ace770075462cf477b5a062760e2207bd3db4",
+    "logical_producer_agent_id": "01a29b35-2a90-7c82-b6c4-5f0dc6496afa",
+    "logical_producer_role": "decomposer",
+    "original_file_name": "tasklist-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:SystemMap:webhook-secret",
+    "artifact_type": "SystemMap",
+    "revision": 1,
+    "ref": "artefactos/systemmap-webhook-secret-r1.md",
+    "digest": "sha256:4abcd4b6ba155be2903e6a681ead26bf057ca59f87ea31043b152bc515af801d",
+    "logical_producer_agent_id": "01a29b38-a0fb-7500-bfc1-e3b167417576",
+    "logical_producer_role": "explorer",
+    "original_file_name": "systemmap-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TechnicalPlan:webhook-secret",
+    "artifact_type": "TechnicalPlan",
+    "revision": 1,
+    "ref": "artefactos/technicalplan-webhook-secret-r1.md",
+    "digest": "sha256:cade1302ac497c3fd5833491246349ebb13e3958ca04d66f9eb784c050f843da",
+    "logical_producer_agent_id": "01a29b37-b0fb-77e1-8668-e64f5dacc358",
+    "logical_producer_role": "architect",
+    "original_file_name": "technicalplan-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:ChangeSet:webhook-secret",
+    "artifact_type": "ChangeSet",
+    "revision": 1,
+    "ref": "artefactos/changeset-webhook-secret-r1.md",
+    "digest": "sha256:96a58f77787097f43673885261250988883b64f0abfdbd5b74c9eb48add3a81f",
+    "logical_producer_agent_id": "01a29b3d-31e1-7e63-80b9-f658c367105a",
+    "logical_producer_role": "implementer",
+    "original_file_name": "changeset-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TestSuite:webhook-secret",
+    "artifact_type": "TestSuite",
+    "revision": 1,
+    "ref": "artefactos/testsuite-webhook-secret-r1.md",
+    "digest": "sha256:16c1d3082d6a82398b197909298e8b34621fe0990b34a92f6a3669d0fc3024f1",
+    "logical_producer_agent_id": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+    "logical_producer_role": "verifier",
+    "original_file_name": "testsuite-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:ExecutionTrace:webhook-secret",
+    "artifact_type": "ExecutionTrace",
+    "revision": 1,
+    "ref": "artefactos/executiontrace-webhook-secret-r1.md",
+    "digest": "sha256:aaab76389c8d10040290bc7b3e9ada9223e62f4d2bbffd2c05ac41537a4d4c29",
+    "logical_producer_agent_id": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+    "logical_producer_role": "verifier",
+    "original_file_name": "executiontrace-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:SecurityReport:webhook-secret",
+    "artifact_type": "SecurityReport",
+    "revision": 1,
+    "ref": "artefactos/securityreport-webhook-secret-r1.md",
+    "digest": "sha256:911a9bd135daedf9af8115f011911d648af7cbfa690798bf8cadd800f34034ad",
+    "logical_producer_agent_id": "01a29b43-9352-77c0-866f-79ed66557ef5",
+    "logical_producer_role": "security_auditor",
+    "original_file_name": "securityreport-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:TestSuite:webhook-secret",
+    "artifact_type": "TestSuite",
+    "revision": 1,
+    "ref": "artefactos/testsuite-webhook-secret-r1.md",
+    "digest": "sha256:16c1d3082d6a82398b197909298e8b34621fe0990b34a92f6a3669d0fc3024f1",
+    "logical_producer_agent_id": "A:T1-3-core-20261221-214014:VERIFIER",
+    "logical_producer_role": "verifier",
+    "original_file_name": "testsuite-webhook-secret-r1.md",
+    "digest_verified": true
+  },
+  {
+    "artifact_id": "A:ExecutionTrace:webhook-secret",
+    "artifact_type": "ExecutionTrace",
+    "revision": 1,
+    "ref": "artefactos/executiontrace-webhook-secret-r1.md",
+    "digest": "sha256:aaab76389c8d10040290bc7b3e9ada9223e62f4d2bbffd2c05ac41537a4d4c29",
+    "logical_producer_agent_id": "A:T1-3-core-20261221-214014:VERIFIER",
+    "logical_producer_role": "verifier",
+    "original_file_name": "executiontrace-webhook-secret-r1.md",
+    "digest_verified": true
+  }
+]

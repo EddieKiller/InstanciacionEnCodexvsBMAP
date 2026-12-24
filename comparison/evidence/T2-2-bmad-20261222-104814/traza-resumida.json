@@ -1,0 +1,469 @@
+{
+  "original_sha256": "26ed1572aca6a13a96abf59ead9d92a7eef0a7d1eeeef1aca1560dca11fc060c",
+  "events": [
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:17",
+      "utc": "2026-12-22T15:03:49.127045Z",
+      "method": "turn/started",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "status": "inProgress"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:57",
+      "utc": "2026-12-22T15:03:54.531257Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:72",
+      "utc": "2026-12-22T15:03:59.443293Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:113",
+      "utc": "2026-12-22T15:04:03.947596Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:120",
+      "utc": "2026-12-22T15:04:06.929901Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:127",
+      "utc": "2026-12-22T15:04:09.818621Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:177",
+      "utc": "2026-12-22T15:04:13.662443Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:187",
+      "utc": "2026-12-22T15:04:18.167130Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:193",
+      "utc": "2026-12-22T15:04:21.821909Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:201",
+      "utc": "2026-12-22T15:04:27.692763Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:208",
+      "utc": "2026-12-22T15:04:31.284176Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:213",
+      "utc": "2026-12-22T15:04:37.119988Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:222",
+      "utc": "2026-12-22T15:04:41.146471Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:231",
+      "utc": "2026-12-22T15:04:46.632324Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:238",
+      "utc": "2026-12-22T15:04:50.470539Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:245",
+      "utc": "2026-12-22T15:04:55.274191Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:252",
+      "utc": "2026-12-22T15:04:59.420005Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:259",
+      "utc": "2026-12-22T15:05:03.649189Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:266",
+      "utc": "2026-12-22T15:05:06.744517Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:273",
+      "utc": "2026-12-22T15:05:09.395703Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:280",
+      "utc": "2026-12-22T15:05:24.078324Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:289",
+      "utc": "2026-12-22T15:05:27.010723Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:297",
+      "utc": "2026-12-22T15:05:33.471458Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:305",
+      "utc": "2026-12-22T15:05:36.440624Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:385",
+      "utc": "2026-12-22T15:06:20.687083Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:403",
+      "utc": "2026-12-22T15:06:31.439650Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "failed",
+      "exitCode": 3
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:411",
+      "utc": "2026-12-22T15:06:36.855307Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:419",
+      "utc": "2026-12-22T15:06:42.962840Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:429",
+      "utc": "2026-12-22T15:06:48.281979Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:437",
+      "utc": "2026-12-22T15:06:52.802496Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:445",
+      "utc": "2026-12-22T15:07:01.037380Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:455",
+      "utc": "2026-12-22T15:07:10.091776Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:536",
+      "utc": "2026-12-22T15:07:25.331909Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:547",
+      "utc": "2026-12-22T15:07:36.547151Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:556",
+      "utc": "2026-12-22T15:07:44.484970Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:655",
+      "utc": "2026-12-22T15:07:52.905842Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:664",
+      "utc": "2026-12-22T15:07:57.615277Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:672",
+      "utc": "2026-12-22T15:08:09.081612Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:688",
+      "utc": "2026-12-22T15:08:17.700703Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:830",
+      "utc": "2026-12-22T15:08:22.564739Z",
+      "method": "turn/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e47-b416-7431-aa13-727847c812e9",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:834",
+      "utc": "2026-12-22T15:09:14.646584Z",
+      "method": "turn/started",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "status": "inProgress"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:883",
+      "utc": "2026-12-22T15:09:21.774172Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:946",
+      "utc": "2026-12-22T15:09:34.186466Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:949",
+      "utc": "2026-12-22T15:09:34.435417Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:957",
+      "utc": "2026-12-22T15:09:39.620532Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:965",
+      "utc": "2026-12-22T15:09:46.462406Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "fileChange",
+      "status": "completed"
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:973",
+      "utc": "2026-12-22T15:09:50.763031Z",
+      "method": "item/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "kind": "commandExecution",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "ref": "raw:2d7b23aee83b499dbf32082e0bb5967f:1030",
+      "utc": "2026-12-22T15:09:54.745118Z",
+      "method": "turn/completed",
+      "thread_id": "01a29e47-b365-7840-b860-8f26202ea893",
+      "turn_id": "01a29e4c-abe6-7601-bb87-85fc4a313d61",
+      "status": "completed"
+    }
+  ]
+}

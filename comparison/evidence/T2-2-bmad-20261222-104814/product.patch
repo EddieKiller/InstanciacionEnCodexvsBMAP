@@ -1,0 +1,143 @@
+diff --git a/pandas/core/groupby/groupby.py b/pandas/core/groupby/groupby.py
+index 2bc54b905200a9f60d2f7efae709d8463ba684ca..1646423dc91185dc2a87e837dbd6de017c9da712 100644
+--- a/pandas/core/groupby/groupby.py
++++ b/pandas/core/groupby/groupby.py
+@@ -1042,6 +1042,131 @@ class GroupBy(BaseGroupBy[NDFrameT]):
+     _grouper: ops.BaseGrouper
+     as_index: bool
+ 
++    @final
++    def sample(
++        self,
++        n: int | None = None,
++        frac: float | None = None,
++        replace: bool = False,
++        weights: Sequence | Series | None = None,
++        random_state: RandomState | None = None,
++    ):
++        """Return a random sample of items from each group."""
++        obj = self._selected_obj
++        if len(obj) == 0:
++            return obj.iloc[0:0]
++
++        if n is not None and frac is not None:
++            raise ValueError("Please enter a value for only one of `n` or `frac`")
++
++        if n is None and frac is None:
++            n = 1
++
++        if n is not None:
++            if isinstance(n, (bool, np.bool_)) or not isinstance(
++                n, (int, np.integer)
++            ):
++                raise TypeError("`n` must be an integer")
++            if n < 0:
++                raise ValueError("A negative number of samples is not allowed")
++            size_for_group = lambda group_len: int(n)
++        else:
++            if isinstance(frac, (bool, np.bool_)) or not isinstance(
++                frac, (int, float, np.integer, np.floating)
++            ):
++                raise TypeError("`frac` must be a number")
++            try:
++                frac_value = float(frac)
++            except (TypeError, ValueError):
++                raise TypeError("`frac` must be a number") from None
++            if not np.isfinite(frac_value) or frac_value < 0:
++                raise ValueError("A negative number of samples is not allowed")
++            if frac_value > 1 and not replace:
++                raise ValueError("Replace has to be set to True when upsampling")
++            size_for_group = lambda group_len: round(frac_value * group_len)
++
++        if not isinstance(replace, (bool, np.bool_)):
++            raise TypeError("`replace` must be a boolean")
++
++        if random_state is None:
++            rs = np.random
++        elif isinstance(random_state, np.random.Generator):
++            rs = random_state
++        elif isinstance(random_state, np.random.RandomState):
++            rs = random_state
++        elif isinstance(random_state, np.random.BitGenerator):
++            rs = np.random.Generator(random_state)
++        elif isinstance(random_state, (int, np.integer, np.ndarray)):
++            rs = np.random.RandomState(random_state)
++        else:
++            raise ValueError(
++                "random_state must be an integer, array-like, a BitGenerator, "
++                "Generator, a numpy RandomState, or None"
++            )
++
++        weights_array = None
++        if weights is not None:
++            if isinstance(weights, Series):
++                if len(weights) != len(obj):
++                    raise ValueError(
++                        "Weights and axis to be sampled must be of same length"
++                    )
++                weights_array = weights.reindex(obj.index).to_numpy(dtype=float)
++            else:
++                if isinstance(weights, (str, bytes)):
++                    raise ValueError("Weights must be a list-like or Series")
++                try:
++                    weights_array = np.asarray(weights, dtype=float)
++                except (TypeError, ValueError):
++                    raise ValueError("Weights must be numeric") from None
++                if weights_array.ndim != 1 or len(weights_array) != len(obj):
++                    raise ValueError(
++                        "Weights and axis to be sampled must be of same length"
++                    )
++            if np.any(np.isinf(weights_array)) or np.any(weights_array < 0):
++                raise ValueError("Weights must be non-negative and finite")
++            weights_array = np.nan_to_num(weights_array, nan=0.0)
++
++        sampled_indices = []
++        # Build positions from the grouper codes instead of labels.  This keeps
++        # duplicate index labels intact and preserves the grouper's iteration order.
++        group_ids = self._grouper.ids
++        for group_number in range(len(self._grouper.result_index)):
++            group_indices = np.flatnonzero(group_ids == group_number).astype(
++                np.intp, copy=False
++            )
++            group_size = len(group_indices)
++            sample_size = size_for_group(group_size)
++            if not replace and sample_size > group_size:
++                raise ValueError(
++                    "Cannot take a larger sample than population when 'replace=False'"
++                )
++
++            probabilities = None
++            if weights_array is not None:
++                group_weights = weights_array[group_indices]
++                weight_sum = group_weights.sum()
++                if weight_sum <= 0:
++                    raise ValueError("Invalid weights: weights sum to zero")
++                probabilities = group_weights / weight_sum
++                if not replace and sample_size * probabilities.max() > 1:
++                    raise ValueError(
++                        "Invalid weights: weights must not be too large when "
++                        "sampling without replacement"
++                    )
++
++            selected = rs.choice(
++                group_size,
++                size=sample_size,
++                replace=bool(replace),
++                p=probabilities,
++            )
++            sampled_indices.append(group_indices[np.asarray(selected, dtype=np.intp)])
++
++        if not sampled_indices:
++            return obj.iloc[0:0]
++        return obj.take(np.concatenate(sampled_indices), axis=0)
++
+     @final
+     def __init__(
+         self,
+@@ -5812,4 +5937,4 @@ def _insert_quantile_level(idx: Index, qs: npt.NDArray[np.float64]) -> MultiInde
+         codes = [np.repeat(idx_codes, nqs), np.tile(lev_codes, nidx)]
+         mi = MultiIndex(levels=levels, codes=codes, names=[idx.name, None])
+ 
+-    return mi
+\ No newline at end of file
++    return mi

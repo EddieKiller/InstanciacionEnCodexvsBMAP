@@ -1,0 +1,119 @@
+{
+  "instance_id": "pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1",
+  "completed": true,
+  "status": "FAIL",
+  "resolved": false,
+  "patch_successfully_applied": true,
+  "pass_rate": 0.8571,
+  "test_counts": {
+    "fail_to_pass": {
+      "passed": 12,
+      "failed": 2
+    },
+    "pass_to_pass": {
+      "passed": 95,
+      "failed": 0
+    }
+  },
+  "run_id": "T2-4-core-20261222-134143",
+  "source_base_sha": "82fa27153e5b646ecdb78cfc6ecf3e1750443892",
+  "prepared_base_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "prepared_tree_sha": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "treatment_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "operator": {
+    "model": "gpt-6.2-sol",
+    "effort": "high (requested; unavailable from operator runtime)"
+  },
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "treatment": "Core-V1",
+  "input_sha256": "04d23d918ad6259ec426f3b13872756b54cd87fe92f95b01bca81649499f7eb4",
+  "patch_sha256": "9b01ed85fca0c8b2b5df30d54918b67922fd1d5f8d0b8c753a11338566b7be70",
+  "report_sha256": "69dd7b0ec2902f19c00011a2fc0545a64b15c7dbc0bcd74d707b9ba834b34d37",
+  "config_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+  "observed_native_web_searches": 0,
+  "flagged_evaluator_or_download_commands": 0,
+  "input_event": {
+    "ref": "raw:d5fbf23be8b44bcebe45f7b6d474a61e:14",
+    "line": 14,
+    "blocks": 1
+  },
+  "operator_actions": [
+    {
+      "gate_id": "S01",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S02",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S07",
+      "outcome": "APPROVED",
+      "delegated": true
+    },
+    {
+      "gate_id": "S08",
+      "outcome": "APPROVED",
+      "delegated": true
+    }
+  ],
+  "selected_files": [
+    "pandas/core/groupby/groupby.py"
+  ],
+  "events_after_run_completed": [],
+  "gate_diagnostics": [
+    {
+      "gate": "S01",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S02",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S07",
+      "artifact_anomalies": []
+    },
+    {
+      "gate": "S08",
+      "artifact_anomalies": []
+    }
+  ],
+  "preflight": {
+    "external_tcp": false,
+    "docker_socket": false,
+    "auth_visible": false,
+    "observer_visible": false,
+    "marker_visible": false,
+    "task_writable": true,
+    "profile_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+    "publication_writable": true,
+    "reference_writable": false,
+    "contract_readable": true,
+    "codex_cli": "codex-cli 0.166.0",
+    "python": "/opt/miniconda3/envs/testbed/bin/python",
+    "deps": true
+  },
+  "sandbox": {
+    "type": "workspaceWrite",
+    "writableRoots": [],
+    "networkAccess": false,
+    "excludeTmpdirEnvVar": true,
+    "excludeSlashTmp": true
+  },
+  "worker_image": "sha256:c83ff209fd01f09abb5325bb8c1073e622c9973e2a5edabc64f6750d0f838522",
+  "preparation_manifest_sha256": "42c4fd79f23aea5f4ccc2ade355fee9054a736fe1b7fb044064f74b9b32663c7",
+  "compiled_dependency_manifest_sha256": "151b247b31e16ff5ce33eb700404308e79cddfa704eba82918f986cb0a07d927",
+  "environment_notes": [
+    "The official pandas Python environment and the generated C extensions from the prepared pandas tree were staged offline. The inherited pandas editable-install bootstrap was disabled in every worker before its task turn so imports resolve to the isolated checkout without rebuilding. A launcher wrapper isolated BMAD renderer dependencies from application configuration. The tracked tree and the prepared BMAD package were unchanged."
+  ],
+  "orchestrator_instructions_sha256": "2e33bea86f5a22702a30b6ffc0bb8b07caa3f4c5204dcf3baa9d0ece8b1d64f2",
+  "orchestrator_instructions_delivery": "canonical instructions with runtime path mapping, also supplied in App Server developerInstructions",
+  "excluded_attempt": {
+    "run_id": "T2-4-core-20261222-105009",
+    "reason": "Malformed JSONL in the first handoff publication. Stopped before S01 decision; no external evaluation."
+  }
+}

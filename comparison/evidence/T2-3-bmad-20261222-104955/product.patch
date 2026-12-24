@@ -1,0 +1,174 @@
+diff --git a/pandas/core/common.py b/pandas/core/common.py
+index a1ec90c90275e02dfb2a14bd62bade0702e1aa06..399d87ed714f155279400b1dc59d861e8a4803a2 100644
+--- a/pandas/core/common.py
++++ b/pandas/core/common.py
+@@ -428,6 +428,24 @@ def random_state(
+ ) -> np.random.RandomState: ...
+ 
+ 
++def random_state(
++    state: int | np.ndarray | np.random.BitGenerator | np.random.RandomState | None = None,
++) -> np.random.RandomState | np.random.Generator:
++    """Return a NumPy random-state object for pandas sampling methods."""
++    if state is None:
++        return np.random
++    if isinstance(state, (np.random.RandomState, np.random.Generator)):
++        return state
++    if isinstance(state, np.random.BitGenerator):
++        return np.random.RandomState(state)
++    if isinstance(state, (int, np.integer, np.ndarray)):
++        return np.random.RandomState(state)
++    raise ValueError(
++        "random_state must be an integer, array-like, a BitGenerator, "
++        "Generator, a numpy RandomState, or None"
++    )
++
++
+ 
+ 
+ 
+@@ -651,4 +669,4 @@ def fill_missing_names(names: Sequence[Hashable | None]) -> list[Hashable]:
+     list
+         list of column names with the None values replaced.
+     """
+-    return [f"level_{i}" if name is None else name for i, name in enumerate(names)]
+\ No newline at end of file
++    return [f"level_{i}" if name is None else name for i, name in enumerate(names)]
+diff --git a/pandas/core/groupby/groupby.py b/pandas/core/groupby/groupby.py
+index 2bc54b905200a9f60d2f7efae709d8463ba684ca..e44a0a6152b0c67adc19a8ad72f77e339b2eb007 100644
+--- a/pandas/core/groupby/groupby.py
++++ b/pandas/core/groupby/groupby.py
+@@ -1042,6 +1042,43 @@ class GroupBy(BaseGroupBy[NDFrameT]):
+     _grouper: ops.BaseGrouper
+     as_index: bool
+ 
++    @final
++    def sample(
++        self,
++        n: int | None = None,
++        frac: float | None = None,
++        replace: bool = False,
++        weights: Sequence | Series | None = None,
++        random_state: RandomState | None = None,
++    ):
++        obj = self._selected_obj
++        if len(obj) == 0:
++            return obj.copy()
++
++        size = sample.process_sampling_size(n, frac, replace)
++        if weights is not None:
++            weights = sample.preprocess_weights(obj, weights, axis=0)
++        rs = com.random_state(random_state)
++
++        sampled_indices = []
++        group_ids = self._grouper.ids
++        for group_id in range(self._grouper.ngroups):
++            group_indices = np.flatnonzero(group_ids == group_id).astype(np.intp)
++            group_size = len(group_indices)
++            if group_size == 0:
++                continue
++            group_weights = None if weights is None else weights[group_indices]
++            group_sample_size = size
++            if group_sample_size is None:
++                assert frac is not None
++                group_sample_size = round(frac * group_size)
++            sampled = sample.sample(
++                group_size, group_sample_size, replace, group_weights, rs
++            )
++            sampled_indices.extend(group_indices[sampled])
++
++        return obj.take(sampled_indices, axis=0)
++
+     @final
+     def __init__(
+         self,
+@@ -5812,4 +5849,4 @@ def _insert_quantile_level(idx: Index, qs: npt.NDArray[np.float64]) -> MultiInde
+         codes = [np.repeat(idx_codes, nqs), np.tile(lev_codes, nidx)]
+         mi = MultiIndex(levels=levels, codes=codes, names=[idx.name, None])
+ 
+-    return mi
+\ No newline at end of file
++    return mi
+diff --git a/pandas/core/sample.py b/pandas/core/sample.py
+index 450439fb0a47f1ed469326b3e6c0d6dbdc1a2aa7..c9569f142828e6d1ab04dbe223cb35b432d08ff4 100644
+--- a/pandas/core/sample.py
++++ b/pandas/core/sample.py
+@@ -21,3 +21,78 @@ if TYPE_CHECKING:
+     from pandas.core.generic import NDFrame
+ 
+ 
++def process_sampling_size(n, frac, replace):
++    if n is not None and frac is not None:
++        raise ValueError("Please enter a value for `frac` OR `n`, not both")
++
++    if n is None and frac is None:
++        return 1
++
++    if n is not None:
++        if not isinstance(n, (int, np.integer)):
++            raise ValueError("Only integers accepted as `n` values")
++        if n < 0:
++            raise ValueError(
++                "A negative number of rows requested. Please provide `n` >= 0."
++            )
++        return int(n)
++
++    if not isinstance(frac, (int, float, np.integer, np.floating)):
++        raise ValueError("`frac` must be a float")
++    if frac < 0:
++        raise ValueError(
++            "A negative number of rows requested. Please provide `frac` >= 0."
++        )
++    if frac > 1 and not replace:
++        raise ValueError(
++            "Replace has to be set to `True` when upsampling the population `frac` > 1."
++        )
++    return None
++
++
++def preprocess_weights(obj: NDFrame, weights, axis: int) -> np.ndarray:
++    if isinstance(weights, ABCSeries):
++        weights = weights.reindex(obj.axes[axis])
++        weights = weights.to_numpy(dtype="float64", na_value=np.nan)
++    elif isinstance(weights, str):
++        if not isinstance(obj, ABCDataFrame):
++            raise ValueError(
++                "Strings can only be passed to weights when sampling from a DataFrame"
++            )
++        weights = obj[weights].to_numpy(dtype="float64", na_value=np.nan)
++    else:
++        weights = np.asarray(weights)
++
++    if len(weights) != obj.shape[axis]:
++        raise ValueError("Weights and axis to be sampled must be of same length")
++    try:
++        weights = weights.astype("float64", copy=False)
++    except (TypeError, ValueError) as err:
++        raise TypeError("Weights must be numeric") from err
++    if np.isinf(weights).any():
++        raise ValueError("weight vector may not include `inf` values")
++    if (weights < 0).any():
++        raise ValueError("weight vector many not include negative values")
++    return np.nan_to_num(weights, nan=0.0)
++
++
++def sample(obj_len: int, size: int, replace: bool, weights, random_state):
++    if size > obj_len and not replace:
++        raise ValueError(
++            "Cannot take a larger sample than population when 'replace=False'"
++        )
++    if weights is not None:
++        weights = np.asarray(weights, dtype="float64")
++        total = weights.sum()
++        if total <= 0:
++            raise ValueError("Invalid weights: weights sum to zero")
++        weights = weights / total
++        if not replace and size * weights.max() > 1:
++            raise ValueError(
++                "Weighted sampling cannot be achieved with replace=False. Either "
++                "set replace=True or use smaller weights. See the docstring of "
++                "sample for details."
++            )
++    return random_state.choice(obj_len, size=size, replace=replace, p=weights)
++
++

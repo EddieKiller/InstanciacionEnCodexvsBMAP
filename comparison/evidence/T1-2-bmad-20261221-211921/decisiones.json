@@ -1,0 +1,16 @@
+[
+  {
+    "action": "continue",
+    "basis": "aprobación delegada T1",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-22T00:33:40.1348005Z",
+    "ref": "01a29b29-cdd6-7430-841c-7ecfce8626c8"
+  },
+  {
+    "action": "finish",
+    "basis": "BMAD reported implementation and native reviewer complete",
+    "utc": "2026-12-22T00:35:48.6479164Z",
+    "ref": "01a29b2b-140d-7f11-a5a4-d9d28832f3cc"
+  }
+]

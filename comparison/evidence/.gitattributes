@@ -1,2 +1,8 @@
-*/product.patch -text
-piloto-sympy/enunciado.md -text
+*/product.patch -text -whitespace
+piloto-sympy/enunciado.md -text -whitespace
+formal/*/enunciado.md -text -whitespace
+*/artefactos/** -text -whitespace
+*/plan-bmad.md -text -whitespace
+*/entrada-revision-bmad.md -text -whitespace
+*/revision-bmad.md -text -whitespace
+formal/*/image*/bmad-uv text eol=lf

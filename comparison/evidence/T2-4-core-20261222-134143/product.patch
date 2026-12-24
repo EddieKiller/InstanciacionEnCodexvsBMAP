@@ -1,0 +1,174 @@
+diff --git a/pandas/core/groupby/groupby.py b/pandas/core/groupby/groupby.py
+index 2bc54b905200a9f60d2f7efae709d8463ba684ca..61e9d1530d2696d454c5bf3561f886d35bef1be7 100644
+--- a/pandas/core/groupby/groupby.py
++++ b/pandas/core/groupby/groupby.py
+@@ -5508,6 +5508,162 @@ class GroupBy(BaseGroupBy[NDFrameT]):
+ 
+         return self._mask_selected_obj(mask)
+ 
++    @final
++    def sample(
++        self,
++        n: int | None = None,
++        frac: float | None = None,
++        replace: bool = False,
++        weights=None,
++        random_state: RandomState | None = None,
++    ) -> NDFrameT:
++        """Return a random sample of items from each group."""
++        obj = self._selected_obj
++        if len(obj.index) == 0:
++            return obj.iloc[0:0].copy()
++
++        try:
++            group_indices = self.indices
++        except NameError:
++            # Some grouping configurations use the optimized indices mapping.
++            # Fall back to the grouper ids when that mapping is unavailable.
++            ids = np.asarray(self._grouper.ids)
++            group_indices = {
++                group: np.flatnonzero(ids == group)
++                for group in range(len(self._grouper.result_index))
++            }
++
++        # Do this before processing any arguments.  In particular, an empty
++        # grouped object must not reject otherwise invalid sampling arguments.
++        if not any(len(indices) for indices in group_indices.values()):
++            return obj.iloc[0:0].copy()
++
++        if isinstance(random_state, np.random.Generator):
++            rs = random_state
++        elif isinstance(random_state, np.random.RandomState):
++            rs = random_state
++        elif random_state is None:
++            rs = np.random.RandomState()
++        elif is_integer(random_state) or isinstance(
++            random_state, (np.ndarray, np.random.BitGenerator)
++        ):
++            rs = np.random.RandomState(random_state)
++        else:
++            raise ValueError(
++                "random_state must be an integer, array-like, a BitGenerator, "
++                "Generator, a numpy RandomState, or None"
++            )
++
++        if n is not None and frac is not None:
++            raise ValueError("Please enter a value for `frac` OR `n`, not both")
++
++        if n is not None:
++            if not is_integer(n):
++                raise ValueError("Only integers accepted as `n` values")
++            if n < 0:
++                raise ValueError(
++                    "A negative number of rows requested. Please provide `n` >= 0"
++                )
++        elif frac is not None and frac < 0:
++            raise ValueError(
++                "A negative number of rows requested. Please provide `frac` >= 0"
++            )
++        elif frac is None:
++            n = 1
++
++        if frac is not None and frac > 1 and not replace:
++            raise ValueError(
++                "Replace has to be set to `True` when upsampling the population "
++                "`frac` > 1."
++            )
++
++        if weights is not None:
++            if isinstance(weights, str):
++                if not isinstance(obj, DataFrame):
++                    raise ValueError(
++                        "Strings cannot be passed as weights when sampling from a "
++                        "Series."
++                    )
++                try:
++                    weights = obj[weights]
++                except KeyError:
++                    raise KeyError(
++                        "String passed to weights not a valid column"
++                    ) from None
++
++            if isinstance(weights, Series):
++                weights = weights.reindex(obj.index)
++            else:
++                weights = np.asarray(weights)
++
++            if len(weights) != len(obj.index):
++                raise ValueError("Weights and axis to be sampled must be of same length")
++            if np.ndim(weights) != 1:
++                raise ValueError("Weights must be a 1-dimensional array")
++
++            try:
++                weights = np.asarray(weights, dtype="float64")
++            except (TypeError, ValueError) as err:
++                raise ValueError("Weights must be numeric") from err
++
++            if np.isinf(weights).any():
++                raise ValueError("weight vector may not include `inf` values")
++            weights = np.where(np.isnan(weights), 0.0, weights)
++            if (weights < 0).any():
++                raise ValueError("weight vector many not include negative values")
++        else:
++            weights = None
++
++        sampled_indices: list[int] = []
++        for group_positions in group_indices.values():
++            group_positions = np.asarray(group_positions, dtype=np.intp)
++            group_len = len(group_positions)
++            if group_len == 0:
++                continue
++
++            if frac is None:
++                group_size = n
++            else:
++                group_size = round(frac * group_len)
++
++            if not replace and group_size > group_len:
++                raise ValueError(
++                    "Cannot take a larger sample than population when "
++                    "'replace=False'"
++                )
++
++            group_weights = None
++            if weights is not None:
++                group_weights = weights.take(group_positions)
++                weight_sum = group_weights.sum()
++                if weight_sum == 0:
++                    raise ValueError("Invalid weights: weights sum to zero")
++                if not replace and group_size > (group_weights > 0).sum():
++                    raise ValueError(
++                        "Cannot take a larger sample than population with "
++                        "positive weights when 'replace=False'"
++                    )
++                if (
++                    not replace
++                    and group_size * group_weights.max() > weight_sum
++                ):
++                    raise ValueError(
++                        "Weighted sampling cannot be achieved with replace=False. "
++                        "Either set replace=True or use smaller weights. See the "
++                        "docstring of sample for details."
++                    )
++                group_weights = group_weights / weight_sum
++
++            group_sample = rs.choice(
++                group_len,
++                size=group_size,
++                replace=replace,
++                p=group_weights,
++            )
++            sampled_indices.extend(group_positions[group_sample].tolist())
++
++        return obj.take(np.asarray(sampled_indices, dtype=np.intp))
++
+     @final
+     def _mask_selected_obj(self, mask: npt.NDArray[np.bool_]) -> NDFrameT:
+         """
+@@ -5812,4 +5968,4 @@ def _insert_quantile_level(idx: Index, qs: npt.NDArray[np.float64]) -> MultiInde
+         codes = [np.repeat(idx_codes, nqs), np.tile(lev_codes, nidx)]
+         mi = MultiIndex(levels=levels, codes=codes, names=[idx.name, None])
+ 
+-    return mi
+\ No newline at end of file
++    return mi

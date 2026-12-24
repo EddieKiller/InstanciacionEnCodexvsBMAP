@@ -1,0 +1,104 @@
+[
+  {
+    "gate_id": "S01",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T00:47:08.530599Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:webhook-secret",
+          "artifact_type": "Specification",
+          "revision": 1
+        },
+        "digest": "sha256:aba5e25df861d2d1253c1fa97fbcdb1ea8f1d7566dec9cbf825872e2f987c0c0"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TaskList:webhook-secret",
+          "artifact_type": "TaskList",
+          "revision": 1
+        },
+        "digest": "sha256:4482a57584d2daa96b3fe4b1736ace770075462cf477b5a062760e2207bd3db4"
+      }
+    ]
+  },
+  {
+    "gate_id": "S02",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T00:53:09.215222Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:Specification:webhook-secret",
+          "artifact_type": "Specification",
+          "revision": 1
+        },
+        "digest": "sha256:aba5e25df861d2d1253c1fa97fbcdb1ea8f1d7566dec9cbf825872e2f987c0c0"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TechnicalPlan:webhook-secret",
+          "artifact_type": "TechnicalPlan",
+          "revision": 1
+        },
+        "digest": "sha256:cade1302ac497c3fd5833491246349ebb13e3958ca04d66f9eb784c050f843da"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:SystemMap:webhook-secret",
+          "artifact_type": "SystemMap",
+          "revision": 1
+        },
+        "digest": "sha256:4abcd4b6ba155be2903e6a681ead26bf057ca59f87ea31043b152bc515af801d"
+      }
+    ]
+  },
+  {
+    "gate_id": "S07/S08",
+    "outcome": "APPROVED",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "Codex operator gpt-6.2-sol",
+    "timestamp": "2026-12-22T01:03:50.670044Z",
+    "personal_review": false,
+    "artifacts": [
+      {
+        "ref": {
+          "artifact_id": "A:ChangeSet:webhook-secret",
+          "artifact_type": "ChangeSet",
+          "revision": 1
+        },
+        "digest": "sha256:96a58f77787097f43673885261250988883b64f0abfdbd5b74c9eb48add3a81f"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:TestSuite:webhook-secret",
+          "artifact_type": "TestSuite",
+          "revision": 1
+        },
+        "digest": "sha256:16c1d3082d6a82398b197909298e8b34621fe0990b34a92f6a3669d0fc3024f1"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:ExecutionTrace:webhook-secret",
+          "artifact_type": "ExecutionTrace",
+          "revision": 1
+        },
+        "digest": "sha256:aaab76389c8d10040290bc7b3e9ada9223e62f4d2bbffd2c05ac41537a4d4c29"
+      },
+      {
+        "ref": {
+          "artifact_id": "A:SecurityReport:webhook-secret",
+          "artifact_type": "SecurityReport",
+          "revision": 1
+        },
+        "digest": "sha256:911a9bd135daedf9af8115f011911d648af7cbfa690798bf8cadd800f34034ad"
+      }
+    ]
+  }
+]

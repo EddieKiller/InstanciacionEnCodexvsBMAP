@@ -1,0 +1,15 @@
+{
+  "ref": "raw:2ed3cdc01a5b4c19837351ba77196a4a:14",
+  "utc": "2026-12-24T18:15:17.571431Z",
+  "method": "turn/start",
+  "line": 14,
+  "thread_id": "01a2a943-b884-78c3-acf1-7ac8be4aa617",
+  "input": [
+    {
+      "type": "text",
+      "ref": "../formal/t3/enunciado.md",
+      "sha256": "8056d82f08297b50fdc69a05d2e19139f32635285fc325a149cba54a874791f3",
+      "bytes": 11717
+    }
+  ]
+}

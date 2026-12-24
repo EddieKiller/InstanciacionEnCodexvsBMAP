@@ -1,0 +1,24 @@
+[
+  {
+    "action": "continue",
+    "basis": "aprobación delegada T1",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-22T00:23:56.3782626Z",
+    "ref": "01a29b21-1f6b-78c1-9355-8b2fddb095f8"
+  },
+  {
+    "action": "continue",
+    "basis": "separate-session reviewer fallback in BMAD quick review",
+    "utc": "2026-12-22T00:26:11.7555194Z",
+    "ref": "01a29b22-2a1c-78b0-9686-7f27490c5dd6",
+    "review_thread": "01a29b23-b39b-7903-9c42-322acf719951",
+    "review_turn": "01a29b23-b4e1-7db3-af2f-7ef85c6f8972"
+  },
+  {
+    "action": "finish",
+    "basis": "BMAD reported completion after verification and separate-session review",
+    "utc": "2026-12-22T00:27:41.8827140Z",
+    "ref": "01a29b24-3ab8-71a1-8500-2a8cbf8d62b7"
+  }
+]

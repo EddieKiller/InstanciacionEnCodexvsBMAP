@@ -1,0 +1,28 @@
+diff --git a/mlflow/entities/webhook.py b/mlflow/entities/webhook.py
+index 1d5093035cac7c6d526b1e329cd6a82efb565857..4a61380d6d80d46b32f263e951dbdd68859a545e 100644
+--- a/mlflow/entities/webhook.py
++++ b/mlflow/entities/webhook.py
+@@ -315,6 +315,16 @@ class Webhook:
+     def status(self) -> WebhookStatus:
+         return self._status
+ 
++    @property
++    def secret(self) -> str | None:
++        """
++        Get the secret value stored on this Webhook entity.
++
++        The secret is available when the entity was directly constructed with one.
++        Entities reconstructed from protocol responses return ``None`` because
++        those responses intentionally omit webhook secrets.
++        """
++        return self._secret
+ 
+ 
+ 
+@@ -434,4 +444,4 @@ class WebhookTestResult:
+             f"response_body={self.response_body!r}, "
+             f"error_message={self.error_message!r}"
+             f")"
+-        )
+\ No newline at end of file
++        )

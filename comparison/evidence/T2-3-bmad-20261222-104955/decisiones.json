@@ -1,0 +1,16 @@
+[
+  {
+    "action": "continue",
+    "basis": "continuacion procedimental: plan en built con quick review fijada y sin revision registrada",
+    "authorizing_actor": "EquipoDeDesarrollo",
+    "executed_by": "gpt-6.2-sol",
+    "utc": "2026-12-22T16:30:30.3807081Z",
+    "ref": "01a29e91-57d7-7581-b566-656a5d6a8cb2"
+  },
+  {
+    "action": "finish",
+    "basis": "BMAD reported workflow complete after native reviewer",
+    "utc": "2026-12-22T16:34:35.2079627Z",
+    "ref": "01a29e97-187f-78c3-b641-bc372bc105dc"
+  }
+]
