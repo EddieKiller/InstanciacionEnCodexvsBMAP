@@ -1,0 +1,44 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\observer-runs\\T3-2-core-20261224-132433\\raw-appserver-events.jsonl",
+    "archivo": "T3-2-core-20261224-132433\\raw-appserver-events.jsonl",
+    "sha256_fuente": "b5e017ae2ced706c3ee885957e01262f0f220487ea50b55f1e02362a0ce61243",
+    "sha256_copia": "f6bd2ae189529d35334ea8ad7f8b98ef85833c95c738fc5d25a25effdbd89a1d"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\observer-runs\\T3-2-core-20261224-132433\\run-manifest.json",
+    "archivo": "T3-2-core-20261224-132433\\run-manifest.json",
+    "sha256_fuente": "0d321875cac1259edc1d2c7f531ee190f6b4af8a528e4cfa413c6fb18e77c4dd",
+    "sha256_copia": "0d321875cac1259edc1d2c7f531ee190f6b4af8a528e4cfa413c6fb18e77c4dd"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\runs\\T3-2-core-20261224-132433\\framework-events.jsonl",
+    "archivo": "T3-2-core-20261224-132433\\framework-events.jsonl",
+    "sha256_fuente": "5345641905ff0a94f422985300f89108b6793a32d8506e44e96af4349d548274",
+    "sha256_copia": "1c1957f07fbfb8de8dc3041e457f1133720c6b8434f221b0bf9beb65c8118c37"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\runs\\T3-2-core-20261224-132433\\artifacts.jsonl",
+    "archivo": "T3-2-core-20261224-132433\\artifacts.jsonl",
+    "sha256_fuente": "9e3ef71ce7b2e17d0c7596afc8021ad6745a44e56a6d5a13ca9987041d6b07b7",
+    "sha256_copia": "fc683022b9ab2bee09060a52a70ca209861410d27bc60632532f1666e7d55abe"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\runs\\T3-2-core-20261224-132433\\artifacts\\specification-r1.md",
+    "archivo": "T3-2-core-20261224-132433\\artifacts\\specification-r1.md",
+    "sha256_fuente": "c059d7eb2501a40be5eede985eb24e2b6019117425c4add22f821993dd2c0542",
+    "sha256_copia": "c059d7eb2501a40be5eede985eb24e2b6019117425c4add22f821993dd2c0542"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\runs\\T3-2-core-20261224-132433\\artifacts\\tasklist-r1.md",
+    "archivo": "T3-2-core-20261224-132433\\artifacts\\tasklist-r1.md",
+    "sha256_fuente": "f7660b61d8dc029899d92dee6b4704e1bb4bbb802cfefd419c01a1d8ade4a971",
+    "sha256_copia": "f7660b61d8dc029899d92dee6b4704e1bb4bbb802cfefd419c01a1d8ade4a971"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-132433\\framework\\.framework\\runs\\T3-2-core-20261224-132433\\artifacts\\technicalplan-r1.md",
+    "archivo": "T3-2-core-20261224-132433\\artifacts\\technicalplan-r1.md",
+    "sha256_fuente": "f2c9bd977a6f4aa9e835fcd2d5a9089bc3a57f06ffffa32167e7a7a13cd4e830",
+    "sha256_copia": "f2c9bd977a6f4aa9e835fcd2d5a9089bc3a57f06ffffa32167e7a7a13cd4e830"
+  }
+]

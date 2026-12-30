@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 4354,
+    "fragmento_literal": "ValueError: No appropriate pending Gate. Requests: []",
+    "hecho": "El controlador aborta: no hay Gate pendiente."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 4366,
+    "fragmento_literal": "Core‑V1 terminó el primer intento sin delegar ni solicitar los Gates. Lo dejé fuera de la planilla y repetí la fila en una copia limpia. En el nuevo intento, el controlador entrega las mismas instrucciones del orquestador explícitamente en la configuración de la sesión, con el enunciado intacto.",
+    "hecho": "El operador externo excluye el intento."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\observer-runs\\T2-1-core-20261222-104814\\raw-appserver-events.jsonl",
+    "linea": 1248,
+    "fragmento_literal": "Implementación completada en `/testbed`.\n\nCambios principales:\n\n- Añadido `GroupBy.sample` con muestreo independiente por grupo.\n- Conserva etiquetas originales y orden de iteración de grupos.\n- Soporta `n`, `frac`, `replace`, pesos y `random_state`.\n- Devuelve inmediatamente objetos seleccionados vacíos antes de validar argumentos.\n- Añadidas utilidades de muestreo compartidas necesarias.\n\nVerificaciones focalizadas y compilación sintáctica exitosas.",
+    "hecho": "El participante declara terminada la implementación."
+  }
+]

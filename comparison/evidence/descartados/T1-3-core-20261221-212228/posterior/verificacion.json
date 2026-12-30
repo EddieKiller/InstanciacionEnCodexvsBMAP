@@ -1,0 +1,41 @@
+{
+  "completo": true,
+  "sha256_parche": "ef67eabeb481efab05d890852323b55c66d8d4ead3be495a3741c736a4b8f216",
+  "archivos_cotejados": [
+    "mlflow/entities/webhook.py"
+  ],
+  "ejecucion": "T1-3-core-20261221-212228",
+  "base_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "arbol_base": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "fuente_base": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-3-core-20261221-212228\\checkout",
+  "fuente_ediciones": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-3-core-20261221-212228\\framework\\.framework\\observer-runs\\T1-3-core-20261221-212228\\raw-appserver-events.jsonl",
+  "contenedor_original": "t1-3-core-20261221-212228",
+  "mensaje_final": {
+    "linea": 483,
+    "texto": "Implementado en [`mlflow/entities/webhook.py`](/testbed/mlflow/entities/webhook.py:318).\n\n- Añadida la propiedad `Webhook.secret`.\n- Las entidades construidas directamente exponen el secreto.\n- Las entidades reconstruidas desde proto/REST devuelven `None`.\n- Pruebas: `23 passed`."
+  },
+  "ediciones": [
+    {
+      "linea": 254,
+      "ruta": "mlflow/entities/webhook.py",
+      "sha256_antes": "caf81660e68f34b24d361030f503ee465ebd04294acfb658ec25fe2c83a81934",
+      "sha256_despues": "537456986513c921e1dc79a2690bb42b0d1145a8216f6d16ec2efa76e2e2197b"
+    }
+  ],
+  "comprobaciones_terminal": [
+    {
+      "linea": 346,
+      "verificacion": "git diff de terminal con el mismo patch-id",
+      "patch_id": "37944ca67c6f7446ff05201e276bef35b4e225f1"
+    }
+  ],
+  "lineas_comandos_terminal": [
+    77,
+    146,
+    153,
+    164,
+    171,
+    247,
+    346
+  ]
+}

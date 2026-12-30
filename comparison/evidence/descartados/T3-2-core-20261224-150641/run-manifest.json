@@ -1,0 +1,21 @@
+{
+  "run_id": "T3-2-core-20261224-150641",
+  "base_sha": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d",
+  "repository": "astropy/astropy",
+  "source_base_sha": "b0db0daac6b851596851cb43e5456fb6c916c071",
+  "instance_id": "astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1",
+  "prepared_tree": "fa5dfa5c122fad6fd0b787eb30250e64261393ab",
+  "operator": {
+    "model": "gpt-6.2-sol",
+    "effort": "high (requested; unavailable from operator runtime)"
+  },
+  "order": 2,
+  "treatment_sha": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d",
+  "input_sha256": "8056d82f08297b50fdc69a05d2e19139f32635285fc325a149cba54a874791f3",
+  "worker": "t3-2-core-20261224-150641",
+  "transport": "authenticated Windows app-server; Linux remote environment",
+  "config_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+  "intervention_policy": "EquipoDeDesarrollo standing approval for T3, applied by Codex operator; no personal artifact review",
+  "start_utc": "2026-12-24T18:07:06.044089Z",
+  "effective_instructions_sha256": "db44fbe6101c16f6de304c5dc9b53219ea3d1f4383962e55bdf60df36c8dd21d"
+}

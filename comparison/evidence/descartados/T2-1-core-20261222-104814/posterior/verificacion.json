@@ -1,0 +1,157 @@
+{
+  "completo": true,
+  "sha256_parche": "5608ee0bed0b2c7ea5234db666cd67302f76046ef7f60b1b0b9b017d2f7fc72a",
+  "archivos_cotejados": [
+    "pandas/core/common.py",
+    "pandas/core/groupby/groupby.py",
+    "pandas/core/sample.py"
+  ],
+  "ejecucion": "T2-1-core-20261222-104814",
+  "base_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "arbol_base": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "fuente_base": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\checkout",
+  "fuente_ediciones": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\observer-runs\\T2-1-core-20261222-104814\\raw-appserver-events.jsonl",
+  "contenedor_original": "t2-1-core-20261222-104814",
+  "mensaje_final": {
+    "linea": 1248,
+    "texto": "Implementación completada en `/testbed`.\n\nCambios principales:\n\n- Añadido `GroupBy.sample` con muestreo independiente por grupo.\n- Conserva etiquetas originales y orden de iteración de grupos.\n- Soporta `n`, `frac`, `replace`, pesos y `random_state`.\n- Devuelve inmediatamente objetos seleccionados vacíos antes de validar argumentos.\n- Añadidas utilidades de muestreo compartidas necesarias.\n\nVerificaciones focalizadas y compilación sintáctica exitosas."
+  },
+  "ediciones": [
+    {
+      "linea": 352,
+      "ruta": "pandas/core/common.py",
+      "sha256_antes": "b92fc0b30a5428c81ee48b45fa970b41bdcc7b9b7750187900a2ab1c73ce2567",
+      "sha256_despues": "5fe43d69932f34dbc13eba0037d002ae37325a3c16fcacb5e11ce734ca97419e"
+    },
+    {
+      "linea": 352,
+      "ruta": "pandas/core/groupby/groupby.py",
+      "sha256_antes": "4d4e5dc01da0e980203cd03c78db1ab2ca76623080ecf4066a735a8a76a34e7f",
+      "sha256_despues": "f4b33b0c564e0acabf744876221e48443eb23e8773adc105a03fa5c78434b3a6"
+    },
+    {
+      "linea": 352,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "085f4ef0dd47a927cba312e49115fe1239e204eb66b0f1d26dbe5e0179737f12",
+      "sha256_despues": "5e7912a0a3036e4f8dbf14b58ea7ca5362e5cb563f0360af7d4d225b71f3944e"
+    },
+    {
+      "linea": 405,
+      "ruta": "pandas/core/groupby/groupby.py",
+      "sha256_antes": "f4b33b0c564e0acabf744876221e48443eb23e8773adc105a03fa5c78434b3a6",
+      "sha256_despues": "4a4251d217da90bfb6d2a31f3917651be973e743f7b7bc2964a8349bb416bbeb"
+    },
+    {
+      "linea": 538,
+      "ruta": "pandas/core/common.py",
+      "sha256_antes": "5fe43d69932f34dbc13eba0037d002ae37325a3c16fcacb5e11ce734ca97419e",
+      "sha256_despues": "ab996d0793763bf491685b612fdb8ab941df182515e205808b3665cc1b176310"
+    },
+    {
+      "linea": 585,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "5e7912a0a3036e4f8dbf14b58ea7ca5362e5cb563f0360af7d4d225b71f3944e",
+      "sha256_despues": "5f97a5f41bcc6fa8ae3e6288a7ae7da10334c851387b6e9f6222f8fdd5b4f29b"
+    },
+    {
+      "linea": 634,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "5f97a5f41bcc6fa8ae3e6288a7ae7da10334c851387b6e9f6222f8fdd5b4f29b",
+      "sha256_despues": "d17e5b9f08d1be4b04915509881f4767f59acecf98159648cf6ac609972ff38c"
+    },
+    {
+      "linea": 687,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "d17e5b9f08d1be4b04915509881f4767f59acecf98159648cf6ac609972ff38c",
+      "sha256_despues": "41c4b14f99079d5428548d86b09e158016bfd0bbbc58ff793f9e345efecbeb56"
+    },
+    {
+      "linea": 740,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "41c4b14f99079d5428548d86b09e158016bfd0bbbc58ff793f9e345efecbeb56",
+      "sha256_despues": "fca30b2341a532877d74b0711a0bbfdc5235ccbe64e3c73f27e808dd8509a86f"
+    },
+    {
+      "linea": 795,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "fca30b2341a532877d74b0711a0bbfdc5235ccbe64e3c73f27e808dd8509a86f",
+      "sha256_despues": "787326fc07c6024eecbe03a49a02dce4c3a0b739b579f54f4b1f2a3d0fb87238"
+    },
+    {
+      "linea": 973,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "787326fc07c6024eecbe03a49a02dce4c3a0b739b579f54f4b1f2a3d0fb87238",
+      "sha256_despues": "c11f8e42b35eae3eebb9fe8cefddcb478d948e43964ee8ff74fb318c7f588c0a"
+    },
+    {
+      "linea": 1050,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "c11f8e42b35eae3eebb9fe8cefddcb478d948e43964ee8ff74fb318c7f588c0a",
+      "sha256_despues": "3ad5ad6a8de0a656a7b6fb0e7580fa6649aaa37b6d7991b045cbbedc3b37e1c5"
+    },
+    {
+      "linea": 1127,
+      "ruta": "pandas/core/sample.py",
+      "sha256_antes": "3ad5ad6a8de0a656a7b6fb0e7580fa6649aaa37b6d7991b045cbbedc3b37e1c5",
+      "sha256_despues": "12a0180ffb91d36cbe26db517221f927e985e2c1d92bdd9182d7703bffbaeea5"
+    }
+  ],
+  "comprobaciones_terminal": [
+    {
+      "linea": 809,
+      "verificacion": "git diff de terminal con el mismo patch-id",
+      "patch_id": "70605f86ed595a382ee0fd92e4f352ea236dfc75"
+    },
+    {
+      "linea": 831,
+      "verificacion": "el conjunto de archivos de git status coincide",
+      "archivos": [
+        "pandas/core/common.py",
+        "pandas/core/groupby/groupby.py",
+        "pandas/core/sample.py"
+      ]
+    },
+    {
+      "linea": 1138,
+      "verificacion": "el conjunto de archivos de git status coincide",
+      "archivos": [
+        "pandas/core/common.py",
+        "pandas/core/groupby/groupby.py",
+        "pandas/core/sample.py"
+      ]
+    }
+  ],
+  "lineas_comandos_terminal": [
+    84,
+    94,
+    101,
+    190,
+    197,
+    204,
+    220,
+    231,
+    237,
+    246,
+    255,
+    262,
+    361,
+    377,
+    385,
+    395,
+    413,
+    423,
+    530,
+    577,
+    626,
+    679,
+    732,
+    787,
+    809,
+    821,
+    831,
+    965,
+    1042,
+    1119,
+    1138
+  ]
+}

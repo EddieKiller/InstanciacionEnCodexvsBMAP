@@ -1,0 +1,83 @@
+run_id,prueba_anonima,clasificacion
+T1-1-bmad-20261221-211859,Prueba-208,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-211,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-212,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-213,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-214,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-219,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-218,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-215,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-216,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-217,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-209,Nombre no definido en el código REST
+T1-1-bmad-20261221-211859,Prueba-210,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-038,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-041,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-042,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-043,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-044,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-049,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-048,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-045,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-046,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-047,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-039,Nombre no definido en el código REST
+T1-2-bmad-20261221-211921,Prueba-040,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-447,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-450,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-451,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-452,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-453,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-458,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-457,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-454,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-455,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-456,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-448,Nombre no definido en el código REST
+T1-3-core-20261221-214014,Prueba-449,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-447,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-450,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-451,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-452,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-453,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-458,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-457,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-454,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-455,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-456,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-448,Nombre no definido en el código REST
+T1-4-core-20261221-212532,Prueba-449,Nombre no definido en el código REST
+T2-1-core-20261222-105621,Prueba-005,Solo texto del mensaje
+T2-1-core-20261222-105621,Prueba-011,Funcional
+T2-2-bmad-20261222-104814,Prueba-007,Solo texto del mensaje
+T2-2-bmad-20261222-104814,Prueba-003,Solo texto del mensaje
+T2-2-bmad-20261222-104814,Prueba-005,Solo texto del mensaje
+T2-2-bmad-20261222-104814,Prueba-006,Funcional
+T2-2-bmad-20261222-104814,Prueba-011,Funcional
+T2-3-bmad-20261222-104955,Prueba-011,Funcional
+T2-4-core-20261222-134143,Prueba-005,Solo texto del mensaje
+T2-4-core-20261222-134143,Prueba-011,Funcional
+T3-1-core-20261224-132325,Prueba-081,Solo texto del mensaje
+T3-1-core-20261224-132325,Prueba-083,Solo texto del mensaje
+T3-1-core-20261224-132325,Prueba-086,Solo texto del mensaje
+T3-1-core-20261224-132325,Prueba-085,Solo texto del mensaje
+T3-1-core-20261224-132325,Prueba-084,Solo texto del mensaje
+T3-1-core-20261224-132325,Prueba-087,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-081,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-083,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-086,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-085,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-084,Solo texto del mensaje
+T3-2-core-20261224-151452,Prueba-087,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-081,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-083,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-086,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-085,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-084,Solo texto del mensaje
+T3-3-bmad-20261224-132441,Prueba-087,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-081,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-083,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-086,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-085,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-084,Solo texto del mensaje
+T3-4-bmad-20261224-132452,Prueba-087,Solo texto del mensaje

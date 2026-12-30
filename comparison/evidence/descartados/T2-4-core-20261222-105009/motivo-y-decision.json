@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-4-core-20261222-105009\\framework\\.framework\\runs\\T2-4-core-20261222-105009\\framework-events.jsonl",
+    "linea": 4,
+    "fragmento_literal": "{\"event\":\"HANDOFF_CREATED\",\"layer\":\"semantic\",\"timestamp\":\"2026-12-22T16:38:31.963Z\",\"run_id\":\"T2-4-core-20261222-105009\",\"evidence_ref\":null,\"handoff\":{\"handoff_id\":\"H:T2-4-core-20261222-105009:S01:DECOMPOSE:DELEGATE\",\"source\":{\"agent_id\":\"A:T2-4-core-20261222-105009:OR\",\"role\":\"orchestrator\"},\"target\":{\"agent_id\":null,\"role\":\"decomposer\"},\"intent\":\"DELEGATE_TASK\",\"purpose\":\"Convert the complete per-group sampling business request into a bounded Specification and TaskList for human S01 review.\",\"status\":\"PENDING\",\"artifact_refs\":[],\"context\":{\"context_id\":\"CTX:H:T2-4-core-20261222-105009:S01:DECOMPOSE:DELEGATE\",\"summary\":\"Implement GroupBy.sample in /testbed/pandas/core/groupby/groupby.py so each group is sampled independently, selected rows retain original index labels, output follows group iteration order, and an empty selected object is returned before validating arguments.\",\"source_refs\":[{\"source_kind\":\"Artifact\",\"source_id\":\"A:Codebase:T2-4-core-20261222-105009\",\"revision\":1}]}},\"runtime_correlation\":{\"call_id\":null,\"sender_thread_id\":null,\"receiver_thread_id\":null}}}",
+    "hecho": "Registro original inválido."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 5262,
+    "fragmento_literal": "JSONDecodeError: Extra data: line 1 column 1091 (char 1090)",
+    "hecho": "El parser del controlador rechaza la línea."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 5273,
+    "fragmento_literal": "La última corrida se detuvo en S01 porque el orquestador escribió una línea JSON inválida en el registro. Conservé ese intento y no apliqué la aprobación. Voy a repetir solo la cuarta fila desde una copia limpia.",
+    "hecho": "El operador confirma que no aprobó y repite la fila."
+  }
+]

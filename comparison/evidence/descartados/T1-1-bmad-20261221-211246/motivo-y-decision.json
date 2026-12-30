@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 2793,
+    "fragmento_literal": "La primera sesión de BMAD se detuvo antes de modificar código. El lanzador de BMAD leyó la versión de `uv` fijada por MLflow y rechazó el entorno. Ya comprobé una corrección que permite ejecutar el lanzador con sus dependencias aisladas. Repetiré la primera fila desde una sesión limpia y conservaré el intento fallido como incidencia técnica.",
+    "hecho": "BMAD informó el conflicto y el operador cerró el intento técnico."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-1-bmad-20261221-211246\\observer-bmad\\raw-appserver-events.jsonl",
+    "linea": 199,
+    "fragmento_literal": "No pude ejecutar el workflow `bmad-build`: el proyecto requiere `uv==0.9.8`, pero el entorno tiene `uv==0.14.0`.\n\nComando ejecutado:\n\n```text\nuv run --no-cache \"/testbed/_bmad/scripts/render_skill.py\" --project-root \"/testbed\" --skill \"/testbed/.agents/skills/bmad-build\" --require-version 2\n```\n\nEl workflow indica detenerse ante este error, por lo que no modifiqué el código.",
+    "hecho": "El agente comunica que no inicia el flujo por el pin de uv."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-1-bmad-20261221-211246\\observer-bmad\\01a29b1b-af40-7982-a503-dcc97b433d60-operator.json",
+    "linea": 4,
+    "fragmento_literal": "    \"action\":  \"finish\"",
+    "hecho": "Registro del cierre ordenado por el operador externo."
+  }
+]
