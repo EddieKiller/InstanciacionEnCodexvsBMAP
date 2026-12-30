@@ -2,7 +2,7 @@
 
 Uso:
   python -I comparison/publicar_trazas.py ORIGEN.jsonl DESTINO --nombre principal \
-      [--prohibidos lista-privada.txt] [--host NOMBRE_DEL_EQUIPO]
+      [--prohibidos lista-privada.txt] [--copia CHECKOUT --commit SHA] [--host NOMBRE_DEL_EQUIPO]
 
 Escribe en DESTINO:
   NOMBRE.jsonl.gz   una línea por cada línea original, con la misma numeración
@@ -10,6 +10,8 @@ Escribe en DESTINO:
   NOMBRE.json       hashes, conteos, tokens por hilo y sustituciones aplicadas
 
 No publica nada si encuentra una credencial o un literal de la lista de prohibidos.
+Los literales se comparan como palabras completas. Con --copia y --commit no se bloquean
+los que ya estaban en el código entregado al participante, porque no eran ocultos para él.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import gzip
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -62,6 +65,19 @@ def sanear_linea(linea: str, cuenta: Counter, extra: list) -> str:
         cuenta["eventos omitidos"] += 1
         linea = json.dumps(evento, ensure_ascii=False)
     return sanear_texto(linea, cuenta, extra)
+
+
+def patron_literal(literal: str) -> str:
+    return rf"(?<!\w){re.escape(literal)}(?!\w)"
+
+
+def visible(literal: str, copia: Path, commit: str) -> bool:
+    """Indica si el literal está, como palabra completa, en el código que recibió el participante."""
+    r = subprocess.run(["git", "-C", str(copia), "grep", "-qwF", "-e", literal, commit, "--"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode > 1:
+        raise RuntimeError(f"No se pudo consultar la copia: {r.stderr.strip()}")
+    return r.returncode == 0
 
 
 def cerca(texto: str, lenguaje: str = "") -> str:
@@ -152,7 +168,11 @@ def main() -> int:
     ap.add_argument("--nombre", default="principal")
     ap.add_argument("--host", action="append", default=[], help="otro literal que se sustituye por EQUIPO-LOCAL")
     ap.add_argument("--prohibidos", type=Path, help="un literal por línea; si aparece alguno, no se publica")
+    ap.add_argument("--copia", type=Path, help="repositorio Git con el código entregado al participante")
+    ap.add_argument("--commit", help="commit de esa copia, anterior a cualquier cambio del agente")
     args = ap.parse_args()
+    if bool(args.copia) != bool(args.commit):
+        ap.error("--copia y --commit se usan juntos")
 
     crudo = args.origen.read_bytes()
     extra = [(re.compile(re.escape(h), re.I), "EQUIPO-LOCAL") for h in args.host if h.strip()]
@@ -163,10 +183,18 @@ def main() -> int:
     limpio = ("\n".join(lineas) + "\n").encode("utf-8")
 
     fallas = [f"línea {i}: posible credencial" for i, x in enumerate(lineas, 1) if CREDENCIALES.search(x)]
+    vetados, visibles = [], 0
     if args.prohibidos:
-        vetados = [v.strip() for v in args.prohibidos.read_text(encoding="utf-8-sig").splitlines() if v.strip()]
-        fallas += [f"línea {i}: literal prohibido n.º {n}" for i, x in enumerate(lineas, 1)
-                   for n, v in enumerate(vetados, 1) if v in x]
+        lista = args.prohibidos.read_text(encoding="utf-8-sig").splitlines()
+        vetados = list(dict.fromkeys(v.strip() for v in lista if v.strip()))
+        if args.copia:
+            ocultos = [v for v in vetados if not visible(v, args.copia, args.commit)]
+            visibles, vetados = len(vetados) - len(ocultos), ocultos
+        if vetados:
+            busca = re.compile("|".join(patron_literal(v) for v in vetados))
+            fallas += [f"línea {i}: literal prohibido" for i, x in enumerate(lineas, 1)
+                       # En JSON, un salto o tabulación escapados quedan pegados a la palabra siguiente.
+                       if busca.search(re.sub(r"\\+[nrt]", " ", x))]
     if fallas:
         print(f"NO PUBLICADA: {args.origen.name}", *fallas[:40], sep="\n  ", file=sys.stderr)
         return 1
@@ -186,6 +214,8 @@ def main() -> int:
     (args.destino / f"{args.nombre}.json").write_text(json.dumps({
         "sha256_origen": huella(crudo), "sha256_saneado": huella(limpio), "lineas": len(lineas),
         "lineas_ilegibles": ilegibles, "sustituciones": dict(sorted(cuenta.items())), "tokens_por_hilo": tokens,
+        "literales_revisados": len(vetados) + visibles, "literales_visibles_en_la_copia": visibles,
+        "commit_de_la_copia": args.commit,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{args.origen.name}: {len(lineas)} líneas, {len(comprimido)} bytes, "
           f"{sum(t['totalTokens'] for t in tokens.values())} tokens")

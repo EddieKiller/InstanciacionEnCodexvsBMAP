@@ -51,12 +51,14 @@ def main() -> None:
         })
         entrada_core = FORMAL / "instrucciones-core" / f"{rid}.md"
         extra = f" · {enlace(entrada_core, 'instrucciones')}" if c["sistema"] == "Core-V1" else ""
+        revision = (f" · revisión separada: {enlace(dir_ / 'traza/revision.md', 'legible')}"
+                    if (dir_ / "traza-revision-resumida.json").exists() else "")
         tabla.append(
             f"| {c['bloque']}.{c['orden']} | {c['sistema']} | {enlace(FORMAL / c['bloque'] / 'enunciado.md', 'enunciado')}"
             f" · {enlace(dir_ / 'entrada.json', 'primer turno')}{extra} | {millones(entrada + salida)} | {f'{activos:.1f}'.replace('.', ',')}"
             f" | {p['F2P_ok']}/{p['F2P_total']} | {p['P2P_ok']}/{p['P2P_total']} | {enlace(dir_ / 'product.patch', 'cambio')}"
             f" | {enlace(dir_ / 'traza-resumida.json', 'resumida')} | {enlace(dir_ / 'traza/principal.md', 'legible')}"
-            f" · {enlace(dir_ / 'traza/principal.jsonl.gz', 'completa')} |")
+            f" · {enlace(dir_ / 'traza/principal.jsonl.gz', 'completa')}{revision} |")
     with (FORMAL / "resumen.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
         w.writeheader()
