@@ -1,0 +1,85 @@
+{
+  "sha256_origen": "98debcebadcabd3a99f1fca16bdd9b720c6f24b4590a4317a16c67e70b31ef4f",
+  "sha256_saneado": "670ee2557bb288068fc7af215f5d9c7d4bba04e21932841f0c0ba8ed3e3905dc",
+  "lineas": 11247,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 29,
+    "eventos omitidos": 419
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a29e0b-0e04-7931-aceb-ff6fbf9f68b0",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 7009402,
+      "inputTokens": 7095489,
+      "outputTokens": 26657,
+      "reasoningOutputTokens": 2087,
+      "totalTokens": 7122146
+    },
+    "H2": {
+      "hilo": "01a29e0b-a4d1-71f0-ae35-2d3f74f0d8c9",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 53399,
+      "inputTokens": 61298,
+      "outputTokens": 2059,
+      "reasoningOutputTokens": 259,
+      "totalTokens": 63357
+    },
+    "H3": {
+      "hilo": "01a29e0e-20e4-7f51-b138-6e130ccb1dd3",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 292450,
+      "inputTokens": 322595,
+      "outputTokens": 2761,
+      "reasoningOutputTokens": 929,
+      "totalTokens": 325356
+    },
+    "H4": {
+      "hilo": "01a29e10-0bc3-72e2-a5fd-7624e31c6533",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 359491,
+      "inputTokens": 408804,
+      "outputTokens": 3657,
+      "reasoningOutputTokens": 1084,
+      "totalTokens": 412461
+    },
+    "H5": {
+      "hilo": "01a29e11-de44-7380-a7f3-909e5c8219bd",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 92731,
+      "inputTokens": 95822,
+      "outputTokens": 3325,
+      "reasoningOutputTokens": 580,
+      "totalTokens": 99147
+    },
+    "H6": {
+      "hilo": "01a29e38-1f5e-73b2-9b71-e0e32ad6ad1e",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 1195173,
+      "inputTokens": 1252167,
+      "outputTokens": 12449,
+      "reasoningOutputTokens": 3714,
+      "totalTokens": 1264616
+    },
+    "H7": {
+      "hilo": "01a29e3e-29ca-7050-b79f-eac4250b71fe",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 489510,
+      "inputTokens": 509623,
+      "outputTokens": 6656,
+      "reasoningOutputTokens": 1367,
+      "totalTokens": 516279
+    },
+    "H8": {
+      "hilo": "01a29e41-fcb0-7631-8b1f-c915529ccf24",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 154745,
+      "inputTokens": 177211,
+      "outputTokens": 3383,
+      "reasoningOutputTokens": 1435,
+      "totalTokens": 180594
+    }
+  }
+}

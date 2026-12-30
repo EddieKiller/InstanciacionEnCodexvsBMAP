@@ -1,0 +1,21 @@
+{
+  "run_id": "T1-3-core-20261221-214014",
+  "base_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "repository": "mlflow/mlflow",
+  "source_base_sha": "93dab383a1a3fc9882ebc32283ad2a05d79ff70f",
+  "instance_id": "mlflow__mlflow.93dab383.test_rest_store_webhooks.6d85971c.lv1",
+  "prepared_tree": "c3401406f7bc6fb6ef3127a6143ef7824720e16d",
+  "operator": {
+    "model": "gpt-6.2-sol",
+    "effort": "high (requested; unavailable from operator runtime)"
+  },
+  "order": 3,
+  "treatment_sha": "6217a70b21b2949810f22caa29a0a19e22d02bb2",
+  "input_sha256": "c996b65fb0ea0cb3872a15e8d41e31f6b353712e3bf0d18b964cd99a3a5f754f",
+  "worker": "t1-3-core-20261221-214014",
+  "transport": "authenticated Windows app-server; Linux remote environment",
+  "config_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+  "intervention_policy": "EquipoDeDesarrollo standing approval for T1, applied by Codex operator; no personal artifact review",
+  "start_utc": "2026-12-22T00:43:48.143752Z",
+  "effective_instructions_sha256": "4d965d9576ba5cd5c082f2b8409fe17a0f0dab5b53df10ae06e10a6dd04a2bc9"
+}
