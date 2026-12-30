@@ -1,0 +1,12 @@
+{
+  "herramientas": "no consta",
+  "registro": "raw-appserver-events.jsonl",
+  "lineas_de_inicio_revisadas": [
+    1,
+    2,
+    5,
+    6,
+    10,
+    11
+  ]
+}

@@ -6,3 +6,6 @@ T[123]-*/plan-bmad.md -text -whitespace
 */entrada-revision-bmad.md -text -whitespace
 */revision-bmad.md -text -whitespace
 formal/*/image*/bmad-uv text eol=lf
+descartados/** -text -whitespace
+*/traza/** -text -whitespace
+formal/instrucciones-core/*.md -text -whitespace

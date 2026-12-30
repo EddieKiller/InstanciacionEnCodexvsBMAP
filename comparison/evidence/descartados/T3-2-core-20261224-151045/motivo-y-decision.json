@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t3-20261224-131711\\T3-2-core-20261224-151045\\framework\\.framework\\runs\\T3-2-core-20261224-151045\\framework-events.jsonl",
+    "linea": 4,
+    "fragmento_literal": "{\"event\":\"HANDOFF_CREATED\",\"layer\":\"semantic\",\"timestamp\":\"2026-12-24T18:11:59.179246Z\",\"run_id\":\"T3-2-core-20261224-151045\",\"evidence_ref\":null,\"handoff\":{\"handoff_id\":\"H:T3-2-core-20261224-151045:S01:DECOMPOSE:DELEGATE\",\"source\":{\"agent_id\":\"A:T3-2-core-20261224-151045:OR\",\"role\":\"orchestrator\"},\"target\":{\"agent_id\":null,\"role\":\"decomposer\"},\"intent\":\"DELEGATE_TASK\",\"purpose\":\"Convert the complete RGBImageMapping restoration request into a bounded Specification and TaskList.\",\"status\":\"PENDING\",\"artifact_refs\":[],\"context\":{\"context_id\":\"CTX:H:T3-2-core-20261224-151045:S01:DECOMPOSE:DELEGATE\",\"summary\":\"Restore RGB mapping construction, conversion, cropped interval/stretch preprocessing, ZScale controls, and composite stretch semantics in the specified astropy visualization code, preserving exact interface and scope.\",\"source_refs\":[]},\"runtime_correlation\":{\"call_id\":null,\"sender_thread_id\":null,\"receiver_thread_id\":null}}}\\n{\"event\":\"ARTIFACT_PUBLISHED\",\"layer\":\"semantic\",\"timestamp\":\"2026-12-24T18:14:23.276882Z\",\"run_id\":\"T3-2-core-20261224-151045\",\"evidence_ref\":null,\"artifact\":{\"artifact_id\":\"A:Specification:T3-2-core-20261224-151045\",\"artifact_type\":\"Specification\",\"revision\":1,\"ref\":\".framework/runs/T3-2-core-20261224-151045/artifacts/specification-r1.md\",\"digest\":\"sha256:7509f962b582807f155725aec97f840b3338b00731a9f95bf7ee9a5f8f200a04\",\"logical_producer_agent_id\":\"A:T3-2-core-20261224-151045:DE\",\"logical_producer_role\":\"decomposer\"}}",
+    "hecho": "El registro contiene separadores literales y la línea es inválida."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 6610,
+    "fragmento_literal": "JSONDecodeError: Extra data: line 1 column 941 (char 940)",
+    "hecho": "El parser del controlador rechaza la línea."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 6632,
+    "fragmento_literal": "Los intentos de la segunda corrida volvieron a fallar al publicar el registro, por lo que quedaron excluidos. Añadí una indicación técnica sobre los saltos de línea de JSONL al arranque de Linux y abrí una sesión limpia. El enunciado y las instrucciones canónicas de Core‑V1 siguen siendo los mismos.",
+    "hecho": "El operador excluye los intentos con errores de publicación."
+  }
+]

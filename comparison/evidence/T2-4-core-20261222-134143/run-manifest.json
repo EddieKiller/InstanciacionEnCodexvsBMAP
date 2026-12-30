@@ -1,0 +1,21 @@
+{
+  "run_id": "T2-4-core-20261222-134143",
+  "base_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "repository": "pandas-dev/pandas",
+  "source_base_sha": "82fa27153e5b646ecdb78cfc6ecf3e1750443892",
+  "instance_id": "pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1",
+  "prepared_tree": "4545153046c4b4a414d93ce1fb1dfa10745cebb7",
+  "operator": {
+    "model": "gpt-6.2-sol",
+    "effort": "high (requested; unavailable from operator runtime)"
+  },
+  "order": 4,
+  "treatment_sha": "729946cf84bf378885e26603cb89d8b6a929a5fc",
+  "input_sha256": "04d23d918ad6259ec426f3b13872756b54cd87fe92f95b01bca81649499f7eb4",
+  "worker": "t2-4-core-20261222-134143",
+  "transport": "authenticated Windows app-server; Linux remote environment",
+  "config_sha256": "8217b0210cf8e4c9d245d25250e71938a2aabeb89a0276afacd94b33391a7b53",
+  "intervention_policy": "EquipoDeDesarrollo standing approval for T2, applied by Codex operator; no personal artifact review",
+  "start_utc": "2026-12-22T18:56:12.706229Z",
+  "effective_instructions_sha256": "2e33bea86f5a22702a30b6ffc0bb8b07caa3f4c5204dcf3baa9d0ece8b1d64f2"
+}

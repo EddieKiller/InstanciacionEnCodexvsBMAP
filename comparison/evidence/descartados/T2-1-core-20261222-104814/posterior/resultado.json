@@ -1,0 +1,42 @@
+{
+  "instance_id": "pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1",
+  "completed": true,
+  "status": "FAIL",
+  "resolved": false,
+  "patch_successfully_applied": true,
+  "pass_rate": 0.9286,
+  "test_counts": {
+    "fail_to_pass": {
+      "passed": 13,
+      "failed": 1
+    },
+    "pass_to_pass": {
+      "passed": 95,
+      "failed": 0
+    }
+  },
+  "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\preservacion-intentos-20261230-164625\\evaluacion-privada\\T2-1-core-20261222-104814\\eval_outputs\\pandas-dev__pandas.82fa2715.test_sample.5d2ba03e.lv1\\attempt-1\\report.json",
+  "sha256_original": "6cb1d62afd877fe19d9ce0e9e5411ec3f389378d67e3bf908eb89190d3364d1c",
+  "analisis_posterior": true,
+  "sha256_parche": "5608ee0bed0b2c7ea5234db666cd67302f76046ef7f60b1b0b9b017d2f7fc72a",
+  "fuentes_reconstruccion": [
+    {
+      "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\preservacion-intentos-20261230-164625\\reconstruccion-pandas-lf\\T2-1-core-20261222-104814\\verificacion.json",
+      "archivo": "T2-1-core-20261222-104814\\posterior\\verificacion.json",
+      "sha256_fuente": "bd4b094c9a4eaa961bc503222bbcad34e4cb02ba87c96708474520d95f4137c0",
+      "sha256_copia": "bd4b094c9a4eaa961bc503222bbcad34e4cb02ba87c96708474520d95f4137c0"
+    },
+    {
+      "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\preservacion-intentos-20261230-164625\\reconstruccion-pandas-lf\\T2-1-core-20261222-104814\\product.patch",
+      "archivo": "T2-1-core-20261222-104814\\posterior\\product.patch",
+      "sha256_fuente": "5608ee0bed0b2c7ea5234db666cd67302f76046ef7f60b1b0b9b017d2f7fc72a",
+      "sha256_copia": "5608ee0bed0b2c7ea5234db666cd67302f76046ef7f60b1b0b9b017d2f7fc72a"
+    },
+    {
+      "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\preservacion-intentos-20261230-164625\\evaluacion-privada\\T2-1-core-20261222-104814\\invocacion.json",
+      "archivo": "T2-1-core-20261222-104814\\posterior\\invocacion.json",
+      "sha256_fuente": "af529b736d3c68a26766f9b5a033d6c4dc4eb856c65ac96f5c562ee4296a00c9",
+      "sha256_copia": "1c867b2e1b2cb8920fc92e8194e53e726ebdacda58b53515c545d3c1859d07c2"
+    }
+  ]
+}

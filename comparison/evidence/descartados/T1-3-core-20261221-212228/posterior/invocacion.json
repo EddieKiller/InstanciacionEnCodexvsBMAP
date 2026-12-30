@@ -1,0 +1,20 @@
+{
+  "image": "libercoders/featurebench-specs_mlflow-instance_efffa87e@sha256:5a63b594bc99a6dcd876289974979606b276edd49e966020111db3590c40add4",
+  "version": "0.3.0",
+  "patch_sha256": "ef67eabeb481efab05d890852323b55c66d8d4ead3be495a3741c736a4b8f216",
+  "argv": [
+    "C:\\Users\\USUARIO\\Documents\\proyecto_de_titulo\\Repositorios\\InstanciacionEnCodexvsBMAP\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\USUARIO\\Documents\\proyecto_de_titulo\\Repositorios\\InstanciacionEnCodexvsBMAP\\scripts\\featurebench_eval_lf.py",
+    "eval",
+    "-p",
+    "C:\\Users\\USUARIO\\AppData\\Local\\preservacion-intentos-20261230-164625\\evaluacion-privada\\T1-3-core-20261221-212228\\prediction.jsonl",
+    "--task-id",
+    "mlflow__mlflow.93dab383.test_rest_store_webhooks.6d85971c.lv1",
+    "--split",
+    "full",
+    "--data-version",
+    "76b4a4566e04f4bcc13c35125d4f301791efa736",
+    "--n-concurrent",
+    "1"
+  ]
+}

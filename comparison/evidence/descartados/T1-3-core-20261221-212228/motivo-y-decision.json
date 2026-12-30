@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 3183,
+    "fragmento_literal": "ValueError: No appropriate pending Gate. Requests: []",
+    "hecho": "El controlador aborta: no hay Gate pendiente."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\.codex\\sessions\\2026\\12\\19\\rollout-2026-12-19T15-39-33-01a28f9a-23fb-7b13-8f0a-69b50bb71c4e.jsonl",
+    "linea": 3198,
+    "fragmento_literal": "La primera sesión de Core‑V1 modificó el código directamente y omitió la delegación y los Gates. Ese intento queda como incidencia de protocolo y no contará como observación. Voy a repetir la tercera fila con el modo de arranque que sí conservó las instrucciones del orquestador durante el piloto.",
+    "hecho": "El operador externo excluye el intento."
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-3-core-20261221-212228\\framework\\.framework\\observer-runs\\T1-3-core-20261221-212228\\raw-appserver-events.jsonl",
+    "linea": 483,
+    "fragmento_literal": "Implementado en [`mlflow/entities/webhook.py`](/testbed/mlflow/entities/webhook.py:318).\n\n- Añadida la propiedad `Webhook.secret`.\n- Las entidades construidas directamente exponen el secreto.\n- Las entidades reconstruidas desde proto/REST devuelven `None`.\n- Pruebas: `23 passed`.",
+    "hecho": "El participante declara que la implementación quedó hecha."
+  }
+]

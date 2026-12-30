@@ -1,0 +1,20 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-1-bmad-20261221-211246\\observer-bmad\\raw-appserver-events.jsonl",
+    "archivo": "T1-1-bmad-20261221-211246\\raw-appserver-events.jsonl",
+    "sha256_fuente": "88d5ffdf4a5ef991e915e43eec831221ac9e681219f9ec14fa5ec7737171f0b2",
+    "sha256_copia": "b0b5f4dfbec1d0e666ca44a94d398c5601a599aa64218409039ac8df1249e07a"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-1-bmad-20261221-211246\\observer-bmad\\manifest.json",
+    "archivo": "T1-1-bmad-20261221-211246\\manifest.json",
+    "sha256_fuente": "139f2a61eeb9391cf3f11eb6f9600cffdc7d071b47add561ad859f75bcdccc37",
+    "sha256_copia": "e61c87fc44409756a3023a933f95568d39fcdc8b1f52bcd6cd182155714f4d9f"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t1-20261221-210305\\T1-1-bmad-20261221-211246\\observer-bmad\\01a29b1b-af40-7982-a503-dcc97b433d60-operator.json",
+    "archivo": "T1-1-bmad-20261221-211246\\01a29b1b-af40-7982-a503-dcc97b433d60-operator.json",
+    "sha256_fuente": "e0fa26cebd19c15392e6327e73b782210e12f244a9ab037a6e4dcbf7f76e2ef5",
+    "sha256_copia": "892f8ca23a6980d46e5562816ae347e385949b4e719aa6638ad06adf4e1fe121"
+  }
+]

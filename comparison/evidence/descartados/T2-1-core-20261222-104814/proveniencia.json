@@ -1,0 +1,31 @@
+[
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\observer-runs\\T2-1-core-20261222-104814\\raw-appserver-events.jsonl",
+    "archivo": "T2-1-core-20261222-104814\\raw-appserver-events.jsonl",
+    "sha256_fuente": "a76d917f2e7dc357a4a98eac2f3384bcad0c3f986dc4083c0d9d29a7caa49d3a",
+    "sha256_copia": "48dcbc6e7746d905ab9a99c5bc8279cb54661fb57c1df94bb3f5980c7277b4aa"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\observer-runs\\T2-1-core-20261222-104814\\run-manifest.json",
+    "archivo": "T2-1-core-20261222-104814\\run-manifest.json",
+    "sha256_fuente": "78398ad167932f4f58c5437677d14cc29f61e4470d0923b15f2a41f1e0cdb176",
+    "sha256_copia": "78398ad167932f4f58c5437677d14cc29f61e4470d0923b15f2a41f1e0cdb176"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\runs\\T2-1-core-20261222-104814\\framework-events.jsonl",
+    "archivo": "T2-1-core-20261222-104814\\framework-events.jsonl",
+    "sha256_fuente": "7ceeb7021ad4a432ca4a5c41362523659f94d45a12e81c58f5ac7e8833e863fd",
+    "sha256_copia": "f568b08f87e6240604d34de901462aeacab5fe4c71868f191694b5ba0eccb5f0"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\runs\\T2-1-core-20261222-104814\\artifacts.jsonl",
+    "archivo": "T2-1-core-20261222-104814\\artifacts.jsonl",
+    "sha256_fuente": "7c3ab61f07b17a072ec9532922258e4a23c060677c52b4e8dd72f37109ec16a5",
+    "sha256_copia": "6b17e6e71c9c2441222004631630d60ceecc1302a67f9c96122807eda504a417"
+  },
+  {
+    "fuente": "C:\\Users\\USUARIO\\AppData\\Local\\comparison-t2-20261222-103950\\T2-1-core-20261222-104814\\framework\\.framework\\runs\\T2-1-core-20261222-104814\\artifacts",
+    "archivo": "artefactos",
+    "estado": "No disponible"
+  }
+]
