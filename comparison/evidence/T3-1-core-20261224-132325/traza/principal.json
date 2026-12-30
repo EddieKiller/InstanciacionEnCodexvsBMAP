@@ -1,0 +1,70 @@
+{
+  "sha256_origen": "2af857dc098ea7daaf51caa17ad07f765f6ac44e084b7d44d6ef832e1089fb30",
+  "sha256_saneado": "d46e7562c88c0be99f1f52a3f366bada867da6dd6823d994af4974c8fad04aad",
+  "lineas": 9023,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 41,
+    "eventos omitidos": 349
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a2a8df-16c2-79b1-b41f-8efb55e4739e",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 5384197,
+      "inputTokens": 5463651,
+      "outputTokens": 25144,
+      "reasoningOutputTokens": 2118,
+      "totalTokens": 5488795
+    },
+    "H2": {
+      "hilo": "01a2a8e0-0cae-7851-91dc-a087bd9268b7",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 52919,
+      "inputTokens": 60261,
+      "outputTokens": 2365,
+      "reasoningOutputTokens": 261,
+      "totalTokens": 62626
+    },
+    "H3": {
+      "hilo": "01a2a8e2-f79b-7a62-93a0-21823fdcae6b",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 293199,
+      "inputTokens": 338961,
+      "outputTokens": 4303,
+      "reasoningOutputTokens": 981,
+      "totalTokens": 343264
+    },
+    "H4": {
+      "hilo": "01a2a8e6-14de-7d70-84a3-4af5aa1e1624",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 1697806,
+      "inputTokens": 1764337,
+      "outputTokens": 17305,
+      "reasoningOutputTokens": 4606,
+      "totalTokens": 1781642
+    },
+    "H5": {
+      "hilo": "01a2a8ed-afd7-7de1-b6c4-6415ba5b2cd7",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 271604,
+      "inputTokens": 304902,
+      "outputTokens": 3748,
+      "reasoningOutputTokens": 705,
+      "totalTokens": 308650
+    },
+    "H6": {
+      "hilo": "01a2a8f0-7582-7350-ade3-8ccd7cbf1fb1",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 149508,
+      "inputTokens": 171439,
+      "outputTokens": 3088,
+      "reasoningOutputTokens": 1016,
+      "totalTokens": 174527
+    }
+  },
+  "literales_revisados": 108,
+  "literales_visibles_en_la_copia": 4,
+  "commit_de_la_copia": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d"
+}

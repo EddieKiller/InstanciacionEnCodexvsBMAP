@@ -1,0 +1,70 @@
+{
+  "sha256_origen": "567a68f5f6eda06e8998ab30b480dd226f7f90f5e0626242f60fe877b3ced3b7",
+  "sha256_saneado": "e0516815d0b82342c8129e4fd9c09e2590ec03f4fa6660c826a0970edb532498",
+  "lineas": 9720,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 18,
+    "eventos omitidos": 418
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a2a943-b884-78c3-acf1-7ac8be4aa617",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 8361804,
+      "inputTokens": 8449409,
+      "outputTokens": 26052,
+      "reasoningOutputTokens": 2252,
+      "totalTokens": 8475461
+    },
+    "H2": {
+      "hilo": "01a2a944-6536-71f0-95a6-529404f7268d",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 68826,
+      "inputTokens": 76463,
+      "outputTokens": 2620,
+      "reasoningOutputTokens": 324,
+      "totalTokens": 79083
+    },
+    "H3": {
+      "hilo": "01a2a947-2f08-7e63-b7a6-2ed3e28bcbeb",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 305825,
+      "inputTokens": 342435,
+      "outputTokens": 4139,
+      "reasoningOutputTokens": 638,
+      "totalTokens": 346574
+    },
+    "H4": {
+      "hilo": "01a2a94a-551f-7221-895b-771814393270",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 730929,
+      "inputTokens": 779732,
+      "outputTokens": 8200,
+      "reasoningOutputTokens": 2413,
+      "totalTokens": 787932
+    },
+    "H5": {
+      "hilo": "01a2a94e-8f8d-7fc2-9a66-ea5440a0c49c",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 746533,
+      "inputTokens": 781799,
+      "outputTokens": 8705,
+      "reasoningOutputTokens": 1646,
+      "totalTokens": 790504
+    },
+    "H6": {
+      "hilo": "01a2a953-0f65-7ec0-b919-c5569bfe7742",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 153407,
+      "inputTokens": 180611,
+      "outputTokens": 4091,
+      "reasoningOutputTokens": 1812,
+      "totalTokens": 184702
+    }
+  },
+  "literales_revisados": 108,
+  "literales_visibles_en_la_copia": 4,
+  "commit_de_la_copia": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d"
+}
