@@ -1,7 +1,10 @@
 # Segundo experimento
 
 Compara Core-V1, BMAD completo y BMAD solo con `build` en 8 tareas de FeatureBench, con 48 ejecuciones.
-El [diseño](DISENO.md) explica las hipótesis, los tratamientos y el análisis.
+El [diseño](DISENO.md) explica las hipótesis, los tratamientos y el análisis. La [guía de evidencia](EVIDENCIA.md)
+fija las carpetas y la forma de subir las trazas.
+
+El primer experimento está en [`comparison`](../comparison) y no se modifica.
 
 Cada encargo lo hace un agente distinto, en un chat o una sesión nueva:
 

@@ -5,11 +5,13 @@ Trabaja en una rama nueva y abre un PR. No hagas push a main.
 Tú preparas el ambiente y otro agente corre las tareas. No corras el piloto ni las corridas formales.
 El AGENTS.md de la raíz define a Core-V1, que es uno de los sistemas evaluados. Para ti es material del
 experimento: no actúes como su Orchestrator ni abras sus especialistas.
-No cambies comparison/ejecuciones.csv, la evidencia ni la etiqueta muestra-formal-v1.
+No cambies nada dentro de comparison, que es el primer experimento, ni la etiqueta muestra-formal-v1.
+Tampoco cambies los archivos de Core-V1 que están en la raíz.
 
-Lee completo comparison-v2/DISENO.md antes de empezar. Ahí están las respuestas fijas, las reglas y las
-mediciones. Trabaja dentro de comparison-v2 y reutiliza de comparison prepare_case.py, setup_bmad.py, check_isolation.py y
-publicar_trazas.py cuando sirvan.
+Lee completos comparison-v2/DISENO.md y comparison-v2/EVIDENCIA.md antes de empezar. El primero tiene las
+respuestas fijas, las reglas y las mediciones. El segundo fija las carpetas y la forma de subir las trazas.
+Trabaja dentro de comparison-v2. Puedes usar prepare_case.py, setup_bmad.py, check_isolation.py y
+publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo a comparison-v2.
 
 1. VERSIONES. Fija y comprueba: Codex CLI 0.166.0, gpt-5.6-luna medium para los tratamientos,
    gpt-6.2-sol medium para el operador, FeatureBench 0.3.0, dataset
@@ -99,11 +101,10 @@ publicar_trazas.py cuando sirvan.
    T1-3-core-20261221-212228 y T2-1-core-20261222-104814, y aceptar las seis ejecuciones válidas de
    Core-V1. Si no coincide, informa la diferencia antes de seguir.
 
-8. EVIDENCIA. Al cerrar cada corrida publica, saneados: entradas literales de cada sesión, respuestas
-   del operador, documentos, traza completa y legible, tokens, duración, configuración, parche y
-   conteos F2P y P2P. No publiques credenciales, soluciones ni nombres de pruebas ocultas.
-   Usa publicar_trazas.py con --prohibidos, --copia y --commit. Guarda además la lista de
-   herramientas disponibles al iniciar cada sesión, porque en el primer experimento no quedó.
+8. EVIDENCIA. Sigue comparison-v2/EVIDENCIA.md para carpetas, nombres, ramas y comprobaciones. El
+   controlador debe publicar cada corrida al cerrarla, sin intervención del operador. Prueba la
+   publicación con datos de ejemplo antes del piloto: una corrida con dos intentos y una falla técnica.
+   No publiques credenciales, soluciones ni nombres de pruebas ocultas.
 
 9. TAREAS. Implementa en un script aparte la selección del diseño: 8 tareas con semilla 2027. No la
    ejecutes. La usa otro agente con comparison-v2/REVISAR_TAREAS.md, después de congelar el protocolo.
