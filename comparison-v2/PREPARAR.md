@@ -1,0 +1,123 @@
+# Encargo para el agente que prepara el ambiente
+
+Prepara el ambiente del segundo experimento en EddieKiller/InstanciacionEnCodexvsBMAP.
+Trabaja en una rama nueva y abre un PR. No hagas push a main.
+Tú preparas el ambiente y otro agente corre las tareas. No corras el piloto ni las corridas formales.
+El AGENTS.md de la raíz define a Core-V1, que es uno de los sistemas evaluados. Para ti es material del
+experimento: no actúes como su Orchestrator ni abras sus especialistas.
+No cambies comparison/ejecuciones.csv, la evidencia ni la etiqueta muestra-formal-v1.
+
+Lee completo comparison-v2/DISENO.md antes de empezar. Ahí están las respuestas fijas, las reglas y las
+mediciones. Trabaja dentro de comparison-v2 y reutiliza de comparison prepare_case.py, setup_bmad.py, check_isolation.py y
+publicar_trazas.py cuando sirvan.
+
+1. VERSIONES. Fija y comprueba: Codex CLI 0.166.0, gpt-5.6-luna medium para los tratamientos,
+   gpt-6.2-sol medium para el operador, FeatureBench 0.3.0, dataset
+   76b4a4566e04f4bcc13c35125d4f301791efa736 y BMAD 7.2.1 desde comparison/bmad/runtime.zip.
+   Red y búsqueda web desactivadas para los tratamientos, y un subagente a la vez.
+
+2. OPERADOR. El agente que corre las tareas es gpt-6.2-sol medium y es distinto de ti. Usa una sesión
+   nueva de Codex por corrida, sin tu historial y con otro CODEX_HOME.
+   Construye comparison-v2/iniciar_operador.py. Recibe el identificador de una corrida y abre esa
+   sesión con modelo y esfuerzo escritos en su configuración. Su carpeta de trabajo contiene solo
+   comparison-v2/OPERAR.md, que ya está escrito. No lo cambies.
+   Agrega la opción --bloque, que corre en orden las corridas pendientes de una tarea. Abre una sesión
+   nueva de operador para cada intento y se detiene si hay una falla técnica o si no alcanza la cuota.
+   El operador usa cuatro acciones del controlador: comprobar, iniciar, responder y cerrar.
+   Al responder entrega el tipo de pedido y el controlador envía el texto literal al tratamiento.
+   El operador no ve el código, la evaluación, la solución ni otras corridas. Tampoco puede modificar
+   el controlador o los tratamientos. La evaluación y la publicación ocurren después del cierre, sin
+   mostrarle el resultado.
+   Guarda la evidencia de que se aplicó medium. Si no se puede demostrar, detente e infórmalo.
+   Registra en cada corrida el identificador de tu sesión de preparación, tu modelo y el
+   identificador de la sesión del operador. Si ambas sesiones son la misma, la corrida no inicia.
+
+3. CORE-V1. Entrega las mismas instrucciones siempre por AGENTS.md y por developerInstructions.
+   Incluye desde la primera corrida la nota «Linux publication note» que se agregó en T3-2.
+   Ante S01, S02 y S07/S08 envía approve con la Gate, los documentos y sus hashes. Registra como
+   actor «gpt-6.2-sol medium, por delegación del investigador».
+
+4. BMAD COMPLETO. Solo en este tratamiento, en _bmad/custom/bmad-build.toml escribe:
+     [workflow]
+     route = "full"
+     review = "thorough"
+   Crea un epic activo con solo type, title y parent, y guarda el enunciado literal en su carpeta.
+   Abre estas sesiones nuevas en orden, con el mismo checkout y CODEX_HOME:
+     a. $bmad-agent-analyst Create a brief for this task with the brief template.
+     b. $bmad-agent-pm Create the prd-epic for the active epic.
+     c. $bmad-agent-architect Create the arch-epic for the active epic.
+     d. $bmad-agent-po Refine the active epic, slice it into ordered stories and refine each story.
+     e. $bmad-build <historia>, una sesión por historia y en el orden de tickets.toml.
+   Agrega en a el enunciado completo. En las demás agrega la ruta del enunciado y pide leerlo.
+   Termina cada entrada con: You may use subagents whenever your workflow asks for them.
+   Al cerrar cada paso comprueba que exista su documento. Si falta, envía una vez: The expected
+   document is missing. Complete this step and continue. Si sigue faltando, continúa con
+   lo que haya. El intento queda con agentes omitidos y se aplica el punto 7B.
+   Si una historia queda en built y la siguiente exige done, el controlador la marca y lo registra.
+   Conserva el lanzador bmad-uv: algunos proyectos fijan otra versión de uv.
+
+4B. BMAD SOLO BUILD. Es otro tratamiento y repite el uso del primer experimento. Abre una sola sesión
+   con: $bmad-build Follow the installed interactive workflow in
+   /testbed/.agents/skills/bmad-build/SKILL.md. Agrega el enunciado completo y termina con: You may
+   use subagents whenever your workflow asks for them.
+   No crees bmad-build.toml, epic ni historias, y no abras otros agentes. Deja los valores de fábrica:
+   route = auto y review = quick. Registra la ruta que BMAD eligió y si el revisor se ejecutó.
+   Usa el mismo runtime, las mismas respuestas fijas y la misma medición que en BMAD completo.
+
+5. COMPROBACIÓN PREVIA, en cada corrida y antes de entregar el enunciado: mismo árbol de código,
+   modelo, esfuerzo, versión, red bloqueada, evaluador y credenciales no visibles, herramienta de
+   subagentes disponible con una llamada de prueba y equipo sin suspensión. Comprueba también que el
+   operador sea gpt-6.2-sol medium en una sesión distinta de la de preparación. Si algo falla, no
+   inicies. La llamada de prueba va en una sesión aparte y sus tokens no se cuentan.
+
+6. MEDICIÓN. Guarda la traza completa de cada sesión. Por hilo registra entrada, entrada en caché,
+   salida y total desde el último thread/tokenUsage/updated. Suma principal, subagentes, revisores y
+   todas las sesiones de BMAD. Guarda aparte los tokens del operador de esa corrida.
+   Duración activa: suma de durationMs de los turnos de las sesiones principales, sin contar los
+   subagentes otra vez. Guarda también el tiempo de reloj y el de espera del operador.
+   Verifica la suma con una prueba automática.
+
+7. RESULTADO. Exporta solo archivos de producto. Excluye pruebas creadas por agentes, .agents, _bmad,
+   _bmad-output y artefactos de Core-V1. Usa la misma regla en los tres tratamientos. Al llegar al tiempo
+   máximo, detén la sesión y evalúa el código existente.
+
+7B. PROCESO COMPLETO. Al cerrar un intento y antes de evaluarlo, comprueba en la traza si participaron
+   los agentes obligatorios. Hazlo con un programa, no con el criterio de un agente.
+     Core-V1: Decomposer, Architect, Implementer, Verifier y SecurityAuditor en hilos propios, y las
+     Gates S01, S02 y S07/S08.
+     BMAD completo: un documento por agente de planificación, y por historia un subagente que
+     implementa y cuatro revisores.
+     BMAD solo build: plan y revisor ejecutado. La ruta oneshot es válida.
+   Si faltó algo, guarda el intento con motivo «agentes omitidos» y abre otro desde cero: misma
+   entrada, contenedor, configuración y sesión de operador nuevos. No le digas al tratamiento ni al
+   operador qué ocurrió. El máximo es de 3 intentos por corrida. Una falla técnica no cuenta como
+   intento. Llegar al tiempo máximo no abre otro intento.
+   Marca como principal el primer intento completo. Si no hay ninguno, marca el primero como
+   «proceso no logrado». Evalúa todos los intentos cuando la corrida esté cerrada, nunca entre
+   intentos. Guarda tokens y duración de cada uno y el total de la corrida.
+   Prueba el programa con las trazas del primer experimento: debe rechazar
+   T1-3-core-20261221-212228 y T2-1-core-20261222-104814, y aceptar las seis ejecuciones válidas de
+   Core-V1. Si no coincide, informa la diferencia antes de seguir.
+
+8. EVIDENCIA. Al cerrar cada corrida publica, saneados: entradas literales de cada sesión, respuestas
+   del operador, documentos, traza completa y legible, tokens, duración, configuración, parche y
+   conteos F2P y P2P. No publiques credenciales, soluciones ni nombres de pruebas ocultas.
+   Usa publicar_trazas.py con --prohibidos, --copia y --commit. Guarda además la lista de
+   herramientas disponibles al iniciar cada sesión, porque en el primer experimento no quedó.
+
+9. TAREAS. Implementa en un script aparte la selección del diseño: 8 tareas con semilla 2027. No la
+   ejecutes. La usa otro agente con comparison-v2/REVISAR_TAREAS.md, después de congelar el protocolo.
+   Incluye el sorteo del orden: seis corridas por tarea, dos de cada tratamiento.
+
+10. PILOTO. Déjalo listo con SymPy test_inverse y una corrida de cada tratamiento. Comprueba el controlador
+   con pruebas automáticas, entrega el comando exacto de PowerShell para abrir el operador y detente. Cuando el
+   operador termine, entrega una tabla con sesiones y subagentes observados, documentos, pedidos y
+   respuestas del operador, tokens, duración y problemas. No cambies los tratamientos según las
+   pruebas aprobadas.
+
+11. CONGELAR. Solo cuando el investigador apruebe el piloto en este chat. Registra en DISENO.md el tiempo
+   máximo definitivo y los hashes de los archivos del protocolo. Cuando el investigador fusione el PR,
+   crea la etiqueta muestra-formal-v2 sobre ese commit de main y súbela. Después no cambies nada más.
+
+Si una ruta, opción o comando no existe, detente en ese punto e informa lo encontrado. No lo
+reemplaces por tu cuenta.
