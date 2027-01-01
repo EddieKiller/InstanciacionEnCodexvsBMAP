@@ -92,6 +92,10 @@ El publicador ahora compara palabras completas y puede consultar la copia entreg
 5. Si una traza sigue bloqueada, no la fuerces. Por cada línea, informa de dónde salió el literal, sin copiarlo: un archivo que el agente leyó y su ruta, código que el agente escribió, o un origen desconocido. Un origen fuera de la copia podría ser una filtración del evaluador y se debe revisar antes de publicar.
 6. Regenera el índice, actualiza `formal/verificacion-trazas.md` y repite las comprobaciones del paso 7 para estas seis trazas. Después, haz commit y push a la misma rama.
 
+## Tercera pasada: T1-3
+
+La traza de `T1-3-core-20261221-214014` quedó retenida porque un nombre reservado coincide con el nombre de un archivo que ya estaba en la copia entregada. El publicador ahora consulta también las rutas de esa copia. Repite solo esta traza con el comando de la segunda pasada, la misma lista `prohibidos.txt`, y sin quitar literales. Regenera el índice, actualiza `formal/verificacion-trazas.md` y sube los cambios a la misma rama.
+
 ## Respuesta esperada
 
 Entrega una tabla con las 12 ejecuciones: traza publicada, tokens que coinciden, hash que coincide y observaciones. Después, indica lo que no encontraste. No declares completo un elemento que no comprobaste.

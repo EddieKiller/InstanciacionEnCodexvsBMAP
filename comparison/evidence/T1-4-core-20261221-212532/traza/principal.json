@@ -1,0 +1,70 @@
+{
+  "sha256_origen": "6b160e718b14a69d2b1b7a3e4937379d603898933bd1618da49b070277c7466d",
+  "sha256_saneado": "1ce2cdbc2257619960a1b905d15db59ed82184601b3c467ec8379d8c270e1a43",
+  "lineas": 6232,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 66,
+    "eventos omitidos": 340
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a29bd0-2e88-74f3-8dab-c34ad164d62b",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 6017770,
+      "inputTokens": 6124753,
+      "outputTokens": 22265,
+      "reasoningOutputTokens": 1229,
+      "totalTokens": 6147018
+    },
+    "H2": {
+      "hilo": "01a29bd0-d6c0-7a10-940f-00e3b7a01824",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 67459,
+      "inputTokens": 74756,
+      "outputTokens": 2087,
+      "reasoningOutputTokens": 270,
+      "totalTokens": 76843
+    },
+    "H3": {
+      "hilo": "01a29bd3-2cf4-7df3-9bfb-364049f7beec",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 139375,
+      "inputTokens": 178778,
+      "outputTokens": 3251,
+      "reasoningOutputTokens": 628,
+      "totalTokens": 182029
+    },
+    "H4": {
+      "hilo": "01a29bd5-c218-7df0-b671-deb6c5e05d09",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 331184,
+      "inputTokens": 371674,
+      "outputTokens": 3345,
+      "reasoningOutputTokens": 893,
+      "totalTokens": 375019
+    },
+    "H5": {
+      "hilo": "01a29bd8-75f4-7311-b116-a86db149fa85",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 294681,
+      "inputTokens": 322559,
+      "outputTokens": 4647,
+      "reasoningOutputTokens": 1417,
+      "totalTokens": 327206
+    },
+    "H6": {
+      "hilo": "01a29bdb-2dc5-7ac0-8736-dfbdb597ae72",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 253518,
+      "inputTokens": 287755,
+      "outputTokens": 2696,
+      "reasoningOutputTokens": 915,
+      "totalTokens": 290451
+    }
+  },
+  "literales_revisados": 108,
+  "literales_visibles_en_la_copia": 10,
+  "commit_de_la_copia": "6217a70b21b2949810f22caa29a0a19e22d02bb2"
+}

@@ -56,6 +56,12 @@ def test_lo_que_agrega_el_agente_no_cuenta_como_visible(tmp_path):
     assert r.returncode == 1
 
 
+def test_permite_un_nombre_de_archivo_de_la_copia(tmp_path):
+    copia = repo(tmp_path, "pass\n")
+    r, _ = publicar(tmp_path, "./tests/test_a.py", ["test_a"], copia)
+    assert r.returncode == 0
+
+
 def test_bloquea_credencial(tmp_path):
     r, _ = publicar(tmp_path, "ghp_" + "a" * 36, [])
     assert r.returncode == 1

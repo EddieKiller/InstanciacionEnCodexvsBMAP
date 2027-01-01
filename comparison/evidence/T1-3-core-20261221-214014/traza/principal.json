@@ -1,0 +1,79 @@
+{
+  "sha256_origen": "a1fb92f48a7e425468f7a3431aa7f81a467f38130695a6a60a68bab613d28466",
+  "sha256_saneado": "fc9adafdbcd6f90b9717dfe7843e1985194b2c2de809152c4291cfc081f995ef",
+  "lineas": 8877,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 92,
+    "eventos omitidos": 279
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a29b34-564c-7f10-859b-3bc57557f578",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 3053656,
+      "inputTokens": 3202414,
+      "outputTokens": 27190,
+      "reasoningOutputTokens": 1422,
+      "totalTokens": 3229604
+    },
+    "H2": {
+      "hilo": "01a29b35-2a90-7c82-b6c4-5f0dc6496afa",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 52333,
+      "inputTokens": 59508,
+      "outputTokens": 1291,
+      "reasoningOutputTokens": 209,
+      "totalTokens": 60799
+    },
+    "H3": {
+      "hilo": "01a29b37-b0fb-77e1-8668-e64f5dacc358",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 117339,
+      "inputTokens": 134242,
+      "outputTokens": 3103,
+      "reasoningOutputTokens": 776,
+      "totalTokens": 137345
+    },
+    "H4": {
+      "hilo": "01a29b38-a0fb-7500-bfc1-e3b167417576",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 366288,
+      "inputTokens": 421410,
+      "outputTokens": 3746,
+      "reasoningOutputTokens": 573,
+      "totalTokens": 425156
+    },
+    "H5": {
+      "hilo": "01a29b3d-31e1-7e63-80b9-f658c367105a",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 266454,
+      "inputTokens": 302648,
+      "outputTokens": 3466,
+      "reasoningOutputTokens": 1132,
+      "totalTokens": 306114
+    },
+    "H6": {
+      "hilo": "01a29b3f-c409-74c2-af3d-c31d5a243413",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 670224,
+      "inputTokens": 717661,
+      "outputTokens": 7110,
+      "reasoningOutputTokens": 1289,
+      "totalTokens": 724771
+    },
+    "H7": {
+      "hilo": "01a29b43-9352-77c0-866f-79ed66557ef5",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 156686,
+      "inputTokens": 191921,
+      "outputTokens": 2730,
+      "reasoningOutputTokens": 775,
+      "totalTokens": 194651
+    }
+  },
+  "literales_revisados": 108,
+  "literales_visibles_en_la_copia": 11,
+  "commit_de_la_copia": "6217a70b21b2949810f22caa29a0a19e22d02bb2"
+}

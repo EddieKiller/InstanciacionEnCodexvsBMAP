@@ -11,7 +11,7 @@ Escribe en DESTINO:
 
 No publica nada si encuentra una credencial o un literal de la lista de prohibidos.
 Los literales se comparan como palabras completas. Con --copia y --commit no se bloquean
-los que ya estaban en el código entregado al participante, porque no eran ocultos para él.
+los que ya estaban en el código o en las rutas entregadas al participante, porque no eran ocultos para él.
 """
 
 from __future__ import annotations
@@ -71,13 +71,18 @@ def patron_literal(literal: str) -> str:
     return rf"(?<!\w){re.escape(literal)}(?!\w)"
 
 
-def visible(literal: str, copia: Path, commit: str) -> bool:
-    """Indica si el literal está, como palabra completa, en el código que recibió el participante."""
-    r = subprocess.run(["git", "-C", str(copia), "grep", "-qwF", "-e", literal, commit, "--"],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+def git(copia: Path, *args: str) -> subprocess.CompletedProcess:
+    r = subprocess.run(["git", "-C", str(copia), *args], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
     if r.returncode > 1:
         raise RuntimeError(f"No se pudo consultar la copia: {r.stderr.strip()}")
-    return r.returncode == 0
+    return r
+
+
+def visible(literal: str, copia: Path, commit: str, rutas: str) -> bool:
+    """Indica si el literal está, como palabra completa, en el código o en las rutas que recibió el participante."""
+    return (re.search(patron_literal(literal), rutas) is not None
+            or git(copia, "grep", "-qwF", "-e", literal, commit, "--").returncode == 0)
 
 
 def cerca(texto: str, lenguaje: str = "") -> str:
@@ -188,7 +193,8 @@ def main() -> int:
         lista = args.prohibidos.read_text(encoding="utf-8-sig").splitlines()
         vetados = list(dict.fromkeys(v.strip() for v in lista if v.strip()))
         if args.copia:
-            ocultos = [v for v in vetados if not visible(v, args.copia, args.commit)]
+            rutas = git(args.copia, "ls-tree", "-r", "--name-only", args.commit).stdout
+            ocultos = [v for v in vetados if not visible(v, args.copia, args.commit, rutas)]
             visibles, vetados = len(vetados) - len(ocultos), ocultos
         if vetados:
             busca = re.compile("|".join(patron_literal(v) for v in vetados))

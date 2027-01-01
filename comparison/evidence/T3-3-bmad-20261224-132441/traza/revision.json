@@ -1,0 +1,25 @@
+{
+  "sha256_origen": "559e9137ce3737da96350a2232d37954241b8b99718ce3e2f4b78c444bebdf83",
+  "sha256_saneado": "6a13212a532b545bb57babf8f0c1ffe754555f43e411546cb42cfd98ef5dd830",
+  "lineas": 625,
+  "lineas_ilegibles": 0,
+  "sustituciones": {
+    "EQUIPO-LOCAL": 0,
+    "USUARIO": 8,
+    "eventos omitidos": 26
+  },
+  "tokens_por_hilo": {
+    "H1": {
+      "hilo": "01a2aa28-ed27-7002-8f99-245d5368f35c",
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 263431,
+      "inputTokens": 300728,
+      "outputTokens": 3692,
+      "reasoningOutputTokens": 1824,
+      "totalTokens": 304420
+    }
+  },
+  "literales_revisados": 108,
+  "literales_visibles_en_la_copia": 4,
+  "commit_de_la_copia": "b46b4a4e394b9468e8969b07c27c88fc6f44c41d"
+}
