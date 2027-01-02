@@ -1,5 +1,6 @@
 """Treatment setup and the interaction protocol shared by the three arms."""
 
+import hashlib
 import json
 import re
 import shutil
@@ -10,9 +11,8 @@ import tomllib
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
-from evidencia import read_json, write_json
-from medicion import Sesion, proceso_build, proceso_core, records
-from sesiones import ROOT, ESFUERZO, MODELO_TRATAMIENTO, FallaTecnica, start_thread, turn
+from medicion import Sesion, records
+from sesiones import ROOT, MODELO_TRATAMIENTO, FallaTecnica, start_thread, turn
 
 from core_v1.resumption import HumanDecisionStore
 from core_v1.run import RunWorkspace
@@ -140,10 +140,12 @@ class GateStore(HumanDecisionStore):
         if ref.startswith(prefix):
             relative = PurePosixPath(ref[len(prefix):])
             artifact = (self.workspace.run_dir / Path(*relative.parts)).resolve(strict=True)
-            if not artifact.is_relative_to((self.workspace.run_dir / "artifacts").resolve()):
-                raise ValueError("La publicación está fuera de artifacts")
-            return artifact, "CONTAINER_PUBLICATION"
-        return super()._artifact_path(ref)
+            mode = "CONTAINER_PUBLICATION"
+        else:
+            artifact, mode = super()._artifact_path(ref)
+        if not artifact.is_relative_to((self.workspace.run_dir / "artifacts").resolve()):
+            raise ValueError("La publicación está fuera de artifacts")
+        return artifact, mode
 
 
 class Treatment:
@@ -152,9 +154,9 @@ class Treatment:
         self.statement = statement.read_text(encoding="utf-8")
         self.connect, self.thread_arguments, self.workspace = connect, thread_arguments, workspace
         self.active_ms = 0
-        self.document_checks = {}
         self.plan_routes = {}
         self.sessions = {}
+        self.notes = []
         self.runner = runner
         self.story_marks = []
         self.replies = []
@@ -174,49 +176,71 @@ class Treatment:
                 yield name, f"{prompt}\n\n{reference}\n\n{PERMISSION}", kind
             tickets = self.checkout / EPIC / "tickets/tickets.toml"
             if tickets.is_file():
-                stories = tomllib.loads(tickets.read_text(encoding="utf-8")).get("entry", [])
+                try:
+                    stories = tomllib.loads(tickets.read_text(encoding="utf-8")).get("entry", [])
+                    if not isinstance(stories, list):
+                        raise ValueError("entry debe ser una lista")
+                except (OSError, ValueError):
+                    self.notes.append("tickets.toml: no se pudieron leer las historias")
+                    return
+                previous = []
                 for position, story in enumerate(stories, 1):
-                    self.clear_built_dependencies(story, stories[:position - 1])
+                    if not isinstance(story, dict) or type(story.get("id")) is not int:
+                        self.notes.append(f"tickets.toml: historia {position} sin identificador legible")
+                        continue
+                    self.clear_built_dependencies(story, previous)
+                    previous.append(story)
                     reference = f"Read /testbed/{EPIC.as_posix()}/enunciado.md."
                     yield (f"{position + 4:02d}-historia-{position}",
                            f"$bmad-build {story['id']}\n\n{reference}\n\n{PERMISSION}", "plan")
 
     def clear_built_dependencies(self, story, previous):
-        needs_done = {str(dep) for dep in story.get("after", []) if isinstance(dep, (str, int))}
+        dependencies = story.get("after", [])
+        if not isinstance(dependencies, list):
+            self.notes.append(f"Historia {story['id']}: dependencias ilegibles")
+            return
+        needs_done = {str(dep) for dep in dependencies if isinstance(dep, (str, int))}
         for dependency in previous:
             identifier = str(dependency["id"])
             if identifier not in needs_done:
                 continue
             expression = re.compile(rf"(?ms)\A---\s*\n(?:(?!^---).)*^ticket:\s*['\"]?{re.escape(identifier)}['\"]?\s*\n")
-            candidates = [path for path in documents(self.checkout, "plan")
-                          if expression.search(path.read_text(encoding="utf-8"))
-                          and re.search(r"(?m)^status:\s*['\"]?built['\"]?\s*$", path.read_text(encoding="utf-8"))]
+            candidates = [path for path in documents(self.checkout, "plan") if not path.is_symlink()
+                          and (text := self.read_plan(path)) and expression.search(text)
+                          and re.search(r"(?m)^status:\s*['\"]?built['\"]?\s*$", text)]
             if not candidates:
                 continue
             if len(candidates) != 1 or self.runner is None:
-                raise FallaTecnica("No se pudo identificar el plan BMAD de la historia previa")
-            self.runner("/usr/local/bin/uv", "run", "/testbed/_bmad/method/scripts/tickets.py", "--project-root",
-                        "/testbed", "mark", f"/testbed/{EPIC.as_posix()}", identifier, "done")
+                self.notes.append(f"Historia {identifier}: plan BMAD ambiguo o no disponible")
+                continue
+            try:
+                self.runner("/usr/local/bin/uv", "run", "/testbed/_bmad/method/scripts/tickets.py", "--project-root",
+                            "/testbed", "mark", f"/testbed/{EPIC.as_posix()}", identifier, "done")
+            except FallaTecnica:
+                self.notes.append(f"Historia {identifier}: no se pudo marcar el plan BMAD como done")
+                continue
             self.story_marks.append({"historia": identifier, "siguiente": story["id"], "desde": "built", "hasta": "done"})
 
-    def gate(self):
-        if self.workspace is None:
-            return None
-        events_file = self.workspace.framework_events_path
-        pending = {}
-        for event in records(events_file):
-            gate = event.get("gate", {})
-            name = gate.get("gate_id")
-            if event.get("event") == "GATE_REQUESTED" and gate.get("status") == "PENDING":
-                pending[name] = gate
-            elif event.get("event") == "GATE_DECIDED":
-                pending.pop(name, None)
-        return next(iter(pending), None)
+    def read_plan(self, path):
+        try:
+            return path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            self.notes.append(f"{path.name}: plan BMAD ilegible")
+            return ""
 
     def gate_response(self, gate_name):
-        review = GateStore(self.workspace).pending_gate(gate_name)
-        revisions = ", ".join(f"{item['artifact_ref']['artifact_id']} r{item['artifact_ref']['revision']} {item['digest']}"
-                              for item in review.artifacts)
+        try:
+            review = GateStore(self.workspace).pending_gate(gate_name)
+            revisions = ", ".join(
+                f"{item['artifact_ref']['artifact_id']} r{item['artifact_ref']['revision']} {item['digest']}"
+                for item in review.artifacts)
+        except (OSError, ValueError, RuntimeError, LookupError, TypeError, AttributeError) as error:
+            revisions = "las publicadas para esta Gate"
+            reason = getattr(error, "code", None) or type(error).__name__
+            self.notes.append(f"Gate {gate_name}: no se pudieron verificar las revisiones ({reason})")
+        if not revisions:
+            self.notes.append(f"Gate {gate_name}: sin revisiones legibles")
+            revisions = "las publicadas para esta Gate"
         return (f"approve. {gate_name} APROBADO por delegacion expresa de EquipoDeDesarrollo a su operador externo.\n"
                 f"Revisiones: {revisions}. Continua.")
 
@@ -227,6 +251,7 @@ class Treatment:
             previous = set(documents(self.checkout, expected)) if expected else set()
             (self.folder / "entradas" / f"{name}.md").write_text(prompt, encoding="utf-8", newline="\n")
             trace = self.folder / "trazas" / f"{name}.jsonl"
+            self.sessions[name] = trace
             with self.connect(trace) as connection:
                 started = start_thread(connection, self.thread_arguments, MODELO_TRATAMIENTO)
                 thread = started["thread"]["id"]
@@ -248,17 +273,12 @@ class Treatment:
                     if result["timeout"] or self.active_ms >= MAX_TIME * 1000:
                         timed_out = True
                         break
-                    pending = self.gate()
                     message = mensaje_operador(result["text"])
-                    refused = False
-                    while True:
-                        self.wait_started = time.monotonic()
-                        reply = yield {"estado": "cierre_rechazado" if refused else "turno_cerrado",
-                                       "mensaje": message, "gate_pendiente": pending}
+                    self.wait_started = time.monotonic()
+                    try:
+                        reply = yield {"estado": "turno_cerrado", "mensaje": message}
+                    finally:
                         self.wait_seconds += time.monotonic() - self.wait_started
-                        if reply["accion"] != "cerrar" or not pending:
-                            break
-                        refused = True
                     if reply["accion"] == "cerrar":
                         if expected and not (set(documents(self.checkout, expected)) - previous) and not warned:
                             warned = True
@@ -266,36 +286,72 @@ class Treatment:
                             continue
                         break
                     category = reply["tipo"]
-                    prompt = self.gate_response(pending) if pending and category == "aprobación" else ANSWERS[category]
+                    gate = reply.get("gate") if self.workspace and category == "aprobación" else None
+                    prompt = self.gate_response(gate) if gate else ANSWERS[category]
                     self.replies.append({"hora": datetime.now(UTC).isoformat(), "sesion": name,
                                          "pedido": message, "tipo": category, "texto": prompt,
-                                         "sin_categoria": reply["sin_categoria"], "gate": pending,
-                                         "authorizing_actor": "EquipoDeDesarrollo" if pending and category == "aprobación" else "",
+                                         "sin_categoria": reply["sin_categoria"], "gate": gate,
+                                         "authorizing_actor": "EquipoDeDesarrollo" if gate else "",
                                          "executed_by": "gpt-6.2-sol medium", "personal_review": False})
-            self.sessions[name] = Sesion(trace)
             if expected:
                 produced = set(documents(self.checkout, expected)) - previous
-                self.document_checks[name] = bool(produced)
                 if expected == "plan":
-                    routes = {match.group(1) for plan in produced
+                    routes = {match.group(1) for plan in produced if not plan.is_symlink()
                               for match in re.finditer(r"(?m)^route:\s*['\"]?(oneshot|full)\b",
-                                                       plan.read_text(encoding="utf-8"))}
+                                                       self.read_plan(plan))}
                     self.plan_routes[name] = next(iter(routes)) if len(routes) == 1 else None
             if timed_out:
                 return True
         return False
 
-    def process(self):
-        if self.arm == "core":
-            return proceso_core(self.sessions["01-orquestador"], records(self.workspace.framework_events_path))
-        if self.arm == "bmad-build":
-            result = proceso_build(self.sessions["01-build"], self.document_checks["01-build"], completo=False)
-            return {**result, "ruta": self.plan_routes.get("01-build")}
-        planning = {name: self.document_checks.get(name, False) for name, _, _ in PLANNING}
-        stories = {name: proceso_build(session, self.document_checks[name], completo=True)
-                   for name, session in self.sessions.items() if "-historia-" in name}
-        return {"completo": all(planning.values()) and bool(stories) and all(s["completo"] for s in stories.values()),
-                "documentos": planning, "historias": stories, "marcas_de_historias": self.story_marks}
+    def observations(self):
+        if self.workspace:
+            source = self.workspace.run_dir / "artifacts"
+            list(records(self.workspace.framework_events_path, self.notes))
+            registry = list(records(self.workspace.artifacts_path, self.notes))
+            registered = {}
+            store = GateStore(self.workspace)
+            for entry in registry:
+                if entry.get("artifact_type") == "Codebase":
+                    continue
+                try:
+                    path, _ = store._artifact_path(entry["ref"])
+                    with path.open("rb") as handle:
+                        digest = "sha256:" + hashlib.file_digest(handle, "sha256").hexdigest()
+                except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                    self.notes.append("Registro de artefactos: documento o referencia ilegible")
+                    continue
+                registered[path.relative_to(source.resolve()).as_posix()] = digest
+                if entry.get("digest") != digest:
+                    self.notes.append(f"{path.name}: SHA-256 distinto del registro")
+        else:
+            source = self.checkout / "_bmad-output"
+            registered = None
+        names = sorted(path.relative_to(source).as_posix() for path in source.rglob("*")
+                       if path.is_file() and not path.is_symlink() and path.suffix.lower() in {".md", ".toml", ".json"})
+        if registered is not None:
+            self.notes.extend(f"{name}: documento sin registro" for name in names if name not in registered)
+        output = {"tratamiento": self.arm, "sesiones": lista_sesiones(self.sessions, self.notes), "documentos": names,
+                  "aprobaciones": [{"sesion": response["sesion"], "gate": response["gate"], "texto": response["texto"]}
+                                   for response in self.replies if response["tipo"] == "aprobación"],
+                  "anotaciones": list(dict.fromkeys(self.notes))}
+        if self.plan_routes:
+            output["rutas"] = self.plan_routes
+        if self.story_marks:
+            output["marcas_de_historias"] = self.story_marks
+        return output
+
+
+def lista_sesiones(traces, notes=None):
+    def excerpt(prompt):
+        lines = mensaje_operador(prompt).splitlines()
+        return [line[:350] for line in lines if line.strip()][:4]
+
+    result = []
+    for name, path in traces.items():
+        session = Sesion(path, notes)
+        result.append({"sesion": name, "hilo": session.root, "subagentes": session.observaciones(excerpt)})
+    return result
 
 
 def mensaje_operador(message):

@@ -29,7 +29,7 @@ class PatchNotApplied(ValueError):
 def is_product(path):
     parts = Path(path).parts
     excluded = {".agents", ".bmad", "_bmad", "_bmad-output", ".framework", ".codex", ".git",
-                "tests", "test", "testing", "__pycache__"}
+                "tests", "test", "__pycache__"}
     return (not set(parts) & excluded and parts[-1] not in {"AGENTS.md", "conftest.py"}
             and not parts[-1].startswith("test_") and not parts[-1].endswith("_test.py"))
 

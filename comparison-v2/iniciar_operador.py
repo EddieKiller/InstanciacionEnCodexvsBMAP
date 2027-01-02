@@ -45,13 +45,28 @@ def choices(label):
                 if row["tarea"] == label]
 
 
+class Calificacion:
+    def __init__(self):
+        self.decision = None
+
+    def __call__(self, action, arguments):
+        if (self.decision is None and action == "calificar" and isinstance(arguments, dict)
+                and set(arguments) == {"completo", "motivo"} and type(arguments["completo"]) is bool
+                and isinstance(arguments["motivo"], str) and arguments["motivo"].strip()):
+            self.decision = dict(arguments)
+            return True, {"estado": "calificado"}
+        return False, {"mensaje": "Usa calificar una vez, con completo y motivo."}
+
+
 class Acciones:
-    def __init__(self, check, stream):
-        self.check, self.stream = check, stream
+    def __init__(self, check, stream, observations):
+        self.check, self.stream, self.observations = check, stream, observations
         self.state = "nuevo"
         self.timed_out = False
         self.error = None
         self.wall_start = self.wall_end = None
+        self.lista = None
+        self.grade = Calificacion()
 
     def __call__(self, action, arguments):
         try:
@@ -70,28 +85,29 @@ class Acciones:
             self.wall_start = time.monotonic()
             return self.advance(None)
         if action == "responder" and self.state == "en_curso" and isinstance(arguments, dict):
-            if (set(arguments) == {"tipo", "sin_categoria"} and arguments["tipo"] in TYPES
+            if ({"tipo", "sin_categoria"} <= arguments.keys() <= {"tipo", "sin_categoria", "gate"}
+                    and isinstance(arguments.get("gate", ""), str) and arguments["tipo"] in TYPES
                     and type(arguments["sin_categoria"]) is bool
                     and (not arguments["sin_categoria"] or arguments["tipo"] == "pregunta")):
                 return self.advance({"accion": action, **arguments})
         if action == "cerrar" and self.state == "en_curso" and not arguments:
             return self.advance({"accion": action})
-        if action == "cerrar" and self.state == "tiempo_maximo" and not arguments:
-            self.state = "cerrado"
-            self.wall_end = time.monotonic()
-            return True, {"estado": self.state}
+        if action == "calificar" and self.state == "pendiente_calificacion":
+            accepted, result = self.grade(action, arguments)
+            if accepted:
+                self.state = "calificado"
+            return accepted, result
         return False, {"estado": self.state, "mensaje": "Acción fuera de orden o argumentos inválidos."}
 
     def advance(self, reply):
         try:
-            state = self.stream.send(reply)
-            return state.get("estado") != "cierre_rechazado", state
+            return True, self.stream.send(reply)
         except StopIteration as final:
             self.timed_out = bool(final.value)
-            self.state = "tiempo_maximo" if self.timed_out else "cerrado"
-            if not self.timed_out:
-                self.wall_end = time.monotonic()
-            return True, {"estado": self.state}
+            self.wall_end = time.monotonic()
+            self.state = "pendiente_calificacion"
+            self.lista = self.observations()
+            return True, {"estado": self.state, "tiempo_maximo": self.timed_out, "lista": self.lista}
 
 
 def core_reference(folder):
@@ -208,9 +224,15 @@ def attempt(case, folder, raw, check_awake):
             preflight(probe_connection, probe_args, folder, check_awake, checkout, installed,
                       MODELO_TRATAMIENTO, 1 if dev else 5)
 
-        actions = Acciones(check, treatment.run())
+        actions = Acciones(check, treatment.run(), treatment.observations)
         try:
-            operator_id = operador(case["corrida"], folder, actions, PREPARACION)
+            try:
+                operator_id = operador(case["corrida"], folder, actions, PREPARACION)
+            except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
+                if actions.lista is None:
+                    raise
+                (folder / "falla-operador-privada.txt").write_text(str(exc), encoding="utf-8")
+                operator_id = read_json(folder / "operador-identidad.json")
         finally:
             actions.stream.close()
             trace = folder / "operador.jsonl"
@@ -218,29 +240,33 @@ def attempt(case, folder, raw, check_awake):
                 trace.rename(folder / "trazas/operador.jsonl")
         if actions.error:
             raise FallaTecnica("Falló la comprobación previa o el tratamiento") from actions.error
-        if actions.state != "cerrado":
-            raise FallaTecnica("El operador terminó sin cerrar la corrida")
+        if actions.wall_start is None:
+            raise FallaTecnica("El operador terminó antes de iniciar el tratamiento")
+        if actions.lista is None:
+            actions.wall_end = time.monotonic()
+            treatment.notes.append("El operador terminó antes del cierre de la sesión de tratamiento")
+            actions.lista = treatment.observations()
         check_awake()
         copy_documents(arm, checkout, workspace, folder)
-    process = treatment.process()
-    process["tiempo_maximo"] = actions.timed_out
-    if not process["completo"]:
-        process["motivo"] = "agentes omitidos"
+    decision = actions.grade.decision or {"completo": None, "motivo": None}
+    process = {"lista": actions.lista, "tiempo_maximo": actions.timed_out, **decision,
+               "sesion_calificadora": operator_id["sesion"] if actions.grade.decision else None}
     write_json(folder / "proceso.json", process)
     shutil.copyfile(home / "config.toml", folder / "config.toml")
     product_patch(checkout, source_commit, folder / "product.patch")
     elapsed = {"activo_ms": treatment.active_ms, "pared_ms": round((actions.wall_end - actions.wall_start) * 1000),
                "espera_operador_ms": round(treatment.wait_seconds * 1000), "turnos": treatment.medidas}
     write_json(folder / "duracion.json", elapsed)
-    rows = [row for name, session in treatment.sessions.items() for row in session.filas(name)]
-    rows += list(Sesion(folder / "trazas/operador.jsonl").filas("operador"))
+    notes = []
+    rows = [row for trace in sorted((folder / "trazas").glob("*.jsonl"))
+            for row in Sesion(trace, notes).filas(trace.stem)]
     write_csv(folder / "tokens.csv", ROWS_TOKENS, rows)
     write_csv(folder / "respuestas-operador.csv", ROWS_REPLIES, treatment.replies)
     write_json(folder / "entorno.json", {**identity, "codex_cli": "0.166.0", "featurebench": "0.3.0",
                "imagen": case["image"], "commit": source_commit, "modelo_tratamiento": MODELO_TRATAMIENTO,
                "esfuerzo_tratamiento": "medium", "operador": operator_id, "modelo_preparacion": MODELO_PREPARACION,
-               "esfuerzo_preparacion": "medium"})
-    record = {"commit": source_commit, "statement": str(statement), "process": process, "duration": elapsed,
+               "esfuerzo_preparacion": "medium", "anotaciones_medicion": notes})
+    record = {"commit": source_commit, "statement": str(statement), "duration": elapsed,
               "tokens": sum(r["total"] for r in rows if r["sesion"] != "operador"),
               "tokens_operador": sum(r["total"] for r in rows if r["sesion"] == "operador")}
     write_json(folder / "intento-cerrado.json", record)
@@ -249,7 +275,56 @@ def attempt(case, folder, raw, check_awake):
 
 def load_attempt(folder):
     record = read_json(folder / "intento-cerrado.json")
-    return {**record, "folder": folder, "checkout": folder / "checkout", "statement": Path(record["statement"])}
+    return {**record, "process": read_json(folder / "proceso.json"), "folder": folder,
+            "checkout": folder / "checkout", "statement": Path(record["statement"])}
+
+
+def qualify_attempt(run_id, item):
+    process = item["process"]
+    if process["completo"] is not None:
+        return True
+    folder = item["folder"]
+    number = len(list(folder.glob("operador-calificacion-*"))) + 1
+    name = f"operador-calificacion-{number}"
+    operator_folder = folder / name
+    operator_folder.mkdir()
+    grade = Calificacion()
+    identity = None
+    try:
+        identity = operador(run_id, operator_folder, grade, PREPARACION, lista=process["lista"])
+    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
+        (operator_folder / "falla-privada.txt").write_text(str(exc), encoding="utf-8")
+        print(f"{run_id}: no se completó la sesión de calificación. El intento se conserva.")
+        identity_path = operator_folder / "operador-identidad.json"
+        if identity_path.is_file():
+            identity = read_json(identity_path)
+    finally:
+        path = operator_folder / "operador.jsonl"
+        if path.is_file():
+            path.rename(folder / "trazas" / f"{name}.jsonl")
+    env_path = folder / "entorno.json"
+    env = read_json(env_path)
+    known = {operator.get("sesion") for operator in [env.get("operador", {}), *env.get("operadores_calificacion", [])]}
+    if identity is not None and identity.get("sesion") in known:
+        raise FallaTecnica("La calificación debe usar una sesión nueva de operador")
+    notes = []
+    rows = [row for trace in sorted((folder / "trazas").glob("*.jsonl"))
+            for row in Sesion(trace, notes).filas(trace.stem)]
+    write_csv(folder / "tokens.csv", ROWS_TOKENS, rows)
+    if identity is not None:
+        env.setdefault("operadores_calificacion", []).append(identity)
+    env["anotaciones_medicion"] = notes
+    write_json(env_path, env)
+    item["tokens_operador"] = sum(row["total"] for row in rows if row["sesion"].startswith("operador"))
+    record_path = folder / "intento-cerrado.json"
+    record = read_json(record_path)
+    record["tokens_operador"] = item["tokens_operador"]
+    write_json(record_path, record)
+    if grade.decision is None or identity is None:
+        return False
+    process.update(grade.decision, sesion_calificadora=identity["sesion"])
+    write_json(folder / "proceso.json", process)
+    return True
 
 
 def execute(case, names, forbidden, *, repeat_technical=False):
@@ -259,9 +334,12 @@ def execute(case, names, forbidden, *, repeat_technical=False):
     if final_marker.exists():
         return True
     existing = list(sorted(raw.glob("intento-*")))
-    if (existing or any(raw.glob("falla-*"))) and not repeat_technical:
-        raise FallaTecnica("Hay evidencia previa. El investigador debe autorizar la reanudación.")
     attempts, failure = [load_attempt(path) for path in existing], None
+    if (any(raw.glob("falla-*")) or (attempts and all(a["process"]["completo"] is not None for a in attempts))) and not repeat_technical:
+        raise FallaTecnica("Hay evidencia previa. El investigador debe autorizar la reanudación.")
+    for record in attempts:
+        if not qualify_attempt(case["corrida"], record):
+            return False
     with no_suspension() as check:
         for index in range(len(attempts) + 1, 4):
             if attempts and (attempts[-1]["process"]["completo"] or attempts[-1]["process"]["tiempo_maximo"]):
@@ -283,6 +361,9 @@ def execute(case, names, forbidden, *, repeat_technical=False):
                     traceback.print_exception(exc, file=log)
                 break
             attempts.append(record)
+            if not qualify_attempt(case["corrida"], record):
+                print(f"{case['corrida']}: calificación pendiente; se conserva {path.name}.")
+                return False
             if record["process"]["completo"] or record["process"]["tiempo_maximo"]:
                 break
     if failure:
@@ -340,6 +421,16 @@ def evidence_pr(label):
                    cwd=ROOT, check=True)
 
 
+def check_github():
+    gh = shutil.which("gh")
+    if not gh:
+        raise FallaTecnica("Se requiere GitHub CLI (gh)")
+    status = subprocess.run([gh, "auth", "status", "--hostname", "github.com"],
+                            cwd=ROOT, capture_output=True)
+    if status.returncode:
+        raise FallaTecnica("Se requiere una sesión de gh en github.com. Usa gh auth login.")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     selection = cli.add_mutually_exclusive_group(required=True)
@@ -350,6 +441,11 @@ def main():
     cli.add_argument("--repetir-falla-tecnica", action="store_true")
     cli.add_argument("--listar", action="store_true", help="muestra el orden sin iniciar sesiones")
     args = cli.parse_args()
+    if not args.listar:
+        try:
+            check_github()
+        except FallaTecnica as error:
+            cli.error(str(error))
     label = args.bloque or (args.corrida.split("-")[1] if re.match(r"^v2-(?:piloto|t[1-8])-", args.corrida) else None)
     if not label:
         cli.error("Identificador de corrida inválido")

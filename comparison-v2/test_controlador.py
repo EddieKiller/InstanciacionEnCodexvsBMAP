@@ -6,11 +6,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import nullcontext
 from unittest.mock import Mock, patch
 
 import evidencia
-from evaluacion import NEUTRAL_SHA, evaluate, prediction, product_patch, reference, totals
-from iniciar_operador import Acciones
+from evaluacion import NEUTRAL_SHA, evaluate, is_product, prediction, reference, totals
+from iniciar_operador import Acciones, check_github, execute, qualify_attempt
 from sesiones import turn
 from tratamientos import mensaje_operador
 
@@ -75,24 +76,104 @@ class OperacionTests(unittest.TestCase):
         observed = totals({"tests_status": {"FAIL_TO_PASS": {"success": ["available", "extra"]}}}, approved)
         self.assertEqual(observed, dict(f2p=1, f2p_total=2, p2p=0, p2p_total=1, resuelto=False))
 
-    def test_cerrar_avanza_entre_sesiones_y_rechaza_una_gate(self):
+    def test_cerrar_avanza_entre_sesiones_y_entrega_lista_para_calificar(self):
         def simulated():
-            action = yield {"mensaje": "Approval needed", "gate_pendiente": "S01"}
-            if action["accion"] == "cerrar":
-                action = yield {"mensaje": "Approval needed", "gate_pendiente": "S01"}
-            self.assertEqual(action["tipo"], "aprobación")
-            yield {"mensaje": "First session done"}
+            action = yield {"mensaje": "Approval needed for S01"}
+            self.assertEqual(action["accion"], "cerrar")
             yield {"mensaje": "Second session done"}
-            return False
+            return True
 
-        controller = Acciones(lambda: None, simulated())
+        listing = {"sesiones": ["one", "two"]}
+        controller = Acciones(lambda: None, simulated(), lambda: listing)
         self.assertEqual(controller("comprobar", {})[1]["estado"], "listo")
-        self.assertEqual(controller("iniciar", {})[1]["gate_pendiente"], "S01")
-        self.assertEqual(controller("cerrar", {})[1]["gate_pendiente"], "S01")
-        self.assertEqual(controller("responder", {"tipo": "aprobación", "sin_categoria": False})[1]["mensaje"],
-                         "First session done")
+        self.assertEqual(controller("iniciar", {})[1]["mensaje"], "Approval needed for S01")
         self.assertEqual(controller("cerrar", {})[1]["mensaje"], "Second session done")
-        self.assertEqual(controller("cerrar", {})[1]["estado"], "cerrado")
+        done, state = controller("cerrar", {})
+        self.assertTrue(done)
+        self.assertEqual(state, {"estado": "pendiente_calificacion", "tiempo_maximo": True, "lista": listing})
+        self.assertFalse(controller("cerrar", {})[0])
+        self.assertTrue(controller("calificar", {"completo": False, "motivo": "No hubo revisor."})[0])
+        self.assertEqual(controller.grade.decision, {"completo": False, "motivo": "No hubo revisor."})
+
+    def test_responder_transmite_el_nombre_opcional_de_la_gate(self):
+        request = {"tipo": "aprobación", "sin_categoria": False, "gate": "S07S08"}
+        def simulated():
+            self.assertEqual((yield {}), {"accion": "responder", **request})
+            return False
+        controller = Acciones(lambda: None, simulated(), dict)
+        controller("comprobar", {})
+        controller("iniciar", {})
+        self.assertTrue(controller("responder", request)[0])
+
+    def test_calificacion_en_sesion_nueva_conserva_el_intento(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "trazas").mkdir()
+            evidencia.write_json(folder / "entorno.json", {})
+            evidencia.write_json(folder / "intento-cerrado.json", {})
+            lista = {"sesiones": ["01-analisis"]}
+            process = {"completo": None, "motivo": None, "lista": lista, "tiempo_maximo": False}
+            item = {"process": process, "folder": folder}
+
+            def grade(run, operator_folder, handler, preparacion, *, lista):
+                self.assertEqual(lista, process["lista"])
+                self.assertEqual(operator_folder.name, "operador-calificacion-1")
+                self.assertTrue(handler("calificar", {"completo": True, "motivo": "Proceso hecho."})[0])
+                return {"sesion": "nueva"}
+
+            with patch("iniciar_operador.operador", side_effect=grade) as opener:
+                self.assertTrue(qualify_attempt("synthetic", item))
+                self.assertTrue(qualify_attempt("synthetic", item))
+            opener.assert_called_once()
+            published = evidencia.read_json(folder / "proceso.json")
+            self.assertEqual((published["lista"], published["sesion_calificadora"]), (lista, "nueva"))
+
+    def test_testing_de_sympy_es_producto_y_gh_requiere_sesion(self):
+        self.assertTrue(is_product("sympy/testing/pytest.py"))
+        self.assertFalse(is_product("sympy/testing/tests/test_fixture.py"))
+        with patch("iniciar_operador.shutil.which", return_value="gh"), \
+                patch("iniciar_operador.subprocess.run", return_value=Mock(returncode=1)) as auth:
+            with self.assertRaisesRegex(RuntimeError, "sesión de gh"):
+                check_github()
+        self.assertEqual(auth.call_args.args[0], ["gh", "auth", "status", "--hostname", "github.com"])
+
+    def test_no_repite_el_tratamiento_si_la_calificacion_sigue_pendiente(self):
+        with tempfile.TemporaryDirectory() as temp:
+            raw = Path(temp) / "synthetic" / "intento-1"
+            raw.mkdir(parents=True)
+            evidencia.write_json(raw / "intento-cerrado.json", {"statement": str(raw / "task.md")})
+            evidencia.write_json(raw / "proceso.json", {"completo": None, "lista": {}, "motivo": None})
+            with patch("iniciar_operador.HOME", Path(temp)), \
+                    patch("iniciar_operador.qualify_attempt", return_value=False) as qualify, \
+                    patch("iniciar_operador.attempt") as treatment, patch("iniciar_operador.evaluate") as evaluate_mock:
+                self.assertFalse(execute({"corrida": "synthetic"}, {}, None))
+            qualify.assert_called_once()
+            treatment.assert_not_called()
+            evaluate_mock.assert_not_called()
+
+    def test_tiempo_maximo_calificado_incompleto_no_abre_otro_intento(self):
+        with tempfile.TemporaryDirectory() as temp:
+            raw = Path(temp) / "synthetic" / "intento-1"
+            raw.mkdir(parents=True)
+            evidencia.write_json(raw / "intento-cerrado.json", {
+                "statement": str(raw / "task.md"), "commit": "abc", "duration": {"activo_ms": 1000},
+                "tokens": 12, "tokens_operador": 3,
+            })
+            evidencia.write_json(raw / "proceso.json", {"completo": None, "tiempo_maximo": True, "lista": {}})
+            case = {"corrida": "synthetic", "tarea": "piloto", "instance_id": "demo", "tratamiento": "core"}
+            def qualify(_run, record):
+                record["process"]["completo"] = False
+                return True
+            counts = dict(f2p=0, f2p_total=1, p2p=1, p2p_total=1)
+            with patch("iniciar_operador.HOME", Path(temp)), \
+                    patch("iniciar_operador.no_suspension", return_value=nullcontext()), \
+                    patch("iniciar_operador.qualify_attempt", side_effect=qualify), \
+                    patch("iniciar_operador.attempt") as treatment, \
+                    patch("iniciar_operador.evaluate", return_value=counts) as eval_mock, \
+                    patch("iniciar_operador.publish"):
+                self.assertTrue(execute(case, {}, None))
+            treatment.assert_not_called()
+            eval_mock.assert_called_once()
 
     def test_publicacion_de_dos_intentos_y_una_falla(self):
         with tempfile.TemporaryDirectory() as temp:

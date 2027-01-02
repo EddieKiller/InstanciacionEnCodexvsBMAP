@@ -2,30 +2,32 @@
 
 import gzip
 import json
-import re
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
-CORE_ROLES = ("Decomposer", "Architect", "Implementer", "Verifier", "SecurityAuditor")
-ROLE = re.compile(r"\b(Decomposer|Architect|Explorer|Implementer|Verifier|Security[ _]?Auditor)\b", re.I)
-REVIEWERS = {
-    "quick": re.compile(r"unmet requirements, invariants, OKR|\bquick (?:code )?review", re.I),
-    "blind-hunter": re.compile(r"blind.hunter|conduct a review of content", re.I),
-    "edge-case-hunter": re.compile(r"edge-case-hunter\.md|edge case hunter", re.I),
-    "verification-gap": re.compile(r"verification-gap\.md|verification gap reviewer", re.I),
-    "intent-alignment": re.compile(r"intent.alignment auditor", re.I),
-}
-IMPLEMENTER = re.compile(r"\bimplement(?:er|ation subagent)\b|\bimplement (?:the|this|only)\b", re.I)
-
-
-def records(path: Path) -> Iterable[dict]:
+def records(path: Path, notes=None) -> Iterable[dict]:
     opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt", encoding="utf-8-sig") as stream:
-        for line in stream:
-            if line.strip():
-                yield json.loads(line)
+    try:
+        with opener(path, "rb") as stream:
+            for number, raw in enumerate(stream, 1):
+                if not raw.strip():
+                    continue
+                try:
+                    row = json.loads(raw.decode("utf-8-sig"))
+                    if not isinstance(row, dict):
+                        raise ValueError("Se esperaba un objeto JSON")
+                except (ValueError, UnicodeError):
+                    if notes is None:
+                        raise
+                    notes.append(f"{path.name}, línea {number}: registro JSONL ilegible")
+                    continue
+                yield row
+    except OSError:
+        if notes is None:
+            raise
+        notes.append(f"{path.name}: registro no disponible")
 
 
 @dataclass(frozen=True)
@@ -47,14 +49,15 @@ class Tokens:
 
 
 class Sesion:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, notes=None):
         self.root = None
         self.tokens = {}
         self.turns = {}
         self.spawn = {}
         self.finished = set()
         self.roles = {}
-        for record in records(path):
+        self.notes = notes
+        for record in records(path, notes):
             row = record.get("payload", record)
             params = row.get("params", {})
             match row.get("method"):
@@ -71,8 +74,10 @@ class Sesion:
                     self.turns[params["threadId"], turn["id"]] = turn.get("durationMs")
                 case "item/completed":
                     self._collaboration(params["item"])
-        if self.root is None:
+        if self.root is None and notes is None:
             raise ValueError(f"Traza sin inicio de sesión: {path.name}")
+        if self.root is None and notes is not None:
+            notes.append(f"{path.name}: sin evento de inicio de sesión")
 
     def _collaboration(self, item):
         if item.get("type") != "collabAgentToolCall" or item.get("status") != "completed":
@@ -80,14 +85,18 @@ class Sesion:
         if item.get("tool") == "spawnAgent":
             for thread in item.get("receiverThreadIds", []):
                 self.spawn[thread] = (item.get("senderThreadId"), item.get("prompt") or "")
-        if item.get("tool") == "wait":
-            self.finished.update(thread for thread, state in item.get("agentsStates", {}).items()
-                                 if state.get("status") == "completed")
+        self.finished.update(thread for thread, state in item.get("agentsStates", {}).items()
+                             if state.get("status") == "completed")
 
     def participantes(self):
         return {thread: prompt for thread, (parent, prompt) in self.spawn.items()
                 if parent == self.root and thread != self.root and thread in self.finished
                 and thread in self.tokens}
+
+    def observaciones(self, extract):
+        return [{"hilo": thread, "hilo_padre": parent, "rol_nativo": self.roles.get(thread),
+                 "encargo": extract(prompt), "terminó": thread in self.finished}
+                for thread, (parent, prompt) in self.spawn.items()]
 
     def duracion_ms(self):
         durations = [value for (thread, _), value in self.turns.items() if thread == self.root]
@@ -96,47 +105,12 @@ class Sesion:
         return sum(durations)
 
     def filas(self, nombre):
-        if self.root not in self.tokens or self.spawn.keys() - self.tokens.keys():
-            raise ValueError("Faltan contadores nativos de una sesión o subagente")
+        missing = ({self.root} | self.spawn.keys()) - self.tokens.keys()
+        if missing:
+            if self.notes is None:
+                raise ValueError("Faltan contadores nativos de una sesión o subagente")
+            self.notes.append(f"{nombre}: faltan contadores nativos de {len(missing)} hilo(s)")
         for thread, counter in self.tokens.items():
             yield {"sesion": nombre, "hilo": thread,
                    "rol": self.roles.get(thread, "principal" if thread == self.root else "subagente"),
                    **asdict(counter)}
-
-
-def proceso_core(sesion, events):
-    roles = {}
-    for thread, prompt in sesion.participantes().items():
-        match = ROLE.search(sesion.roles.get(thread, prompt))
-        if match:
-            label = re.sub(r"[ _]", "", match.group(1)).casefold()
-            roles.setdefault(label, []).append(thread)
-    requested = set()
-    approved = set()
-    for event in events:
-        gate = event.get("gate", {})
-        name = gate.get("gate_id")
-        if event.get("event") == "GATE_REQUESTED" and gate.get("status") == "PENDING":
-            requested.add(name)
-            approved.discard(name)
-        if event.get("event") == "GATE_DECIDED" and name in requested and gate.get("status") == "APPROVED":
-            approved.add(name)
-    gates = {"S01": "S01" in approved, "S02": "S02" in approved,
-             "S07/S08": bool(approved & {"S07/S08", "S07S08"}) or {"S07", "S08"} <= approved}
-    agents = {role: roles.get(role.casefold(), []) for role in CORE_ROLES}
-    return {"completo": all(agents.values()) and all(gates.values()), "agentes": agents, "gates": gates}
-
-
-def proceso_build(sesion, plan: bool, *, completo: bool):
-    participants = sesion.participantes()
-    expected = set(REVIEWERS) - {"quick"} if completo else {"quick"}
-    reviews = {name: [] for name in sorted(expected)}
-    implementers = []
-    for thread, prompt in participants.items():
-        matches = [name for name, pattern in REVIEWERS.items() if pattern.search(prompt)]
-        if len(matches) == 1 and matches[0] in reviews:
-            reviews[matches[0]].append(thread)
-        if not matches and IMPLEMENTER.search(prompt):
-            implementers.append(thread)
-    finished = plan and all(reviews.values()) and (not completo or bool(implementers))
-    return {"completo": finished, "plan": plan, "implementadores": implementers, "revisores": reviews}

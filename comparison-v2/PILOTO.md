@@ -4,11 +4,13 @@ El bloque usa la instancia SymPy `test_inverse`, con Core-V1, BMAD completo y BM
 
 ## PowerShell
 
-Desde la raíz del repositorio en `preparacion-v2`, con Docker iniciado, Codex CLI 0.166.0 y FeatureBench 0.3.0 en `.venv`:
+Desde la raíz del repositorio en `preparacion-v2`, con Docker iniciado, Codex CLI 0.166.0, FeatureBench 0.3.0 en `.venv` y `gh` autenticado:
 
 ```powershell
 $py = Join-Path $PWD '.venv/Scripts/python.exe'
 $diag = Join-Path $env:LOCALAPPDATA 'experimento-v2/diagnostico-evaluador-sympy'
+gh auth status --hostname github.com
+if ($LASTEXITCODE -ne 0) { throw 'Se requiere una sesión de GitHub CLI' }
 docker build --network none --file comparison-v2/Dockerfile.piloto --tag experimento-v2-sympy:0.166.0 comparison-v2
 if ($LASTEXITCODE -ne 0) { throw 'Falló la construcción del ejecutor' }
 if (!(Test-Path -LiteralPath (Join-Path $diag 'diagnostico.json'))) {
@@ -30,4 +32,4 @@ Para abrir una sola corrida, reemplaza `--bloque piloto` por uno de estos identi
 - `v2-piloto-2-bmad-completo`
 - `v2-piloto-3-bmad-build`
 
-Si una falla técnica detiene el bloque, `--repetir-falla-tecnica` reanuda únicamente después de que el investigador autorice repetir. Las corridas publicadas se saltan al continuar un bloque.
+Al cerrar el intento, el operador califica la lista de observaciones antes de la evaluación. Si termina sin calificar, una sesión nueva recibe la misma lista. Si todavía queda pendiente, repetir el comando de lanzamiento solicita la calificación del intento guardado. Si una falla técnica detiene el bloque, `--repetir-falla-tecnica` reanuda únicamente después de que el investigador autorice repetir. Las corridas publicadas se saltan al continuar un bloque.

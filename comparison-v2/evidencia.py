@@ -120,9 +120,12 @@ def assemble(raw, destination, manifest, forbidden_file, bases):
                             ("entrada", "cache", "salida", "total")) for r in csv.DictReader(stream)}
             visible_traces = {p.stem for p in (target / "trazas").glob("*.json")}
             required_traces = {r.stem for r in (source / "trazas").glob("*.jsonl")}
+            reported_traces = {key[0] for key in reported}
             if ({key: row for key, row in reported.items() if key[0] in visible_traces} != token_rows
-                    or {key[0] for key in reported} != required_traces):
+                    or reported_traces - required_traces):
                 raise ValueError(f"La traza y tokens.csv no coinciden en {source.name}")
+            for name in required_traces - reported_traces:
+                gaps.setdefault(f"{source.name}/tokens/{name}", "La traza no contiene un contador nativo.")
     write_json(destination / "corrida.json", manifest)
     for path in destination.rglob("*"):
         if path.is_file():

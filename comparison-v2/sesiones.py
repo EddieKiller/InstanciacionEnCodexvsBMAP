@@ -134,22 +134,42 @@ def turn(connection, thread, text, *, handler=None, timeout=120):
                     "duration_ms": duration, "duration_source": source, "turn_id": turn_id}
 
 
-def specs():
+def specs(only_grade=False):
     descriptions = {
         "comprobar": "Pide al controlador la comprobación previa de esta corrida.",
         "iniciar": "Inicia la corrida y devuelve su próximo pedido o el estado de término.",
         "responder": "Clasifica el pedido actual y devuelve el próximo pedido o el estado de término.",
         "cerrar": "Cierra la sesión actual si terminó. El controlador abre la siguiente o confirma el cierre de la corrida.",
+        "calificar": "Registra si el trabajo de los agentes obligatorios se hizo y el motivo en una o dos frases.",
     }
     for name, description in descriptions.items():
-        properties = {"tipo": {"type": "string", "enum": list(TYPES)},
-                      "sin_categoria": {"type": "boolean"}} if name == "responder" else {}
+        if only_grade and name != "calificar":
+            continue
+        properties, required = {}, []
+        if name == "responder":
+            properties = {"tipo": {"type": "string", "enum": list(TYPES)}, "sin_categoria": {"type": "boolean"},
+                          "gate": {"type": "string", "description": "Nombre de la Gate de Core-V1 tal como aparece."}}
+            required = ["tipo", "sin_categoria"]
+        elif name == "calificar":
+            properties = {"completo": {"type": "boolean"}, "motivo": {"type": "string"}}
+            required = list(properties)
         yield {"type": "function", "name": name, "description": description,
                "inputSchema": {"type": "object", "properties": properties,
-                               "required": list(properties), "additionalProperties": False}}
+                               "required": required, "additionalProperties": False}}
 
 
-def operador(run_id, folder, action, preparacion):
+CRITERIOS = (
+    "Califica solo si se hizo el trabajo: Core-V1 requiere Decomposer, Architect, Implementer, Verifier y "
+    "SecurityAuditor en subagentes propios y las aprobaciones de especificación, plan y cierre. S07/S08, S07S08 "
+    "y S07 y S08 por separado representan el cierre. BMAD completo requiere documentos de análisis, producto, "
+    "arquitectura e historias y, por historia, un implementador en subagente y cuatro revisores. BMAD solo build "
+    "requiere plan y revisor, y puede implementar en la sesión principal. La redacción, nombres de documentos "
+    "o Gates, registros dañados y encargos resumidos no determinan si se hizo el trabajo. Usa calificar con "
+    "completo y motivo en una o dos frases. Termina después de calificar."
+)
+
+
+def operador(run_id, folder, action, preparacion, *, lista=None):
     work = folder / "operador-trabajo"
     work.mkdir()
     instructions = ROOT / "comparison-v2" / "OPERAR.md"
@@ -165,7 +185,8 @@ def operador(run_id, folder, action, preparacion):
         actual_profile(connection, MODELO_OPERADOR)
         result = start_thread(connection, {
             "cwd": str(work), "environments": [], "approvalPolicy": "never", "sandbox": "read-only",
-            "dynamicTools": list(specs()), "developerInstructions": instructions.read_text(encoding="utf-8"),
+            "dynamicTools": list(specs(only_grade=lista is not None)),
+            "developerInstructions": instructions.read_text(encoding="utf-8") + "\n\n" + CRITERIOS,
         }, MODELO_OPERADOR)
         thread = result["thread"]["id"]
         if not preparacion or thread == preparacion:
@@ -173,11 +194,14 @@ def operador(run_id, folder, action, preparacion):
         identity = {"sesion": thread, "modelo": result["model"], "esfuerzo": result["reasoningEffort"],
                     "sesion_preparacion": preparacion}
         (folder / "operador-identidad.json").write_text(json.dumps(identity) + "\n", encoding="utf-8")
-        result = turn(connection, thread,
-                      f"Identificador de corrida: {run_id}. Empieza con comprobar. Tras cada mensaje del "
-                      "tratamiento, clasifica el pedido con responder o usa cerrar si terminó. Si cerrar "
-                      "devuelve otro mensaje tienes una sesión siguiente. Continúa hasta estado cerrado.",
-                      handler=action, timeout=3 * 60 * 60)
+        prompt = f"Identificador de corrida: {run_id}. "
+        if lista is None:
+            prompt += ("Empieza con comprobar. Clasifica un pedido con responder, incluyendo el nombre de la Gate "
+                       "si apruebas una Gate de Core-V1. Usa cerrar si la sesión terminó y continúa si se abre otra. "
+                       "Al recibir la lista final, incluso por tiempo máximo, usa calificar y termina.")
+        else:
+            prompt += "Califica este intento con la siguiente lista de observaciones:\n" + json.dumps(lista, ensure_ascii=False)
+        result = turn(connection, thread, prompt, handler=action, timeout=3 * 60 * 60)
         if result["timeout"]:
             raise FallaTecnica("El operador no cerró su turno")
         return identity
