@@ -16,7 +16,14 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
 1. VERSIONES. Fija y comprueba: Codex CLI 0.166.0, gpt-5.6-luna medium para los tratamientos,
    gpt-6.2-sol medium para el operador, FeatureBench 0.3.0, dataset
    76b4a4566e04f4bcc13c35125d4f301791efa736 y BMAD 7.2.1 desde comparison/bmad/runtime.zip.
-   Red y búsqueda web desactivadas para los tratamientos, y un subagente a la vez.
+   Red y búsqueda web desactivadas para los tratamientos. max_depth = 1 en los tres.
+   Subagentes abiertos a la vez (max_concurrent_threads_per_session), según el tratamiento:
+     Core-V1: 1, igual que en el primer experimento. Sus instrucciones citan ese valor.
+     BMAD completo: 5. Son el implementador, que BMAD deja abierto para pedirle correcciones, y los
+     cuatro revisores, que lanza juntos.
+     BMAD solo build: 5. Es la misma configuración que BMAD completo. Usa como máximo dos.
+   Un subagente que terminó sigue contando hasta que se cierra. Antes del piloto, comprueba en una
+   sesión neutra que se pueden tener cinco abiertos a la vez con la configuración de BMAD.
 
 2. OPERADOR. El agente que corre las tareas es gpt-6.2-sol medium y es distinto de ti. Usa una sesión
    nueva de Codex por corrida, sin tu historial y con otro CODEX_HOME.
@@ -36,8 +43,15 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
 
 3. CORE-V1. Entrega las mismas instrucciones siempre por AGENTS.md y por developerInstructions.
    Incluye desde la primera corrida la nota «Linux publication note» que se agregó en T3-2.
-   Ante S01, S02 y S07/S08 envía approve con la Gate, los documentos y sus hashes. Registra como
-   actor «gpt-6.2-sol medium, por delegación del investigador».
+   No cambies AGENTS.md. La decisión humana que exige es la del investigador, que aprueba de antemano
+   las tres Gates y delega su envío. Está escrita en DISENO.md, sección «Delegación de las Gates».
+   Ante S01, S02 y S07/S08 envía este texto, con la Gate y las revisiones que Core-V1 pidió revisar:
+     approve. <Gate> APROBADO por delegacion expresa de EquipoDeDesarrollo a su operador externo.
+     Revisiones: <documentos, revisión y sha256>. Continua.
+   Salvo la primera palabra, es el texto del primer experimento. Las seis ejecuciones válidas lo
+   aceptaron en todas sus Gates. Envíalo solo si la Gate está pendiente y los hashes coinciden.
+   En el registro del controlador escribe authorizing_actor = EquipoDeDesarrollo, executed_by =
+   gpt-6.2-sol medium y personal_review = false. Así queda claro que nadie revisó el documento.
 
 4. BMAD COMPLETO. Solo en este tratamiento, en _bmad/custom/bmad-build.toml escribe:
      [workflow]

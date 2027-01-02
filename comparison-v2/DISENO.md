@@ -94,7 +94,9 @@ Las reglas las comprueba el revisor de tareas, que no participa en las ejecucion
 
 ## Tratamientos
 
-Los tres tratamientos usan Codex CLI 0.166.0, `gpt-5.6-luna` con razonamiento medio, un subagente a la vez, sin red ni búsqueda web. Reciben el mismo enunciado y parten de la misma copia del código.
+Los tres tratamientos usan Codex CLI 0.166.0, `gpt-5.6-luna` con razonamiento medio, sin red ni búsqueda web. Reciben el mismo enunciado y parten de la misma copia del código.
+
+**Subagentes abiertos a la vez.** Core-V1 usa 1, porque sus instrucciones ordenan trabajar con un especialista por vez. Los dos BMAD usan un máximo de 5: el que implementa y los cuatro revisores, que BMAD lanza juntos. El límite forma parte de cómo trabaja cada sistema. Con un máximo de 1, BMAD completo no podría hacer su revisión como está definida.
 
 **Core-V1.** Se mantiene igual que en el primer experimento. Su orquestador reparte el trabajo entre los agentes de descomposición, arquitectura, exploración, implementación, verificación y seguridad.
 
@@ -103,7 +105,7 @@ Los tres tratamientos usan Codex CLI 0.166.0, `gpt-5.6-luna` con razonamiento me
 - La ruta es automática. Si estima más de 100 líneas, un subagente implementa. Si no, implementa la misma sesión.
 - La revisión es rápida, con un solo revisor.
 
-Hay dos ajustes respecto al primer experimento, iguales para los dos tratamientos de BMAD. El operador usa las respuestas fijas de este diseño, y el mensaje inicial autoriza los subagentes. Antes, dos de las seis ejecuciones de BMAD terminaron sin un agente revisor.
+Hay tres ajustes respecto al primer experimento, iguales para los dos tratamientos de BMAD. El operador usa las respuestas fijas de este diseño, el mensaje inicial autoriza los subagentes y el máximo de subagentes abiertos sube de 1 a 5. Antes, dos de las seis ejecuciones de BMAD terminaron sin un agente revisor.
 
 **BMAD completo.** BMAD no llama por su cuenta a los agentes de análisis, producto y arquitectura: el usuario debe abrir cada uno en una conversación nueva. Por eso no aparecieron en el primer experimento, y aprobar más Gates no lo habría cambiado.
 
@@ -151,6 +153,8 @@ El operador no revisa la calidad ni aporta ideas. Solo elige la respuesta fijada
 | S07/S08 | Informe de seguridad, cambio de código y registro de ejecución | `approve` |
 
 El controlador, que es el programa que envía las respuestas, agrega a cada `approve` el nombre de la Gate y las revisiones exactas de los documentos. Core-V1 necesita esos datos para saber qué se aprobó.
+
+**Delegación de las Gates.** Core-V1 exige una decisión humana para cada Gate. El investigador, identificado como `EquipoDeDesarrollo`, aprueba de antemano S01, S02 y S07/S08 en todas las ejecuciones y delega su envío en el operador. El mensaje lo dice de forma expresa. El registro guarda quién autorizó, quién envió la respuesta y que no hubo revisión personal. Es el mismo mecanismo del primer experimento.
 
 ### BMAD
 
@@ -231,4 +235,4 @@ Estos hallazgos explican los casos revisados. No se usan para afirmar que un tra
 - Los agentes pueden conocer los repositorios públicos por su entrenamiento. Afecta a los tres tratamientos.
 - El resultado principal describe a cada sistema cuando completa su proceso. No describe lo que pasa en cada uso, y por eso se informa junto con el primer intento.
 - Ocho tareas de Python y un solo modelo no permiten generalizar a otros lenguajes o modelos.
-- El límite de un subagente a la vez puede alargar más al sistema que use más agentes.
+- Core-V1 trabaja con un subagente por vez y BMAD puede tener varios. Parte de la diferencia en duración puede venir de ahí. Los tokens se suman igual en todos los casos.
