@@ -32,8 +32,13 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    comparison-v2/OPERAR.md, que ya está escrito. No lo cambies.
    Agrega la opción --bloque, que corre en orden las corridas pendientes de una tarea. Abre una sesión
    nueva de operador para cada intento y se detiene si hay una falla técnica o si no alcanza la cuota.
-   El operador usa cuatro acciones del controlador: comprobar, iniciar, responder y cerrar.
+   El operador usa cinco acciones del controlador: comprobar, iniciar, responder, cerrar y calificar.
    Al responder entrega el tipo de pedido y el controlador envía el texto literal al tratamiento.
+   Cada vez que termina un turno del tratamiento, el controlador entrega al operador el último mensaje
+   completo, sin bloques de código. El operador decide si es un pedido o un término. No lo decidas con
+   una búsqueda de signos de pregunta o frases: BMAD suele pedir una decisión con una lista de opciones.
+   Con cerrar termina la sesión actual. Si faltan sesiones del intento, el controlador abre la
+   siguiente. El controlador no rechaza el cierre: decide el operador.
    El operador no ve el código, la evaluación, la solución ni otras corridas. Tampoco puede modificar
    el controlador o los tratamientos. La evaluación y la publicación ocurren después del cierre, sin
    mostrarle el resultado.
@@ -45,11 +50,15 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    Incluye desde la primera corrida la nota «Linux publication note» que se agregó en T3-2.
    No cambies AGENTS.md. La decisión humana que exige es la del investigador, que aprueba de antemano
    las tres Gates y delega su envío. Está escrita en DISENO.md, sección «Delegación de las Gates».
-   Ante S01, S02 y S07/S08 envía este texto, con la Gate y las revisiones que Core-V1 pidió revisar:
+   Ante una Gate, el operador elige aprobación y escribe el nombre de la Gate tal como lo puso Core-V1.
+   El controlador envía este texto:
      approve. <Gate> APROBADO por delegacion expresa de EquipoDeDesarrollo a su operador externo.
      Revisiones: <documentos, revisión y sha256>. Continua.
-   Salvo la primera palabra, es el texto del primer experimento. Las seis ejecuciones válidas lo
-   aceptaron en todas sus Gates. Envíalo solo si la Gate está pendiente y los hashes coinciden.
+   Salvo la primera palabra, es el texto del primer experimento. Toma las revisiones de los registros de
+   Core-V1. Si no las puede leer o no calzan, escribe en su lugar «las publicadas para esta Gate» y
+   anota el motivo.
+   El controlador nunca detiene una corrida por lo que escribió Core-V1: ni por el nombre de la Gate, ni
+   por un JSONL dañado, ni por un documento sin registrar o con otro hash. Solo lo anota.
    En el registro del controlador escribe authorizing_actor = EquipoDeDesarrollo, executed_by =
    gpt-6.2-sol medium y personal_review = false. Así queda claro que nadie revisó el documento.
 
@@ -68,7 +77,7 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    Termina cada entrada con: You may use subagents whenever your workflow asks for them.
    Al cerrar cada paso comprueba que exista su documento. Si falta, envía una vez: The expected
    document is missing. Complete this step and continue. Si sigue faltando, continúa con
-   lo que haya. El intento queda con agentes omitidos y se aplica el punto 7B.
+   lo que haya. El operador lo considera al calificar el proceso, punto 7B.
    Si una historia queda en built y la siguiente exige done, el controlador la marca y lo registra.
    Conserva el lanzador bmad-uv: algunos proyectos fijan otra versión de uv.
 
@@ -91,29 +100,54 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    todas las sesiones de BMAD. Guarda aparte los tokens del operador de esa corrida.
    Duración activa: suma de durationMs de los turnos de las sesiones principales, sin contar los
    subagentes otra vez. Guarda también el tiempo de reloj y el de espera del operador.
+   Al llegar al tiempo máximo, interrumpe el turno, espera su cierre y cuenta también ese tiempo. Si la
+   traza no trae durationMs, usa el medido por el controlador y márcalo.
    Verifica la suma con una prueba automática.
 
 7. RESULTADO. Exporta solo archivos de producto. Excluye pruebas creadas por agentes, .agents, _bmad,
    _bmad-output y artefactos de Core-V1. Usa la misma regla en los tres tratamientos. Al llegar al tiempo
    máximo, detén la sesión y evalúa el código existente.
+   SIN CÓDIGO. FeatureBench 0.3.0 rechaza un parche vacío sin correr las pruebas. Si product.patch está
+   vacío, entrega al evaluador este parche neutro, que solo agrega un archivo de texto en la raíz:
+     diff --git a/EVALUACION_SIN_CAMBIOS.txt b/EVALUACION_SIN_CAMBIOS.txt
+     new file mode 100644
+     --- /dev/null
+     +++ b/EVALUACION_SIN_CAMBIOS.txt
+     @@ -0,0 +1 @@
+     +The treatment left no product changes.
+   Escríbelo sin la sangría, con saltos LF y uno al final. Su sha256 es
+   fc5b5c5cf3480c8e2e3e36933326d68013c42d253fcdbfc300873507d4ad56c8.
+   No cambies FeatureBench. Publica product.patch vacío y marca sin_cambios = true en resultado.json,
+   con el sha256 del parche neutro. Un parche con código que no se puede aplicar es un error de
+   exportación: corrige la exportación y evalúa otra vez el mismo intento.
+   CONTEOS. El total de F2P y de P2P es fijo por tarea: las pruebas que aprueba la solución de
+   referencia. No uses el total del informe de cada intento. FeatureBench solo cuenta las pruebas que
+   aparecen en la salida, y si un archivo de pruebas no se puede importar, el total baja. Una prueba de
+   la referencia que no aparece como aprobada cuenta como no aprobada. Guarda la lista de nombres en
+   privado y publica solo los conteos.
+   Prueba ambas reglas con SymPy test_inverse: evalúa la solución de referencia y el parche neutro. El
+   segundo debe correr las pruebas y usar los mismos totales. Esto no es una corrida del piloto.
 
-7B. PROCESO COMPLETO. Al cerrar un intento y antes de evaluarlo, comprueba en la traza si participaron
-   los agentes obligatorios. Hazlo con un programa, no con el criterio de un agente.
-     Core-V1: Decomposer, Architect, Implementer, Verifier y SecurityAuditor en hilos propios, y las
-     Gates S01, S02 y S07/S08.
-     BMAD completo: un documento por agente de planificación, y por historia un subagente que
-     implementa y cuatro revisores.
-     BMAD solo build: plan y revisor ejecutado. La ruta oneshot es válida.
-   Si faltó algo, guarda el intento con motivo «agentes omitidos» y abre otro desde cero: misma
-   entrada, contenedor, configuración y sesión de operador nuevos. No le digas al tratamiento ni al
-   operador qué ocurrió. El máximo es de 3 intentos por corrida. Una falla técnica no cuenta como
-   intento. Llegar al tiempo máximo no abre otro intento.
+7B. PROCESO COMPLETO. Lo decide el operador, no un programa. Cuando no quedan sesiones, el controlador le
+   muestra una lista sin evaluar nada: sesiones, subagentes abiertos con las primeras líneas de su
+   encargo y si terminaron, nombres de los documentos creados, aprobaciones enviadas y anotaciones del
+   punto 3. Sin código, sin resultados y sin decir qué falta.
+   El operador usa calificar con dos datos: completo (sí o no) y motivo, en una o dos frases. Los
+   criterios están en OPERAR.md. El controlador guarda la lista, la decisión y el motivo en
+   proceso.json y no los corrige. La decisión queda cerrada antes de evaluar el código.
+   Si responde que no, guarda el intento y abre otro desde cero: misma entrada, contenedor,
+   configuración y sesión de operador nuevos. No le digas al tratamiento ni al operador nuevo qué
+   ocurrió. El máximo es de 3 intentos por corrida. Una falla técnica no cuenta como intento. Solo es
+   falla técnica la que es ajena al tratamiento: cuota, red, Docker, suspensión o error del controlador.
+   Llegar al tiempo máximo no abre otro intento. El operador califica igual lo que alcanzó a ocurrir.
+   Si el operador termina sin calificar, conserva el intento y pide la calificación a una sesión nueva de
+   operador, con la misma lista. No repitas el tratamiento por eso.
    Marca como principal el primer intento completo. Si no hay ninguno, marca el primero como
    «proceso no logrado». Evalúa todos los intentos cuando la corrida esté cerrada, nunca entre
    intentos. Guarda tokens y duración de cada uno y el total de la corrida.
-   Prueba el programa con las trazas del primer experimento: debe rechazar
-   T1-3-core-20261221-212228 y T2-1-core-20261222-104814, y aceptar las seis ejecuciones válidas de
-   Core-V1. Si no coincide, informa la diferencia antes de seguir.
+   Prueba la lista con las trazas del primer experimento. Las seis ejecuciones válidas de Core-V1 deben
+   mostrar sus cinco agentes. T1-3-core-20261221-212228 y T2-1-core-20261222-104814 no deben mostrar
+   ninguno. T1-2-bmad-20261221-211921 y T2-3-bmad-20261222-104955 deben mostrar su revisor.
 
 8. EVIDENCIA. Sigue comparison-v2/EVIDENCIA.md para carpetas, nombres, ramas y comprobaciones. El
    controlador debe publicar cada corrida al cerrarla, sin intervención del operador. Prueba la

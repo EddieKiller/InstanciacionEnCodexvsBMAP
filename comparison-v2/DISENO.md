@@ -43,6 +43,8 @@ Las otras dos miradas se usan como apoyo. La descriptiva informa el tamaño de c
 
 También se informan, sin prueba estadística: los tokens sin caché más la salida, el tiempo total de reloj, las tareas resueltas por completo, los tokens del operador y cuántas ejecuciones completaron su proceso.
 
+El total de F2P y de P2P es fijo para cada tarea: son las pruebas que aprueba la solución de referencia. Una prueba que no llega a ejecutarse cuenta como no aprobada.
+
 **Hipótesis.** En cada caso, la hipótesis nula dice que no hay diferencia y la alternativa dice que sí la hay. No anticipan cuál tratamiento es mejor. Cada una se prueba en las dos comparaciones: Core-V1 con BMAD completo, y BMAD completo con BMAD solo `build`.
 
 - **H1:** proporción de F2P aprobadas. Es la principal.
@@ -152,7 +154,7 @@ El operador no revisa la calidad ni aporta ideas. Solo elige la respuesta fijada
 | S02 | Especificación y plan técnico | `approve` |
 | S07/S08 | Informe de seguridad, cambio de código y registro de ejecución | `approve` |
 
-El controlador, que es el programa que envía las respuestas, agrega a cada `approve` el nombre de la Gate y las revisiones exactas de los documentos. Core-V1 necesita esos datos para saber qué se aprobó.
+El operador reconoce la Gate aunque Core-V1 la escriba de otra forma, por ejemplo `S07S08`. El controlador, que es el programa que envía las respuestas, agrega a cada `approve` el nombre que usó Core-V1 y las revisiones de los documentos. Si no puede leerlas, envía la aprobación igual y lo anota. En el primer experimento, cuatro de los siete intentos descartados se perdieron porque el controlador rechazó un registro mal escrito.
 
 **Delegación de las Gates.** Core-V1 exige una decisión humana para cada Gate. El investigador, identificado como `EquipoDeDesarrollo`, aprueba de antemano S01, S02 y S07/S08 en todas las ejecuciones y delega su envío en el operador. El mensaje lo dice de forma expresa. El registro guarda quién autorizó, quién envió la respuesta y que no hubo revisión personal. Es el mismo mecanismo del primer experimento.
 
@@ -183,13 +185,13 @@ Por cada respuesta se guarda la hora, el agente, el pedido, el tipo elegido y el
 
 **Cuándo se repite una ejecución.** Por una falla ajena al tratamiento (cuota agotada, red, Docker, suspensión del equipo, error del controlador o contaminación) o porque el sistema se saltó sus agentes, con la regla de más abajo. Se decide antes de evaluar el código y el intento se conserva.
 
-**Cuándo no se repite.** Si un sistema llega al tiempo máximo o falla por su cuenta después de usar sus agentes, eso es parte de su resultado. Se evalúa el código que exista. Si no hay código, se evalúa la copia sin cambios.
+**Cuándo no se repite.** Si un sistema llega al tiempo máximo o falla por su cuenta después de usar sus agentes, eso es parte de su resultado. Se evalúa el código que exista. Si no hay código, se evalúa la copia sin cambios. FeatureBench no corre las pruebas con un parche vacío, así que en ese caso recibe uno neutro que solo agrega un archivo de texto sin efecto.
 
 ### Si un sistema se salta sus agentes
 
 El resultado principal usa ejecuciones con el proceso completo, porque interesa comparar los sistemas trabajando con todos sus agentes. Los intentos que se los saltan también se evalúan y se informan. No son otro tratamiento, porque nadie los asigna: ocurren durante la ejecución.
 
-1. Al cerrar un intento, el controlador revisa en la traza si participaron los agentes obligatorios. Lo decide antes de evaluar el código.
+1. Al cerrar un intento, el operador decide si el proceso fue completo. El controlador le muestra las sesiones, los subagentes, los documentos y las aprobaciones, sin opinar. El operador escribe su motivo antes de que se evalúe el código.
 2. Si faltó alguno, guarda el intento y abre otro desde cero, con la misma entrada y sin avisar al sistema lo que ocurrió.
 3. El primer intento completo es el que vale para el resultado principal. No se elige el que aprobó más pruebas.
 4. Hay un máximo de 3 intentos por ejecución. Si ninguno se completa, se usa el primero y se marca «proceso no logrado».
@@ -211,7 +213,7 @@ Con esos datos se informan tres resultados:
 
 Esto importa porque en el primer experimento Core-V1 implementó sin sus agentes en 2 de sus 12 intentos. En pandas, ese intento aprobó 13 de 14 F2P con 2 millones de tokens. Las dos ejecuciones completas aprobaron 12 de 14 con 7 y 10 millones. Si solo se informaran las completas, ese dato se perdería.
 
-Para no perder ejecuciones por formato, el controlador puede enviar hasta dos veces un aviso fijo: `The last output could not be read. Fix its format and continue.` Vale para los tres tratamientos y queda registrado.
+El operador mira si el trabajo se hizo, no cómo se escribió. El nombre de una Gate, un registro dañado o un encargo resumido no hacen incompleto un intento, y el controlador no detiene una ejecución por eso. Su decisión y su motivo quedan en la evidencia, para que otra persona los pueda revisar con la traza.
 
 **Análisis de F2P y P2P.** Cada comparación usa solo sus dos tratamientos. En cada tarea se restan sus promedios, y luego se promedian las 8 diferencias. El valor p se obtiene con un test de permutación: se intercambian las etiquetas de los dos tratamientos dentro de cada tarea y se cuenta cuántas veces aparece una diferencia igual o mayor. Hay 6 formas por tarea y 1.679.616 en total, por lo que se pueden recorrer todas.
 
@@ -231,6 +233,7 @@ Estos hallazgos explican los casos revisados. No se usan para afirmar que un tra
 ## Límites
 
 - La aprobación automática no detecta errores en los documentos. Los resultados no representan un equipo con revisión humana.
+- El operador decide si un proceso fue completo, y su criterio puede variar entre ejecuciones. Por eso usa criterios escritos, decide antes de conocer las pruebas y deja su motivo.
 - Las tareas miden pruebas aprobadas. No miden mantenibilidad ni calidad de los documentos.
 - Los agentes pueden conocer los repositorios públicos por su entrenamiento. Afecta a los tres tratamientos.
 - El resultado principal describe a cada sistema cuando completa su proceso. No describe lo que pasa en cada uso, y por eso se informa junto con el primer intento.
