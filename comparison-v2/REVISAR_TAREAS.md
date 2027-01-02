@@ -18,7 +18,8 @@ Orchestrator ni abras sus especialistas.
    tengan una tarea aceptada.
 
 4. REGLAS. Comprueba en cada candidata, con fb eval 0.3.0 y la imagen oficial:
-   a. La solución de referencia aprueba todas las F2P y P2P.
+   a. La solución de referencia aprueba todas las F2P y P2P. Guarda en la carpeta privada la lista de
+      pruebas aprobadas. Sus conteos son los totales fijos de la tarea, también en la regla b.
    b. La solución recortada a los archivos que nombra el enunciado aprueba todas las F2P.
    c. Como máximo el 10 % de las F2P exige una frase exacta que el enunciado no entrega. Cuenta la prueba
       solo si fallaría con una solución correcta que use otra redacción.

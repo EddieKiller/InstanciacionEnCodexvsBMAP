@@ -34,6 +34,11 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    nueva de operador para cada intento y se detiene si hay una falla técnica o si no alcanza la cuota.
    El operador usa cuatro acciones del controlador: comprobar, iniciar, responder y cerrar.
    Al responder entrega el tipo de pedido y el controlador envía el texto literal al tratamiento.
+   Cada vez que termina un turno del tratamiento, el controlador entrega al operador el último mensaje
+   completo, sin bloques de código. El operador decide si es un pedido o un término. No lo decidas con
+   una búsqueda de signos de pregunta o frases: BMAD suele pedir una decisión con una lista de opciones.
+   Con cerrar termina la sesión actual. Si faltan sesiones del intento, el controlador abre la
+   siguiente. Si hay una Gate pendiente, rechaza cerrar y vuelve a mostrar el pedido.
    El operador no ve el código, la evaluación, la solución ni otras corridas. Tampoco puede modificar
    el controlador o los tratamientos. La evaluación y la publicación ocurren después del cierre, sin
    mostrarle el resultado.
@@ -91,11 +96,33 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    todas las sesiones de BMAD. Guarda aparte los tokens del operador de esa corrida.
    Duración activa: suma de durationMs de los turnos de las sesiones principales, sin contar los
    subagentes otra vez. Guarda también el tiempo de reloj y el de espera del operador.
+   Al llegar al tiempo máximo, interrumpe el turno, espera su cierre y cuenta también ese tiempo. Si la
+   traza no trae durationMs, usa el medido por el controlador y márcalo.
    Verifica la suma con una prueba automática.
 
 7. RESULTADO. Exporta solo archivos de producto. Excluye pruebas creadas por agentes, .agents, _bmad,
    _bmad-output y artefactos de Core-V1. Usa la misma regla en los tres tratamientos. Al llegar al tiempo
    máximo, detén la sesión y evalúa el código existente.
+   SIN CÓDIGO. FeatureBench 0.3.0 rechaza un parche vacío sin correr las pruebas. Si product.patch está
+   vacío, entrega al evaluador este parche neutro, que solo agrega un archivo de texto en la raíz:
+     diff --git a/EVALUACION_SIN_CAMBIOS.txt b/EVALUACION_SIN_CAMBIOS.txt
+     new file mode 100644
+     --- /dev/null
+     +++ b/EVALUACION_SIN_CAMBIOS.txt
+     @@ -0,0 +1 @@
+     +The treatment left no product changes.
+   Escríbelo sin la sangría, con saltos LF y uno al final. Su sha256 es
+   fc5b5c5cf3480c8e2e3e36933326d68013c42d253fcdbfc300873507d4ad56c8.
+   No cambies FeatureBench. Publica product.patch vacío y marca sin_cambios = true en resultado.json,
+   con el sha256 del parche neutro. Un parche con código que no se puede aplicar es un error de
+   exportación: corrige la exportación y evalúa otra vez el mismo intento.
+   CONTEOS. El total de F2P y de P2P es fijo por tarea: las pruebas que aprueba la solución de
+   referencia. No uses el total del informe de cada intento. FeatureBench solo cuenta las pruebas que
+   aparecen en la salida, y si un archivo de pruebas no se puede importar, el total baja. Una prueba de
+   la referencia que no aparece como aprobada cuenta como no aprobada. Guarda la lista de nombres en
+   privado y publica solo los conteos.
+   Prueba ambas reglas con SymPy test_inverse: evalúa la solución de referencia y el parche neutro. El
+   segundo debe correr las pruebas y usar los mismos totales. Esto no es una corrida del piloto.
 
 7B. PROCESO COMPLETO. Al cerrar un intento y antes de evaluarlo, comprueba en la traza si participaron
    los agentes obligatorios. Hazlo con un programa, no con el criterio de un agente.

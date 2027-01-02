@@ -43,6 +43,8 @@ Las otras dos miradas se usan como apoyo. La descriptiva informa el tamaño de c
 
 También se informan, sin prueba estadística: los tokens sin caché más la salida, el tiempo total de reloj, las tareas resueltas por completo, los tokens del operador y cuántas ejecuciones completaron su proceso.
 
+El total de F2P y de P2P es fijo para cada tarea: son las pruebas que aprueba la solución de referencia. Una prueba que no llega a ejecutarse cuenta como no aprobada.
+
 **Hipótesis.** En cada caso, la hipótesis nula dice que no hay diferencia y la alternativa dice que sí la hay. No anticipan cuál tratamiento es mejor. Cada una se prueba en las dos comparaciones: Core-V1 con BMAD completo, y BMAD completo con BMAD solo `build`.
 
 - **H1:** proporción de F2P aprobadas. Es la principal.
@@ -183,7 +185,7 @@ Por cada respuesta se guarda la hora, el agente, el pedido, el tipo elegido y el
 
 **Cuándo se repite una ejecución.** Por una falla ajena al tratamiento (cuota agotada, red, Docker, suspensión del equipo, error del controlador o contaminación) o porque el sistema se saltó sus agentes, con la regla de más abajo. Se decide antes de evaluar el código y el intento se conserva.
 
-**Cuándo no se repite.** Si un sistema llega al tiempo máximo o falla por su cuenta después de usar sus agentes, eso es parte de su resultado. Se evalúa el código que exista. Si no hay código, se evalúa la copia sin cambios.
+**Cuándo no se repite.** Si un sistema llega al tiempo máximo o falla por su cuenta después de usar sus agentes, eso es parte de su resultado. Se evalúa el código que exista. Si no hay código, se evalúa la copia sin cambios. FeatureBench no corre las pruebas con un parche vacío, así que en ese caso recibe uno neutro que solo agrega un archivo de texto sin efecto.
 
 ### Si un sistema se salta sus agentes
 

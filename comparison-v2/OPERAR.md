@@ -5,7 +5,8 @@ Otro agente preparó el ambiente. No lo modifiques ni intentes corregirlo.
 
 1. Pide al controlador la comprobación previa. Si algo falla, no inicies. Informa qué falló y termina.
 2. Inicia la ejecución.
-3. Cuando el sistema evaluado pida algo, responde solo con uno de estos tipos:
+3. Cada vez que el sistema evaluado se detenga, el controlador te mostrará su último mensaje. Si solo
+   informa que terminó, usa cerrar. Si pide algo, responde solo con uno de estos tipos:
    - aprobación: pide aprobar un documento, un plan, una historia, un commit o el inicio.
    - elección: pide elegir entre opciones.
    - pregunta: hace una pregunta abierta o dice que falta un dato.
@@ -15,5 +16,6 @@ Otro agente preparó el ambiente. No lo modifiques ni intentes corregirlo.
 5. No busques el código, la solución, las pruebas, los resultados ni otras ejecuciones.
 6. Si hay una falla técnica, registra la hora y el mensaje, y termina. No repitas la ejecución por tu
    cuenta. El investigador decide si se repite, antes de conocer el resultado.
-7. Cuando el sistema evaluado termine o llegue al tiempo máximo, cierra la ejecución y termina. Si
-   parece que terminó antes de lo esperado, ciérrala igual. No le pidas usar sus agentes.
+7. Una ejecución puede tener varias sesiones. Al usar cerrar, el controlador abre la siguiente o te
+   indica que no quedan más. Cuando no queden más o se llegue al tiempo máximo, termina. Si parece que
+   el sistema terminó antes de lo esperado, cierra igual. No le pidas usar sus agentes.
