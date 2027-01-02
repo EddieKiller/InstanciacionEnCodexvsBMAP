@@ -53,7 +53,7 @@ Cada `intento-N/` contiene:
 | `trazas/` | Trazas saneadas, con tres archivos por sesión |
 | `documentos/` | Documentos que produjo el sistema: plan, requisitos, diseño, historias, informes |
 | `respuestas-operador.csv` | Hora, agente, pedido, tipo elegido y texto enviado |
-| `proceso.json` | Agentes obligatorios, cuáles participaron y si el proceso está completo |
+| `proceso.json` | Lista de sesiones, subagentes, documentos y aprobaciones, y la decisión del operador con su motivo |
 | `tokens.csv` | Una fila por hilo: rol, entrada, entrada en caché, salida y total |
 | `duracion.json` | Tiempo activo, tiempo de reloj y espera del operador |
 | `config.toml` y `herramientas.json` | Configuración efectiva y herramientas disponibles al iniciar |
