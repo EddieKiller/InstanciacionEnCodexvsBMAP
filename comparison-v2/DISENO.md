@@ -213,7 +213,7 @@ Con esos datos se informan tres resultados:
 
 Esto importa porque en el primer experimento Core-V1 implementó sin sus agentes en 2 de sus 12 intentos. En pandas, ese intento aprobó 13 de 14 F2P con 2 millones de tokens. Las dos ejecuciones completas aprobaron 12 de 14 con 7 y 10 millones. Si solo se informaran las completas, ese dato se perdería.
 
-Para no perder ejecuciones por formato, el controlador puede enviar hasta dos veces un aviso fijo: `The last output could not be read. Fix its format and continue.` Vale para los tres tratamientos y queda registrado.
+Para no perder ejecuciones por formato, el controlador puede enviar hasta dos veces un aviso fijo: `The last output could not be read. Fix its format and continue.` Vale para los tres tratamientos y queda registrado. Si el formato sigue ilegible, el intento se cierra como incompleto y cuenta entre los 3, con sus tokens y su duración. No es una falla técnica, porque el error es del sistema evaluado.
 
 **Análisis de F2P y P2P.** Cada comparación usa solo sus dos tratamientos. En cada tarea se restan sus promedios, y luego se promedian las 8 diferencias. El valor p se obtiene con un test de permutación: se intercambian las etiquetas de los dos tratamientos dentro de cada tarea y se cuenta cuántas veces aparece una diferencia igual o mayor. Hay 6 formas por tarea y 1.679.616 en total, por lo que se pueden recorrer todas.
 

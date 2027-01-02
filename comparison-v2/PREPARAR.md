@@ -55,6 +55,15 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
      Revisiones: <documentos, revisión y sha256>. Continua.
    Salvo la primera palabra, es el texto del primer experimento. Las seis ejecuciones válidas lo
    aceptaron en todas sus Gates. Envíalo solo si la Gate está pendiente y los hashes coinciden.
+   Core-V1 escribe S07/S08 de varias formas: S07/S08, S07S08, o S07 y S08 por separado. Acéptalas todas
+   y responde con el nombre que usó.
+   Si sus registros no se pueden leer, o los documentos de la Gate no se pueden confirmar, no es una
+   falla técnica: lo escribió el tratamiento. Una línea dañada que no afecta a la Gate se anota y se
+   ignora al leer. Si afecta a la Gate, el controlador envía el aviso de formato de DISENO.md, hasta dos
+   veces por intento:
+     The last output could not be read. Fix its format and continue.
+   Si después sigue ilegible, cierra el intento con motivo «registro ilegible». Cuenta entre los 3
+   intentos, con sus tokens y su duración, y se evalúa como los demás. No corrijas los archivos de Core-V1.
    En el registro del controlador escribe authorizing_actor = EquipoDeDesarrollo, executed_by =
    gpt-6.2-sol medium y personal_review = false. Así queda claro que nadie revisó el documento.
 
@@ -141,6 +150,8 @@ publicar_trazas.py desde comparison. Si uno necesita cambios, copia ese archivo 
    Prueba el programa con las trazas del primer experimento: debe rechazar
    T1-3-core-20261221-212228 y T2-1-core-20261222-104814, y aceptar las seis ejecuciones válidas de
    Core-V1. Si no coincide, informa la diferencia antes de seguir.
+   Debe reconocer también el revisor de BMAD en T1-2-bmad-20261221-211921 y T2-3-bmad-20261222-104955.
+   En el segundo, BMAD resumió el texto que entrega al revisor.
 
 8. EVIDENCIA. Sigue comparison-v2/EVIDENCIA.md para carpetas, nombres, ramas y comprobaciones. El
    controlador debe publicar cada corrida al cerrarla, sin intervención del operador. Prueba la

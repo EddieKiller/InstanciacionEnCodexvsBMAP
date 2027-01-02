@@ -17,5 +17,6 @@ Otro agente preparó el ambiente. No lo modifiques ni intentes corregirlo.
 6. Si hay una falla técnica, registra la hora y el mensaje, y termina. No repitas la ejecución por tu
    cuenta. El investigador decide si se repite, antes de conocer el resultado.
 7. Una ejecución puede tener varias sesiones. Al usar cerrar, el controlador abre la siguiente o te
-   indica que no quedan más. Cuando no queden más o se llegue al tiempo máximo, termina. Si parece que
-   el sistema terminó antes de lo esperado, cierra igual. No le pidas usar sus agentes.
+   indica que no quedan más. Cuando no queden más, termina. Si te indica que se llegó al tiempo máximo,
+   usa cerrar una vez y termina. Si parece que el sistema terminó antes de lo esperado, cierra igual.
+   No le pidas usar sus agentes.
