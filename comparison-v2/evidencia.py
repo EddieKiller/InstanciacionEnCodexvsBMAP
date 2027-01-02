@@ -35,7 +35,8 @@ def read_json(path):
 
 
 def sha256(path):
-    return hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def write_csv(path, fields, rows):
@@ -68,22 +69,24 @@ def traces(raw, dst, forbidden_file, checkout, commit, gaps, label):
     dst.mkdir(exist_ok=True)
     token_rows = {}
     for path in sorted(raw.glob("*.jsonl")):
+        if path.is_symlink():
+            raise ValueError("No se permite publicar una traza enlazada")
         args = [sys.executable, "-I", str(ROOT / "comparison/publicar_trazas.py"), str(path),
                 str(dst), "--nombre", path.stem, "--prohibidos", str(forbidden_file)]
         if os.environ.get("COMPUTERNAME"):
             args.extend(["--host", os.environ["COMPUTERNAME"]])
         if checkout is not None and path.stem != "operador":
             args.extend(["--copia", str(checkout), "--commit", commit])
-        output = subprocess.run(args, capture_output=True)
-        if output.returncode == 1:
+        output = subprocess.run(args, capture_output=True, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        if output.returncode == 1 and b"NO PUBLICADA:" in output.stderr:
             gaps[f"{label}/trazas/{path.stem}"] = "El publicador bloqueó la traza. Original privado."
             continue
         output.check_returncode()
         metadata = read_json(dst / f"{path.stem}.json")
         if metadata["sha256_origen"] != sha256(path):
             raise ValueError(f"Hash del original incorrecto para {path.stem}")
-        for thread, counters in metadata["tokens_por_hilo"].items():
-            token_rows[path.stem, thread] = tuple(counters[name] for name in
+        for counters in metadata["tokens_por_hilo"].values():
+            token_rows[path.stem, counters["hilo"]] = tuple(counters[name] for name in
                 ("inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"))
     return token_rows
 
@@ -115,8 +118,10 @@ def assemble(raw, destination, manifest, forbidden_file, bases):
             with (target / "tokens.csv").open(encoding="utf-8", newline="") as stream:
                 reported = {(r["sesion"], r["hilo"]): tuple(int(r[key]) for key in
                             ("entrada", "cache", "salida", "total")) for r in csv.DictReader(stream)}
-            visible_traces = {name for name, _ in token_rows}
-            if {key: row for key, row in reported.items() if key[0] in visible_traces} != token_rows:
+            visible_traces = {p.stem for p in (target / "trazas").glob("*.json")}
+            required_traces = {r.stem for r in (source / "trazas").glob("*.jsonl")}
+            if ({key: row for key, row in reported.items() if key[0] in visible_traces} != token_rows
+                    or {key[0] for key in reported} != required_traces):
                 raise ValueError(f"La traza y tokens.csv no coinciden en {source.name}")
     write_json(destination / "corrida.json", manifest)
     for path in destination.rglob("*"):
@@ -147,7 +152,8 @@ def publish(raw, manifest, forbidden_file, bases, rows, *, statement=None):
             if statement and label != "piloto":
                 shared = evidence / label / "enunciado.md"
                 if not shared.exists():
-                    public_text(statement, shared, [], None, None)
+                    literals = forbidden_file.read_text(encoding="utf-8-sig").splitlines()
+                    public_text(statement, shared, [value for value in literals if value.strip()], None, None)
                 elif shared.read_bytes() != statement.read_bytes():
                     raise ValueError("El enunciado no coincide con el de las otras corridas")
             summary = evidence / "resumen.csv"
@@ -169,4 +175,5 @@ def publish(raw, manifest, forbidden_file, bases, rows, *, statement=None):
             git(tree, "commit", "-m", f"Publica evidencia de {run}")
             git(tree, "push", "origin", f"HEAD:refs/heads/{branch}")
         finally:
-            git(ROOT, "worktree", "remove", str(tree))
+            # The worktree is disposable staging; all originals remain outside it.
+            git(ROOT, "worktree", "remove", "--force", str(tree))

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 import tomllib
+from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
 from evidencia import read_json, write_json
@@ -20,7 +21,6 @@ from core_v1.run import RunWorkspace
 TREATMENTS = ("core", "bmad-completo", "bmad-build")
 PERMISSION = "You may use subagents whenever your workflow asks for them."
 DOCUMENT_MISSING = "The expected document is missing. Complete this step and continue."
-FORMAT = "The last output could not be read. Fix its format and continue."
 ANSWERS = {
     "aprobación": "approve",
     "elección": "Choose the option you recommend, record it as an assumption, and continue.",
@@ -121,7 +121,7 @@ def scaffold_epic(checkout, statement):
     shutil.copyfile(statement, epic / "enunciado.md")
     (checkout / "_bmad/custom/bmad-build.toml").write_text('[workflow]\nroute = "full"\nreview = "thorough"\n',
                                                             encoding="utf-8")
-    (checkout / "_bmad/custom/core.toml").write_text('[core]\nactive_initiative = "epic-tarea"\n', encoding="utf-8")
+    (checkout / "_bmad/custom/config.toml").write_text('[core]\nactive_initiative = "epic-tarea"\n', encoding="utf-8")
 
 
 def documents(checkout, kind):
@@ -129,7 +129,7 @@ def documents(checkout, kind):
     if kind == "historias":
         return sorted((checkout / EPIC / "tickets").glob("story-*.md"))
     if kind == "plan":
-        return sorted(output.rglob("plan*.md"))
+        return sorted({*output.rglob("plan*.md"), *output.rglob("*-plan.md")})
     return sorted(path for path in output.rglob("*.md")
                   if path.stem.startswith(kind) or path.parent.name.startswith(kind + "-"))
 
@@ -147,17 +147,20 @@ class GateStore(HumanDecisionStore):
 
 
 class Treatment:
-    def __init__(self, arm, folder, checkout, statement, connect, thread_arguments, workspace=None):
+    def __init__(self, arm, folder, checkout, statement, connect, thread_arguments, workspace=None, runner=None):
         self.arm, self.folder, self.checkout = arm, folder, checkout
         self.statement = statement.read_text(encoding="utf-8")
         self.connect, self.thread_arguments, self.workspace = connect, thread_arguments, workspace
         self.active_ms = 0
         self.document_checks = {}
+        self.plan_routes = {}
         self.sessions = {}
-        self.fixups = 0
+        self.runner = runner
+        self.story_marks = []
         self.replies = []
         self.wait_started = None
         self.wait_seconds = 0.0
+        self.medidas = []
 
     def stages(self):
         if self.arm == "core":
@@ -173,9 +176,28 @@ class Treatment:
             if tickets.is_file():
                 stories = tomllib.loads(tickets.read_text(encoding="utf-8")).get("entry", [])
                 for position, story in enumerate(stories, 1):
+                    self.clear_built_dependencies(story, stories[:position - 1])
                     reference = f"Read /testbed/{EPIC.as_posix()}/enunciado.md."
                     yield (f"{position + 4:02d}-historia-{position}",
                            f"$bmad-build {story['id']}\n\n{reference}\n\n{PERMISSION}", "plan")
+
+    def clear_built_dependencies(self, story, previous):
+        needs_done = {str(dep) for dep in story.get("after", []) if isinstance(dep, (str, int))}
+        for dependency in previous:
+            identifier = str(dependency["id"])
+            if identifier not in needs_done:
+                continue
+            expression = re.compile(rf"(?ms)\A---\s*\n(?:(?!^---).)*^ticket:\s*['\"]?{re.escape(identifier)}['\"]?\s*\n")
+            candidates = [path for path in documents(self.checkout, "plan")
+                          if expression.search(path.read_text(encoding="utf-8"))
+                          and re.search(r"(?m)^status:\s*['\"]?built['\"]?\s*$", path.read_text(encoding="utf-8"))]
+            if not candidates:
+                continue
+            if len(candidates) != 1 or self.runner is None:
+                raise FallaTecnica("No se pudo identificar el plan BMAD de la historia previa")
+            self.runner("/usr/local/bin/uv", "run", "/testbed/_bmad/method/scripts/tickets.py", "--project-root",
+                        "/testbed", "mark", f"/testbed/{EPIC.as_posix()}", identifier, "done")
+            self.story_marks.append({"historia": identifier, "siguiente": story["id"], "desde": "built", "hasta": "done"})
 
     def gate(self):
         if self.workspace is None:
@@ -193,13 +215,15 @@ class Treatment:
 
     def gate_response(self, gate_name):
         review = GateStore(self.workspace).pending_gate(gate_name)
-        revisions = ", ".join(f"{ref['artifact_id']} r{ref['revision']} {ref['digest']}"
-                              for ref in review.reviewed_artifact_refs)
+        revisions = ", ".join(f"{item['artifact_ref']['artifact_id']} r{item['artifact_ref']['revision']} {item['digest']}"
+                              for item in review.artifacts)
         return (f"approve. {gate_name} APROBADO por delegacion expresa de EquipoDeDesarrollo a su operador externo.\n"
                 f"Revisiones: {revisions}. Continua.")
 
     def run(self):
         for name, prompt, expected in self.stages():
+            if self.active_ms >= MAX_TIME * 1000:
+                return True
             previous = set(documents(self.checkout, expected)) if expected else set()
             (self.folder / "entradas" / f"{name}.md").write_text(prompt, encoding="utf-8", newline="\n")
             trace = self.folder / "trazas" / f"{name}.jsonl"
@@ -212,58 +236,79 @@ class Treatment:
                         parent_thread_id=None, spawn_call_id=None,
                         evidence_ref=connection.response_evidence_refs[connection.request_id])
                 warned = False
+                timed_out = False
                 while True:
                     remaining = MAX_TIME - self.active_ms / 1000
                     if remaining <= 0:
                         return True
                     result = turn(connection, thread, prompt, timeout=remaining)
-                    if result["timeout"]:
-                        return True
                     self.active_ms += result["duration_ms"]
+                    self.medidas.append({"sesion": name, "turno": result["turn_id"],
+                                         "ms": result["duration_ms"], "fuente": result["duration_source"]})
+                    if result["timeout"] or self.active_ms >= MAX_TIME * 1000:
+                        timed_out = True
+                        break
                     pending = self.gate()
-                    question = last_question(result["text"])
-                    if pending or question:
+                    message = mensaje_operador(result["text"])
+                    refused = False
+                    while True:
                         self.wait_started = time.monotonic()
-                        reply = yield {"pedido": f"¿Aprueba la Gate {pending}?" if pending else question}
+                        reply = yield {"estado": "cierre_rechazado" if refused else "turno_cerrado",
+                                       "mensaje": message, "gate_pendiente": pending}
                         self.wait_seconds += time.monotonic() - self.wait_started
-                        category = reply["tipo"]
-                        prompt = self.gate_response(pending) if pending and category == "aprobación" else ANSWERS[category]
-                        self.replies.append({"sesion": name, "tipo": category, "texto": prompt,
-                                             "sin_categoria": reply["sin_categoria"], "gate": pending})
-                        continue
-                    if not result["text"].strip() and self.fixups < 2:
-                        self.fixups += 1
-                        prompt = FORMAT
-                        continue
-                    if expected and not (set(documents(self.checkout, expected)) - previous) and not warned:
-                        warned = True
-                        prompt = DOCUMENT_MISSING
-                        continue
-                    break
+                        if reply["accion"] != "cerrar" or not pending:
+                            break
+                        refused = True
+                    if reply["accion"] == "cerrar":
+                        if expected and not (set(documents(self.checkout, expected)) - previous) and not warned:
+                            warned = True
+                            prompt = DOCUMENT_MISSING
+                            continue
+                        break
+                    category = reply["tipo"]
+                    prompt = self.gate_response(pending) if pending and category == "aprobación" else ANSWERS[category]
+                    self.replies.append({"hora": datetime.now(UTC).isoformat(), "sesion": name,
+                                         "pedido": message, "tipo": category, "texto": prompt,
+                                         "sin_categoria": reply["sin_categoria"], "gate": pending,
+                                         "authorizing_actor": "EquipoDeDesarrollo" if pending and category == "aprobación" else "",
+                                         "executed_by": "gpt-6.2-sol medium", "personal_review": False})
             self.sessions[name] = Sesion(trace)
             if expected:
-                self.document_checks[name] = bool(set(documents(self.checkout, expected)) - previous)
+                produced = set(documents(self.checkout, expected)) - previous
+                self.document_checks[name] = bool(produced)
+                if expected == "plan":
+                    routes = {match.group(1) for plan in produced
+                              for match in re.finditer(r"(?m)^route:\s*['\"]?(oneshot|full)\b",
+                                                       plan.read_text(encoding="utf-8"))}
+                    self.plan_routes[name] = next(iter(routes)) if len(routes) == 1 else None
+            if timed_out:
+                return True
         return False
 
     def process(self):
         if self.arm == "core":
             return proceso_core(self.sessions["01-orquestador"], records(self.workspace.framework_events_path))
         if self.arm == "bmad-build":
-            return proceso_build(self.sessions["01-build"], self.document_checks["01-build"], completo=False)
+            result = proceso_build(self.sessions["01-build"], self.document_checks["01-build"], completo=False)
+            return {**result, "ruta": self.plan_routes.get("01-build")}
         planning = {name: self.document_checks.get(name, False) for name, _, _ in PLANNING}
         stories = {name: proceso_build(session, self.document_checks[name], completo=True)
                    for name, session in self.sessions.items() if "-historia-" in name}
         return {"completo": all(planning.values()) and bool(stories) and all(s["completo"] for s in stories.values()),
-                "documentos": planning, "historias": stories}
+                "documentos": planning, "historias": stories, "marcas_de_historias": self.story_marks}
 
 
-def last_question(message):
-    """Forward only a final request, with inline code and links removed."""
-    prose = re.sub(r"```.*?```", "", message, flags=re.S)
-    lines = list(filter(str.strip, prose.splitlines()))
-    if not lines:
-        return None
-    line = re.sub(r"`[^`]*`|https?://\S+", "[omitido]", lines[-1]).strip()
-    if "?" in line or re.search(r"\b(?:please confirm|please approve|let me know|awaiting approval)\b", line, re.I):
-        return line[:800]
-    return None
+def mensaje_operador(message):
+    """Preserve the whole last message outside Markdown fences."""
+    output = []
+    fence = None
+    for line in message.splitlines():
+        marker = re.match(r"^\s*(?:>\s*)?(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence) and not marker[2].strip():
+                fence = None
+        elif marker:
+            fence = marker[1]
+        else:
+            output.append(line)
+    return "\n".join(output).strip()

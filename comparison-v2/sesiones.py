@@ -79,17 +79,23 @@ def start_thread(connection, arguments, model):
 
 
 def turn(connection, thread, text, *, handler=None, timeout=120):
+    started = time.monotonic()
     turn_id = connection.request("turn/start", {
         "threadId": thread, "input": [{"type": "text", "text": text}],
         "effort": ESFUERZO,
     })["turn"]["id"]
-    deadline = time.monotonic() + timeout
+    deadline = started + timeout
+    interrupted = False
     output = []
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
+            if interrupted:
+                raise FallaTecnica("App Server no confirmó el cierre del turno interrumpido")
             connection.request("turn/interrupt", {"threadId": thread, "turnId": turn_id})
-            return {"text": "".join(output), "timeout": True, "duration_ms": None}
+            interrupted = True
+            deadline = time.monotonic() + 60
+            continue
         try:
             message = connection.notifications.get(timeout=min(remaining, 1))
         except queue.Empty:
@@ -117,9 +123,15 @@ def turn(connection, thread, text, *, handler=None, timeout=120):
             output.append(params["item"]["text"])
         if method == "turn/completed" and params["turn"]["id"] == turn_id:
             completed = params["turn"]
-            if completed["status"] != "completed":
+            if completed["status"] != "completed" and not (interrupted and completed["status"] == "interrupted"):
                 raise FallaTecnica("El turno terminó con estado " + completed["status"])
-            return {"text": "\n".join(output), "timeout": False, "duration_ms": completed.get("durationMs")}
+            duration = completed.get("durationMs")
+            source = "app-server"
+            if type(duration) is not int or duration < 0:
+                duration = round((time.monotonic() - started) * 1000)
+                source = "controlador"
+            return {"text": output[-1] if output else "", "timeout": interrupted,
+                    "duration_ms": duration, "duration_source": source, "turn_id": turn_id}
 
 
 def specs():
@@ -127,7 +139,7 @@ def specs():
         "comprobar": "Pide al controlador la comprobación previa de esta corrida.",
         "iniciar": "Inicia la corrida y devuelve su próximo pedido o el estado de término.",
         "responder": "Clasifica el pedido actual y devuelve el próximo pedido o el estado de término.",
-        "cerrar": "Cierra la corrida cuando el tratamiento haya terminado.",
+        "cerrar": "Cierra la sesión actual si terminó. El controlador abre la siguiente o confirma el cierre de la corrida.",
     }
     for name, description in descriptions.items():
         properties = {"tipo": {"type": "string", "enum": list(TYPES)},
@@ -161,7 +173,10 @@ def operador(run_id, folder, action, preparacion):
         identity = {"sesion": thread, "modelo": result["model"], "esfuerzo": result["reasoningEffort"],
                     "sesion_preparacion": preparacion}
         (folder / "operador-identidad.json").write_text(json.dumps(identity) + "\n", encoding="utf-8")
-        result = turn(connection, thread, f"Identificador de corrida: {run_id}. Empieza con comprobar.",
+        result = turn(connection, thread,
+                      f"Identificador de corrida: {run_id}. Empieza con comprobar. Tras cada mensaje del "
+                      "tratamiento, clasifica el pedido con responder o usa cerrar si terminó. Si cerrar "
+                      "devuelve otro mensaje tienes una sesión siguiente. Continúa hasta estado cerrado.",
                       handler=action, timeout=3 * 60 * 60)
         if result["timeout"]:
             raise FallaTecnica("El operador no cerró su turno")
