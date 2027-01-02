@@ -1,0 +1,7 @@
+FROM comparison-pilot-codex:0.166.0
+USER root
+COPY bmad-uv /usr/local/bin/bmad-uv
+RUN mv /usr/local/bin/uv /usr/local/bin/uv-native && \
+    mv /usr/local/bin/bmad-uv /usr/local/bin/uv && \
+    sed -i 's/\r$//' /usr/local/bin/uv && chmod 0755 /usr/local/bin/uv
+USER pilot

@@ -1,0 +1,12 @@
+#!/bin/sh
+if [ "$1" = run ]; then
+    for arg in "$@"; do
+        case "$arg" in
+            /testbed/_bmad/*|/testbed/.agents/*)
+                export UV_NO_CONFIG=1 UV_PYTHON=/usr/local/bin/python3.12
+                break
+                ;;
+        esac
+    done
+fi
+exec /usr/local/bin/uv-native "$@"
